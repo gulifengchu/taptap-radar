@@ -403,8 +403,8 @@ function render(){
       var live2 = (it.prizes||[]).filter(function(p){ return scarceP(p) && (p.inventory||0)>0; });
       if(!live2.length) return;
       sc += '<div class="stockbox"><div class="shead">'+
-        (it.act ? '<a href="'+esc(it.url||'')+'" style="color:#a78bfa;text-decoration:none">'+esc(it.act)+'</a>'
-                : '活动 #'+esc(it.lid))+
+        (it.act && it.url ? '<a href="'+esc(it.url)+'" style="color:#a78bfa;text-decoration:none">'+esc(it.act)+'</a>'
+                : (it.act ? esc(it.act) : '活动 #'+esc(it.lid)))+
         '<div class="sat">采于 '+esc(it.at||'—')+'</div></div>';
       live2.forEach(function(p){
         var pct = p.total ? Math.min(100, (p.inventory/p.total)*100) : 0;
