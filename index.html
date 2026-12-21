@@ -144,7 +144,7 @@ if((function(){try{return localStorage.getItem('tt_noinstall')==='1'}catch(_){re
   <div class="tab" data-f="stock">奖池</div>
   <div class="tab" data-f="live">中奖流水</div>
 </div>
-<div class="hint">每 5 分钟自动刷新（数据每 30 分钟更新一次）。点标题看网页版规则；点「App链接」复制深链，粘到浏览器即可唤起 TapTap 直达活动。</div>
+<div class="hint">点右上角「刷新数据」获取最新。点标题看网页版规则；点「App链接」复制深链，粘到浏览器即可唤起 TapTap 直达活动。</div>
 <div id="srchwrap" style="display:none"></div>
 <div id="list"></div>
 <div id="stockwrap" style="display:none"></div>
@@ -360,7 +360,7 @@ function render(){
     '<div class="pill">在库实物 <b>'+stockN+'</b></div>'+
     '<div class="pill">中奖流水 <b>'+stream.length+'</b></div>';
   document.getElementById('sub').textContent =
-    '数据时间 '+fmt(DATA.generated)+' · 每 5 分钟自动刷新';
+    '数据时间 '+fmt(DATA.generated);
 
   rows.sort(function(a,b){
     // 最新上线的排最前；没有 start 数据的退回按截止时间
@@ -683,7 +683,7 @@ function poll(){
     if(!got || !got.rows){ onFail(); return; }
     failStreak=0; lastOk=Date.now();
     DATA=got; setDot(true); render();
-    pollTimer=setTimeout(poll, 300000);
+    if(IS_LOCAL) pollTimer=setTimeout(poll, 300000);
   };
   s.onerror=function(){
     if(done) return; done=true; clearTimeout(to);
@@ -694,9 +694,9 @@ function poll(){
     failStreak++;
     setDot(false);
     // 失败后低频重试（静态站流量有限，别每 3 秒拉 2.7MB）
-    pollTimer=setTimeout(poll, failStreak>=3 ? 120000 : 60000);
+    if(IS_LOCAL) pollTimer=setTimeout(poll, failStreak>=3 ? 120000 : 60000);
     var sub=document.getElementById('sub');
-    if(sub) sub.textContent='连接中断，重试中（第 '+failStreak+' 次）· 上次更新 '+fmt(lastOk/1000);
+    if(sub) sub.textContent=(IS_LOCAL?'连接中断，重试中（第 '+failStreak+' 次）':'加载失败，点「刷新数据」重试')+' · 上次更新 '+fmt(lastOk/1000);
   }
 }
 poll();
@@ -705,7 +705,7 @@ poll();
 // 不用开浏览器。这里只负责点击 + 状态回显。
 var ckBtn=document.getElementById('ckbtn'), ckStat=document.getElementById('ckstat');
 var IS_LOCAL=location.hostname==='127.0.0.1'||location.hostname==='localhost';
-if(ckBtn&&!IS_LOCAL) ckBtn.style.display='none';
+if(ckBtn&&!IS_LOCAL) ckBtn.textContent='刷新数据';
 var ckHold=0;                 // 刚操作完的几秒内别让轮询把结果盖掉
 function ckShow(txt, cls){
   if(!ckStat) return;
@@ -713,7 +713,7 @@ function ckShow(txt, cls){
   ckStat.className=cls||'';
 }
 function ckPoll(){
-  if(!IS_LOCAL){ ckShow('静态站 · 每 30 分钟自动更新',''); return; }
+  if(!IS_LOCAL){ ckShow('静态站 · 手动刷新',''); return; }
   if(Date.now()<ckHold) return;      // 还在展示上次刷新的结果，跳过本轮
   var x=new XMLHttpRequest();
   x.open('GET','status?_='+Date.now(), true); x.timeout=5000;
@@ -729,6 +729,7 @@ function ckPoll(){
   x.send();
 }
 if(ckBtn) ckBtn.addEventListener('click', function(){
+  if(!IS_LOCAL){ var t0=ckBtn.textContent; ckBtn.disabled=true; ckBtn.textContent='刷新中…'; poll(); setTimeout(function(){ ckBtn.disabled=false; ckBtn.textContent=t0; }, 2500); return; }
   ckBtn.disabled=true; var old=ckBtn.textContent; ckBtn.textContent='刷新中…';
   ckShow('正在重算凭证并重采库存…','');
   var x=new XMLHttpRequest();
