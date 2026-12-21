@@ -1,0 +1,768 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6a249a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="抽奖雷达">
+<script>if("serviceWorker" in navigator && (window.isSecureContext||location.hostname==="127.0.0.1"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(function(){});</script>
+<title>TapTap 抽奖雷达</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:16px 14px 40px;background:#0d1017;color:#e8ecf4;
+ font:15px/1.5 -apple-system,"PingFang SC",system-ui,sans-serif}
+h1{font-size:20px;margin:0 0 4px;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#2ec27e;box-shadow:0 0 0 0 rgba(46,194,126,.6);
+ animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,194,126,.55)}70%{box-shadow:0 0 0 9px rgba(46,194,126,0)}100%{box-shadow:0 0 0 0 rgba(46,194,126,0)}}
+.dot.off{background:#7d879c;animation:none;box-shadow:none}
+.sub{color:#7d879c;font-size:12px;margin-bottom:8px}
+.ckbar{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:12px;color:#7d879c}
+.ckbar #ckstat{flex:1;min-width:0}
+.ckbar #ckstat.warn{color:#e0a13a}
+.ckbar #ckstat.dead{color:#e05c5c}
+.ckbtn{flex:0 0 auto;background:#7c5cf5;border:0;color:#fff;font-size:12px;font-weight:600;font-family:inherit;
+ border-radius:8px;padding:6px 13px;cursor:pointer;transition:opacity .15s}
+.ckbtn:active{opacity:.65}
+.ckbtn:disabled{background:#2a3242;color:#7d879c;cursor:default}
+.stat{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.pill{background:#171c26;border:1px solid #232a38;border-radius:999px;padding:5px 11px;font-size:12px;color:#9aa5bb}
+.pill b{color:#5fd1a0}
+.search{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;background:#171c26;border:1px solid #232a38;border-radius:11px;padding:0 11px;margin-bottom:10px;box-shadow:0 6px 14px #0d101799}
+.search:focus-within{border-color:#a78bfa66;background:#1a2029}
+.search svg{flex:0 0 auto;width:14px;height:14px;opacity:.45}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:#e9edf5;font-size:13.5px;padding:10px 0;font-family:inherit;-webkit-appearance:none}
+.search input::placeholder{color:#5d6879}
+.search input::-webkit-search-cancel-button{display:none}
+.search em{flex:0 0 auto;font-style:normal;font-size:11px;color:#a78bfa;white-space:nowrap}
+.search .clr{flex:0 0 auto;width:19px;height:19px;line-height:19px;text-align:center;border-radius:10px;background:#2a3140;color:#9aa5bb;font-size:11px;display:none}
+.search .clr.on{display:block}
+h3.sh{font-size:13px;color:#8b96ac;margin:16px 2px 9px;font-weight:600}
+mark{background:#a78bfa55;color:#e4d4ff;border-radius:2px;padding:0 1px}
+.tabs{display:flex;gap:8px;margin-bottom:4px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;flex-wrap:nowrap;padding-bottom:3px}
+.tabs>*{flex:0 0 auto;white-space:nowrap}
+.stockbox{background:#151a23;border:1px solid #232b38;border-radius:12px;padding:12px;margin-bottom:10px}
+.shead{font-size:12px;color:#8b98ab;margin-bottom:8px}
+.sat{font-size:11px;color:#5f6b7c;margin-top:4px}
+.srow{margin-bottom:9px}
+.sline{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px}
+.stitle{font-size:13px;color:#e6edf5;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stitle.vague{color:#6b7280;font-style:italic}
+.snum{font-size:12px;color:#8b98ab;margin-left:8px;flex-shrink:0}
+.snum b{color:#4ade80;font-size:14px}
+.sbar{height:4px;background:#0d1117;border-radius:2px;overflow:hidden}
+.sbar i{display:block;height:100%;background:linear-gradient(90deg,#4ade80,#22c55e);border-radius:2px}
+.sbar i.low{background:linear-gradient(90deg,#f59e0b,#ef4444)}
+.tab{flex:1;text-align:center;padding:8px 0;border-radius:10px;background:#151a23;
+ border:1px solid #222937;color:#8e99ae;font-size:13px;cursor:pointer;user-select:none}
+.tab.on{background:#243147;border-color:#38507a;color:#cfe2ff;font-weight:600}
+.hint{color:#6b768c;font-size:11.5px;margin:8px 2px 12px;line-height:1.6}
+.card{display:block;background:#161b25;border:1px solid #222937;
+ border-radius:14px;padding:12px 13px;margin-bottom:10px}
+.card.big{background:linear-gradient(135deg,#1d2030,#241a2c);border-color:#4a3350}
+.row1{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.tag{font-size:11px;padding:2px 8px;border-radius:6px;background:#26364d;color:#7fb4e8;flex:none}
+.card.big .tag{background:#4a2f52;color:#e0a3f2}
+.app{font-size:12px;color:#828da3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy{flex:none;margin-left:auto;font-size:11px;padding:3px 9px;border-radius:8px;
+ background:#1f2a3a;border:1px solid #2f3d52;color:#8fc4ff}
+.copy:active{background:#2a3a52}
+.title{display:block;text-decoration:none;color:inherit;font-size:15px;font-weight:600;
+ line-height:1.42;margin-bottom:9px}
+.title:active{color:#9fc8ff}
+.row3{display:flex;justify-content:space-between;font-size:12px;color:#7d879c}
+.left{color:#e7a24b;font-weight:600}
+.card.big .left{color:#ff7d8a}
+.left.urgent{color:#ff5d6c}
+.empty{color:#6b768c;font-size:13px;padding:24px 0;text-align:center}
+.toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:#233046;
+ color:#dbe7ff;padding:9px 16px;border-radius:10px;font-size:13px;opacity:0;
+ transition:opacity .18s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.wend{text-align:center;color:#5b6478;font-size:12px;padding:18px 0 26px}
+.lbar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;margin:0 0 12px;background:#141924;border:1px solid #222937;border-radius:12px;
+  position:sticky;top:0;z-index:20}
+.lbar .lnum{font-size:12px;color:#8b93a7}
+.lbar .lnum b{color:#e6e9f0}
+.lbar .lfold{display:block;margin-top:2px;font-size:11px;color:#6b7488}
+.lseg{display:flex;gap:4px;background:#0e1219;padding:3px;border-radius:9px;flex:0 0 auto}
+.lbtn{border:0;background:transparent;color:#8b93a7;font-size:12px;padding:5px 10px;
+  border-radius:7px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.lbtn.on{background:#2d3a5c;color:#c9d4f0}
+.win{background:#161b25;border:1px solid #222937;border-radius:12px;
+ padding:9px 12px;margin-bottom:8px}
+.win.big{background:linear-gradient(135deg,#1d2030,#241a2c);border-color:#4a3350}
+.w1{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px}
+.wuser{color:#8fc4ff;font-weight:600}
+.wc{color:#7d899c;font-weight:500;font-size:11px;margin-left:4px}
+.wtime{color:#6b768c}
+.w2{font-size:14px;color:#c3ccdb}
+.prize{color:#5fd1a0;font-weight:700}
+.win.big .prize{color:#e0a3f2}
+.w3{font-size:11.5px;color:#68738a;margin-top:3px;overflow:hidden;
+ text-overflow:ellipsis;white-space:nowrap}
+</style></head><body>
+<div id="installbar" style="display:none;position:sticky;top:0;z-index:20;background:#6a249a;color:#fff;padding:10px 14px;font-size:13px;display:none;align-items:center;gap:10px">
+  <span style="flex:1">加个桌面图标，下次一点就进</span>
+  <button id="installbtn" style="background:#FFCD5A;color:#3b1a56;border:0;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700">添加</button>
+  <span id="installdismiss" style="opacity:.8;font-size:18px;padding:0 4px">×</span>
+</div>
+<script>
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); window.__bi=e;
+  var b=document.getElementById('installbar'); if(b) b.style.display='flex'; });
+document.getElementById('installbtn')&&document.getElementById('installbtn').addEventListener('click',function(){
+  var e=window.__bi; if(!e) return; e.prompt(); e.userChoice.then(function(){document.getElementById('installbar').style.display='none';});
+});
+document.getElementById('installdismiss')&&document.getElementById('installdismiss').addEventListener('click',function(){
+  document.getElementById('installbar').style.display='none'; try{localStorage.setItem('tt_noinstall','1')}catch(_){}
+});
+if((function(){try{return localStorage.getItem('tt_noinstall')==='1'}catch(_){return false}})()){document.getElementById('installbar').style.display='none';}
+</script>
+<h1><span class="dot" id="dot"></span>TapTap 抽奖雷达</h1>
+<div class="sub" id="sub">正在加载…</div>
+<div class="ckbar">
+  <span id="ckstat">cookie 检测中…</span>
+  <button id="ckbtn" type="button">刷新凭证</button>
+</div>
+<div class="stat" id="stat"></div>
+<div class="search">
+  <svg viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 10l3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg>
+  <input id="q" type="search" placeholder="搜活动 / 奖池奖品 / 中奖流水" autocomplete="off" autocorrect="off" spellcheck="false">
+  <em id="qn"></em>
+  <div class="clr" id="qc">✕</div>
+</div>
+<div class="tabs">
+  <div class="tab on" data-f="all">活动</div>
+  <div class="tab" data-f="community">社区抽奖</div>
+  <div class="tab" data-f="game">游戏抽奖</div>
+  <div class="tab" data-f="big">大奖</div>
+  <div class="tab" data-f="soon">临期</div>
+  <div class="tab" data-f="stock">奖池</div>
+  <div class="tab" data-f="live">中奖流水</div>
+</div>
+<div class="hint">每 15 秒自动刷新数据，不用手动刷新。点标题看网页版规则；点「App链接」复制深链，粘到浏览器即可唤起 TapTap 直达活动。</div>
+<div id="srchwrap" style="display:none"></div>
+<div id="list"></div>
+<div id="stockwrap" style="display:none"></div>
+<div id="livewrap" style="display:none"></div>
+<div class="toast" id="toast"></div>
+<script>
+var BIG_WORDS = ["PS5","PS4","iPhone","iPad","华为Mate","大疆","显示器","机械键盘","AirPods","现金","红包","显卡","Switch","MacBook","笔记本","手机",
+                 "平板","手表","耳机","金条","相机","无人机","投影","电视","Apple Watch","HUAWEI WATCH","手办"];
+var mode = 'all', DATA = null;
+
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ---------------- 搜索 ----------------
+   空格分隔多个词，全命中才算（AND）。大小写/全半角/书名号不敏感。
+   跨三块内容：活动（标题/游戏/分类/标签/奖品关键词）、奖池奖品、中奖流水（奖品/用户）。
+   有查询时不分页签 —— 搜东西不该被当前 tab 挡住。 */
+var Q='', QTERMS=[];
+function normQ(s){
+  return (s==null?'':String(s)).toLowerCase()
+    .replace(/《|》|「|」|『|』/g,'').replace(/\u3000/g,' ').trim();
+}
+function setQuery(v){ Q=v||''; QTERMS=normQ(Q).split(/\s+/).filter(function(x){return x.length>0}); }
+function allHit(hay){
+  if(!QTERMS.length) return true;
+  for(var i=0;i<QTERMS.length;i++) if(hay.indexOf(QTERMS[i])<0) return false;
+  return true;
+}
+function hl(s){
+  var out=esc(s);
+  for(var i=0;i<QTERMS.length;i++){
+    var t=QTERMS[i]; if(!t) continue;
+    out=out.replace(new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),
+                    function(m){ return '<mark>'+m+'</mark>'; });
+  }
+  return out;
+}
+
+function renderSearch(){
+  document.getElementById('list').style.display='none';
+  document.getElementById('livewrap').style.display='none';
+  var sw=document.getElementById('stockwrap'); if(sw) sw.style.display='none';
+  var box=document.getElementById('srchwrap'); box.style.display='block';
+
+  /* rowsArr / pzRows 原来和解压块一起定义，提到全局时漏了这两个，
+     搜索里引用不到会抛 ReferenceError（表现为搜出 0 条）。 */
+  var stream = window.__stream || unpackStream();
+  var rowsArr = (DATA && DATA.rows) || [], pzRows = (DATA && DATA.prizes) || [];
+  var i, hay;
+
+  /* 1) 活动 */
+  var aHits=[];
+  for(i=0;i<rowsArr.length;i++){
+    var r=rowsArr[i];
+    hay=normQ([r.title, r.app, r.t].join(' '));
+    if(allHit(hay)) aHits.push(r);
+  }
+  /* 2) 奖池奖品 —— 内层 prizes 是单件奖品，外层是活动分组 */
+  var pHits=[];
+  for(i=0;i<pzRows.length;i++){
+    var grp=pzRows[i], inner=[];
+    for(var k=0;k<(grp.prizes||[]).length;k++){
+      var p=grp.prizes[k];
+      hay=normQ([p.title, grp.act].join(' '));
+      if(allHit(hay)) inner.push(p);
+    }
+    if(inner.length) pHits.push({act:grp.act||('活动 #'+grp.lid), url:grp.url||'', lid:grp.lid, items:inner});
+  }
+  var pCount=0;
+  for(i=0;i<pHits.length;i++) pCount+=pHits[i].items.length;
+  /* 3) 中奖流水 */
+  var sHits=[];
+  for(i=0;i<stream.length;i++){
+    var s=stream[i];
+    hay=normQ([s.prize, s.user, s.act].join(' '));
+    if(allHit(hay)) sHits.push(s);
+  }
+
+  document.getElementById('qn').textContent = (aHits.length+pCount+sHits.length) ? (aHits.length+pCount+sHits.length)+' 项' : '';
+
+  if(!aHits.length && !pCount && !sHits.length){
+    box.innerHTML='<div class="empty">没搜到「'+esc(Q)+'」<br><span style="font-size:11.5px;opacity:.75">换个词试试，或清空搜索看全部</span></div>';
+    return;
+  }
+
+  var out='<div class="hint">搜「<b style="color:#a78bfa">'+esc(QTERMS.join(' '))+'</b>」：活动 <b>'+aHits.length+'</b> 个'
+        + (pCount?' · 奖品 <b>'+pCount+'</b> 项':'')
+        + (sHits.length?' · 中奖流水 <b>'+sHits.length+'</b> 条':'')+'</div>';
+
+  /* 活动卡片 */
+  if(aHits.length){
+    out+='<h3 class="sh">活动 '+aHits.length+'</h3>';
+    for(i=0;i<aHits.length && i<200;i++){
+      var it=aHits[i];
+      var big=isBig(it), l=leftTxt(it.end);
+      var urgent=it.end && it.end>Date.now()/1000 && (it.end-Date.now()/1000)<86400;
+      out+='<div class="card'+(big?' big':'')+'">'
+        +'<div class="row1"><span class="tag">'+(big?'🏆 ':'')+hl(it.t||'')+'</span>'
+        +(it.app?'<span class="app">'+esc(it.app)+'</span>':'')
+        +(it.uri?'<span class="copy" data-uri="'+esc(it.uri)+'">App链接</span>':'')+'</div>'
+        +'<a class="title" href="'+esc(it.url||'')+'">'+hl(it.title||'')+'</a>'
+        +'<div class="row3"><span>截止 '+fmt(it.end)+'</span>'
+        +'<span class="left'+(urgent?' urgent':'')+'">'+l+'</span></div></div>';
+    }
+  }
+
+  /* 奖品卡：按活动聚合，只列命中的奖品 */
+  if(pCount){
+    out+='<h3 class="sh">奖池奖品 '+pCount+' 项</h3>';
+    for(i=0;i<pHits.length;i++){
+      var g=pHits[i], lines='';
+      for(var j=0;j<g.items.length;j++){
+        var pp=g.items[j];
+        var pct=pp.total?Math.min(100,Math.round(pp.inventory/pp.total*100)):0;
+        lines+='<div class="srow"><div class="sline">'
+          +'<span class="stitle">'+hl(pp.title||('未命名奖品 #'+pp.id))+'</span>'
+          +'<span class="snum">剩 <b>'+pp.inventory+'</b>/'+pp.total+'</span></div>'
+          +'<div class="sbar"><i class="'+(pct<=15?'low':'')+'" style="width:'+Math.max(pct,2)+'%"></i></div></div>';
+      }
+      out+='<div class="stockbox"><div class="shead">'
+        +(g.url?'<a href="'+esc(g.url)+'" style="color:#a78bfa;text-decoration:none">'+hl(g.act)+'</a>':hl(g.act))
+        +' · 命中 '+g.items.length+' 项</div>'
+        +lines+'</div>';
+    }
+  }
+
+  /* 中奖流水 */
+  if(sHits.length){
+    out+='<h3 class="sh">中奖流水 '+sHits.length+' 条</h3>';
+    for(i=0;i<sHits.length && i<120;i++){
+      var st=sHits[i];
+      out+='<div class="win'+(st.big?' big':'')+'">'
+        +'<div class="w1"><span class="wuser">'+esc(st.user||'')+'</span>'
+        +'<span class="wtime">'+fmt(st.time)+'</span></div>'
+        +'<div class="w2">抽中 <span class="prize">'+hl(st.prize||'')+'</span></div>'
+        +'<div class="w3">'+hl(st.act||'')+'</div></div>';
+    }
+  }
+
+  box.innerHTML=out;
+}
+function fmt(ts){ if(!ts) return '-'; var d=new Date(ts*1000);
+  return (d.getMonth()+1)+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+function leftTxt(end){
+  if(!end) return '-';
+  var d = end*1000 - Date.now();
+  if(d<=0) return '已结束';
+  var day=Math.floor(d/86400000), hr=Math.floor((d%86400000)/3600000), mn=Math.floor((d%3600000)/60000);
+  if(day>=30) return Math.floor(day/30)+' 个月';
+  if(day) return day+'天'+hr+'时';
+  if(hr) return hr+'时'+mn+'分';
+  return mn+' 分钟';
+}
+function scarceP(p){ return p && (p.type===1 || (p.total&&p.total<=200)); }
+function isBig(r){
+  // 以前这里会拿 BIG_WORDS 把每条标题重扫一遍，于是同一件事有两个判定口径：
+  // 后端 bigOf() 认为礼包码不算大奖，前端扫到标题里的「手机」又把它算回去，
+  // 结果统计显示 55、卡片 55、data.js 里只有 54，三个数字互相对不上。
+  // 现在以后端算好的 r.big 为准（后端已综合 type / 标题 / 描述），
+  // 前端只保留一个兜底：没有 big 字段的历史快照才现扫。
+  if(typeof r.big === 'boolean') return r.big;
+  var t=(r.title||'')+' '+(r.app||'');
+  for(var i=0;i<BIG_WORDS.length;i++){ if(t.indexOf(BIG_WORDS[i])>=0) return true; }
+  return false;
+}
+
+/* 全量档案上万条，data.js 里流水是压缩格式：
+   ① 活动名/URL 抽到 DATA.acts 表，记录只留活动索引 a
+   ② 奖品名抽到 DATA.pzs 表（220 个奖品名在 6.7 万条里重复，
+      「异人之下-徽章」一个就出现 21527 次），记录只留奖品索引 p
+   在入口处统一解回原字段名，后面所有渲染/搜索代码不必改。 */
+function unpackStream(){
+  var _acts0 = DATA.acts || [], _pzs0 = DATA.pzs || [];
+  var raw = DATA.stream || [];
+  var out = new Array(raw.length);
+  for (var i = 0; i < raw.length; i++) {
+    var x = raw[i], a, u, t, b, pn;
+    if (Array.isArray(x)) {
+      /* 新格式位置数组：[活动索引, 奖品索引, 用户名, 时间, 大奖]。
+         位置固定 → 0 键名开销，6.7 万条体积从 4.4MB 降到 2.2MB。 */
+      a = x[0]; u = x[2]; t = x[3]; b = x[4];
+      pn = _pzs0[x[1]] || '';
+    } else {
+      /* 旧对象格式兜底（data.js 可能是上一版脚本写的）：
+         x.p 在旧格式里是奖品名字符串，在中间格式里是索引。 */
+      a = x.a; u = x.u; t = x.t; b = x.b;
+      pn = (typeof x.p === 'number') ? (_pzs0[x.p] || '') : (x.p || '');
+    }
+    var A = _acts0[a] || {};
+    out[i] = {lid: A.id, act: A.act || '', url: A.url || '', user: u,
+              prize: pn, time: t, big: !!b};
+  }
+  window.__stream = out;
+  return out;
+}
+
+function render(){
+  if(!DATA) return;
+  var stream = unpackStream();
+  var streamMode = window.__streamMode || 'rot';   // 'rot' 轮转（默认） / 'time' 纯时间序 / 'sum' 按活动+奖品汇总
+  var nowTs = Date.now()/1000, rows = DATA.rows || [];
+  var list = document.getElementById('list');
+  var bigN = rows.filter(isBig).length;
+  var soonN = rows.filter(function(r){ return r.end && r.end>nowTs && (r.end-nowTs)<7*86400; }).length;
+  var pzRows = DATA.prizes || [];
+  var stockN = 0;
+  pzRows.forEach(function(it){
+    (it.prizes||[]).forEach(function(p){ if(scarceP(p) && (p.inventory||0)>0) stockN++; });
+  });
+  document.getElementById('stat').innerHTML =
+    '<div class="pill">监控 <b>'+rows.length+'</b></div>'+
+    '<div class="pill">大奖 <b>'+bigN+'</b></div>'+
+    '<div class="pill">7天内 <b>'+soonN+'</b></div>'+
+    '<div class="pill">在库实物 <b>'+stockN+'</b></div>'+
+    '<div class="pill">中奖流水 <b>'+stream.length+'</b></div>';
+  document.getElementById('sub').textContent =
+    '实时 · 数据时间 '+fmt(DATA.generated)+' · 每 15 秒同步一次';
+
+  rows.sort(function(a,b){
+    // 最新上线的排最前；没有 start 数据的退回按截止时间
+    var as=a.start||0, bs=b.start||0;
+    if(as!==bs) return bs-as;
+    return (a.end||9e18)-(b.end||9e18);
+  });
+  var html='';
+  rows.forEach(function(r){
+    var big=isBig(r);
+    var l=leftTxt(r.end);
+    var urgent = r.end && r.end>nowTs && (r.end-nowTs)<24*3600;
+    html += '<div class="card'+(big?' big':'')+'" data-big="'+(big?1:0)+'" data-t="'+esc(r.t||'')+'" data-end="'+(r.end||0)+'">'+
+      '<div class="row1"><span class="tag">'+(big?'🏆 ':'')+esc(r.t)+'</span>'+
+      (r.app?'<span class="app">'+esc(r.app)+'</span>':'')+
+      '<span class="copy" data-uri="'+esc(r.uri||'')+'">App链接</span></div>'+
+      '<a class="title" href="'+esc(r.url)+'">'+esc(r.title)+'</a>'+
+      '<div class="row3"><span>截止 '+fmt(r.end)+'</span>'+
+      '<span class="left'+(urgent?' urgent':'')+'">'+l+'</span></div></div>';
+  });
+  var phWords = ['please select','languages','undefined','null','nan'];
+  function safeTitle(p){
+    var t = ((p && p.title) || '').toString().trim();
+    var low = t.toLowerCase();
+    if(!t) return '未命名奖品' + (p&&p.id ? ' #'+p.id : '');
+    for(var i=0;i<phWords.length;i++){ if(low.indexOf(phWords[i])>=0) return '未命名奖品 #'+p.id; }
+    return t;
+  }
+  list.innerHTML = html + '<div class="empty" id="empty" style="display:none">这个分类下暂时没有</div>';
+  var stockWrap = document.getElementById('stockwrap');
+  if(stockWrap){
+    var sc='';
+    // 先按"有没有大奖项"排，再按剩余比例
+    pzRows.slice().sort(function(a,b){
+      var fa=0, fb=0;
+      (a.prizes||[]).forEach(function(p){ if(scarceP(p)&&(p.inventory||0)>0&&isBig({title:p.title})) fa++; });
+      (b.prizes||[]).forEach(function(p){ if(scarceP(p)&&(p.inventory||0)>0&&isBig({title:p.title})) fb++; });
+      return fb-fa;
+    }).forEach(function(it){
+      var live2 = (it.prizes||[]).filter(function(p){ return scarceP(p) && (p.inventory||0)>0; });
+      if(!live2.length) return;
+      sc += '<div class="stockbox"><div class="shead">'+
+        (it.act ? '<a href="'+esc(it.url||'')+'" style="color:#a78bfa;text-decoration:none">'+esc(it.act)+'</a>'
+                : '活动 #'+esc(it.lid))+
+        '<div class="sat">采于 '+esc(it.at||'—')+'</div></div>';
+      live2.forEach(function(p){
+        var pct = p.total ? Math.min(100, (p.inventory/p.total)*100) : 0;
+        var cls = pct<=15 ? 'low' : '';
+        var pn = safeTitle(p);
+        var vague = pn.indexOf('未命名奖品')===0;
+        sc += '<div class="srow"><div class="sline"><span class="stitle'+(vague?' vague':'')+'">'+esc(pn)+'</span>'+
+          '<span class="snum">剩 <b>'+p.inventory+'</b>/'+p.total+'</span></div>'+
+          '<div class="sbar"><i class="'+cls+'" style="width:'+Math.max(pct,2)+'%"></i></div></div>';
+      });
+      sc += '</div>';
+    });
+    stockWrap.innerHTML = sc || '<div class="empty">还没有采到库存数据</div>';
+  }
+  var live = document.getElementById('livewrap');
+  if(live){
+    /* 两步处理：
+       ① 折叠同活动同奖品的爆发（一个活动开奖秒刷几十条同款小奖）
+       ② 按活动轮转排序（可用页面上的「时间/轮转」按钮切换回纯时间序） */
+    var folded=[], run=null;
+    stream.forEach(function(x){
+      if(run && run.act===x.act && run.prize===x.prize){
+        run.n++; if(x.time>run.time) run.time=x.time; return;
+      }
+      if(run) folded.push(run);
+      run={act:x.act, prize:x.prize, user:x.user, time:x.time, big:x.big, n:1};
+    });
+    if(run) folded.push(run);
+
+    /* 排序：三种视图可切换。
+       ① 轮转（默认）—— 只让「近 24 小时有中奖」的活动参与轮转，每活动各取第 i 条；
+          静默活动按时间排在后面。旧版是对全部 41 个活动轮转，而其中 33 个近一天没有中奖，
+          最新一条能追到 10 月 —— 轮转把陈年记录抬到首屏最上面，前 20 条里混着 12-07 的，
+          看着像乱序，这才是「轮转没什么用」的真因。
+       ② 时间 —— 严格按时间倒序。
+       ③ 汇总 —— 按「活动 × 奖品」聚合：异人之下徽章 2.1 万条并成一行「共 21535 人」，
+          6.7 万条只剩 248 行（近 24 小时只有 19 行），一眼看完谁在发什么、发了多少。
+       三种排序都不丢数据；只有「汇总」是按 活动+奖品 合并后的行数。 */
+    var ACTIVE_WIN = 86400;
+    var ord;
+    if (streamMode === 'time') {
+      ord = folded.slice().sort(function(a,b){ return b.time - a.time; });
+    } else if (streamMode === 'sum') {
+      var agg = {}, aggList = [];
+      for (var si = 0; si < stream.length; si++) {
+        var sx = stream[si];
+        var akey = (sx.act || '') + '\u0001' + (sx.prize || '');
+        var se = agg[akey];
+        if (!se) { se = agg[akey] = {act: sx.act, prize: sx.prize, user: sx.user, time: sx.time, big: sx.big, n: 0}; aggList.push(se); }
+        se.n++;
+        if (sx.time > se.time) { se.time = sx.time; se.user = sx.user; }
+        if (sx.big) se.big = true;
+      }
+      aggList.sort(function(a,b){ return b.n - a.n; });
+      ord = aggList;
+    } else {
+      var g = {}, keys = [];
+      for (var gi = 0; gi < folded.length; gi++) {
+        var x = folded[gi];
+        var key = x.act || ('#' + x.lid);
+        if (!g[key]) { g[key] = []; keys.push(key); }
+        g[key].push(x);
+      }
+      var nowS = Date.now() / 1000;
+      var actKeys = [], idleKeys = [];
+      for (var ki = 0; ki < keys.length; ki++) {
+        var kk0 = keys[ki];
+        g[kk0].sort(function(p,q){ return q.time - p.time; });
+        if (g[kk0][0].time > nowS - ACTIVE_WIN) actKeys.push(kk0); else idleKeys.push(kk0);
+      }
+      actKeys.sort(function(p,q){ return g[q][0].time - g[p][0].time; });
+      ord = [];
+      var maxLen = 0;
+      for (var k2 = 0; k2 < actKeys.length; k2++) maxLen = Math.max(maxLen, g[actKeys[k2]].length);
+      for (var round = 0; round < maxLen; round++) {
+        for (var k3 = 0; k3 < actKeys.length; k3++) {
+          if (g[actKeys[k3]][round]) ord.push(g[actKeys[k3]][round]);
+        }
+      }
+      var idleAll = [];
+      for (var k4 = 0; k4 < idleKeys.length; k4++) idleAll = idleAll.concat(g[idleKeys[k4]]);
+      idleAll.sort(function(p,q){ return q.time - p.time; });
+      ord = ord.concat(idleAll);
+    }
+    /* 分块渲染：首屏先铺 CHUNK 条，滚到底再追加 CHUNK 条。
+       15 秒轮询会整块重渲染，所以「已加载到第几条」必须跨轮次保留，
+       否则用户滑出来的部分每次都被打回首屏。
+       注意：之前这里 CH=2000 但追加时写死 liveChunk(ord, 200)，
+       两者不一致 → 第 200~2200 条被重复插入，且 __liveAt 被设成 2000
+       导致后续追加从 2000 开始 —— 中间那 1800 条其实渲染了两遍。 */
+    var CHUNK = 200;
+    var orderKey = ord.length + '|' + (ord.length ? (ord[0].time + '|' + ord[ord.length-1].time) : '');
+    if (window.__liveKey !== orderKey) {      // 数据变了就回到首屏
+      window.__liveKey = orderKey;
+      window.__liveAt = 0;
+    }
+    function liveChunk(list, start, n){
+      var s='', stop = Math.min(list.length, start + n);
+      for(var i=start;i<stop;i++){
+        var x=list[i];
+        s += '<div class="win'+(x.big?' big':'')+'">'+
+          '<div class="w1"><span class="wuser">'+esc(x.user)+
+          (x.n>1?' <span class="wc">'+(streamMode==='sum'?'共 '+x.n+' 人':'等 '+x.n+' 人')+'</span>':'')+'</span>'+
+          '<span class="wtime">'+fmt(x.time)+'</span></div>'+
+          '<div class="w2">抽中 <span class="prize">'+esc(x.prize)+'</span></div>'+
+          '<div class="w3">'+esc(x.act)+'</div></div>';
+      }
+      return s;
+    }
+    /* 全量档案几万条，一次性 innerHTML 会把手机 WebView 卡死几秒。
+       首屏只铺一屏（2000 条以内按需），剩下的滚动追加。 */
+    var shown = Math.min(ord.length, Math.max(CHUNK, window.__liveAt || 0));
+    /* 顶部工具条：条数 / 活动数 / 排序模式切换。
+       轮转模式下首屏能覆盖十几个不同活动；切成「时间」就是严格时间轴。 */
+    var _rawN = (DATA.stream || []).length;
+    var _ordActs = Object.keys((function(){var m={};ord.forEach(function(x){m[x.act]=1;});return m;})()).length;
+    var head = '<div class="lbar">'+
+      '<span class="lnum">'+
+        (streamMode === 'sum'
+          ? '汇总 <b>'+ord.length+'</b> 行 · <b>'+_ordActs+'</b> 个活动<span class="lfold">（同一活动同一奖品合并成一行，数字为累计中奖人数）</span>'
+          : '共 <b>'+ord.length+'</b> 条 · <b>'+_ordActs+'</b> 个活动'+
+            (ord.length < _rawN ? '<span class="lfold">（原始 '+_rawN+'，同活动同奖品的连续爆发已合并）</span>' : '')+
+            (streamMode !== 'time' ? '<span class="lfold">（轮转只排近 24h 有中奖的活动，其余按时间排后面）</span>' : ''))+
+      '</span>'+
+      '<span class="lseg">'+
+        '<button class="lbtn'+(streamMode==='rot'?' on':'')+'" data-mode="rot">按活动轮转</button>'+
+        '<button class="lbtn'+(streamMode==='time'?' on':'')+'" data-mode="time">按时间</button>'+
+        '<button class="lbtn'+(streamMode==='sum'?' on':'')+'" data-mode="sum">按奖品汇总</button>'+
+      '</span></div>';
+    live.innerHTML = head + (liveChunk(ord, 0, shown) || '<div class="empty">还没有采集到中奖记录</div>');
+    live.querySelectorAll('.lbtn').forEach(function(b){
+      b.addEventListener('click', function(){
+        var m = b.dataset.mode;
+        if(window.__streamMode === m) return;
+        window.__streamMode = m;
+        window.__liveAt = 0; window.__liveKey = null;
+        render();
+      });
+    });
+    window.__liveAll = ord;
+    window.__liveAt = shown;
+    /* 触底追加。原实现只挂 document 的 scroll 监听 —— 实测在 WebView 里
+       window.scrollTo / 手指滚动都不会让 scroll 冒泡到 document（手动
+       dispatchEvent 才会），所以「滑到底加载更多」在真机上等于没生效。
+       改用 IntersectionObserver 观察底部哨兵，不依赖 scroll 事件冒泡，
+       同时保留 scroll 监听做兜底。 */
+    /* 触底追加。踩过两个坑：
+       ① 只挂 document 的 scroll 监听 —— 实测本 WebView 里 window.scrollTo
+          和手指滚动都不让 scroll 冒泡到 document（手动 dispatchEvent 才会），
+          所以「滑到底加载更多」等于没生效；
+       ② 换成 IntersectionObserver 也不触发（同一环境里 observer 建了、
+          observe 了，回调一次没进）。
+       结论：这个 WebView 的滚动/交叉观察都不可靠，改用「轮询滚动位置」——
+       每 400ms 查一次 scrollY，接近底部就追加。虽然土，但任何环境都能跑，
+       开销只是一次比较（不碰 DOM）。 */
+    if(window.__liveIO){ window.__liveIO.disconnect(); window.__liveIO = null; }
+    if(window.__liveTick){ clearInterval(window.__liveTick); window.__liveTick = null; }
+    /* 哨兵要始终待在列表末尾 —— 追加新内容时用 insertAdjacentHTML
+       会把哨兵挤到中间，所以每次追加后重新 append 一次（append 已存在
+       的节点是移动，不是复制）。 */
+    var sentinel = document.createElement('div');
+    live.appendChild(sentinel);
+    function liveMore(){
+      if(window.__liveAt >= window.__liveAll.length) return false;
+      var next = liveChunk(window.__liveAll, window.__liveAt, CHUNK);
+      window.__liveAt = Math.min(window.__liveAll.length, window.__liveAt + CHUNK);
+      live.insertAdjacentHTML('beforeend', next);
+      sentinel.innerHTML = window.__liveAt >= window.__liveAll.length
+        ? '<div class="wend">— 已经到底了 · 共 ' + window.__liveAll.length + ' 条 —</div>' : '';
+      live.appendChild(sentinel);   // 移动哨兵回末尾
+      return true;
+    }
+    window.__liveMore = liveMore;
+    window.__liveTick = setInterval(function(){
+      if(window.__liveAt >= window.__liveAll.length){
+        clearInterval(window.__liveTick); window.__liveTick = null;
+        return;
+      }
+      var sc = window.scrollY + window.innerHeight;
+      var H = document.documentElement.scrollHeight || document.body.scrollHeight;
+      if(sc >= H - 700) liveMore();
+    }, 400);
+  }
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click', function(ev){
+      ev.preventDefault(); ev.stopPropagation(); copy(b.dataset.uri||'');
+    });
+  });
+  applyFilter();
+}
+function applyFilter(){
+  var nowTs=Date.now()/1000, n=0;
+  /* 有搜索时走独立结果页：三块内容混排，不受当前页签限制 */
+  if (QTERMS.length) { renderSearch(); return; }
+  var live = mode==='live', stock = mode==='stock';
+  document.getElementById('qn').textContent = '';
+  document.getElementById('srchwrap').style.display = 'none';
+  document.getElementById('list').style.display = (live||stock)?'none':'block';
+  document.getElementById('livewrap').style.display = live?'block':'none';
+  var sw = document.getElementById('stockwrap');
+  if(sw) sw.style.display = stock?'block':'none';
+  if(live||stock) return;
+  document.querySelectorAll('.card').forEach(function(c){
+    var big=c.dataset.big==='1', end=parseFloat(c.dataset.end)||0;
+    var tp=c.dataset.t||'';
+    // 礼包码不是抽奖，全部页签统一不显示
+    if (tp === '礼包码') { c.style.display='none'; return; }
+    var ok = mode==='all' || (mode==='big'&&big) ||
+             (mode==='community' && tp==='社区抽奖') ||
+             (mode==='game' && tp!=='社区抽奖') ||
+             (mode==='soon' && end>nowTs && (end-nowTs)<7*86400);
+    c.style.display = ok?'block':'none'; if(ok) n++;
+  });
+  var e=document.getElementById('empty'); if(e) e.style.display = n?'none':'block';
+}
+function toast(msg){
+  var el=document.getElementById('toast'); el.textContent=msg; el.classList.add('on');
+  clearTimeout(el._t); el._t=setTimeout(function(){el.classList.remove('on')},2200);
+}
+function copy(uri){
+  if(!uri){ toast('这条没有 App 链接'); return; }
+  var t=document.createElement('textarea'); t.value=uri;
+  t.style.cssText='position:fixed;top:-1000px;opacity:0';
+  document.body.appendChild(t); t.select();
+  var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(t);
+  if(!ok && navigator.clipboard){ navigator.clipboard.writeText(uri).then(function(){toast('已复制')},function(){toast(uri)}); return; }
+  toast(ok?'已复制 · 粘到浏览器可唤起 TapTap':'复制失败');
+}
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+    t.classList.add('on'); mode=t.dataset.f;
+    setQuery(''); var q=document.getElementById('q'); if(q) q.value='';
+    applyFilter();
+  });
+});
+
+// 搜索框：120ms 防抖，别让每个按键都重排上千条
+var qTimer=null, qEl=document.getElementById('q'), qcEl=document.getElementById('qc');
+function syncClear(){ if(qcEl) qcEl.classList.toggle('on', !!Q); }
+if(qEl){
+  qEl.addEventListener('input', function(){
+    if(qTimer) clearTimeout(qTimer);
+    qTimer=setTimeout(function(){
+      setQuery(qEl.value); syncClear(); applyFilter();
+    }, 120);
+  });
+  qEl.addEventListener('keydown', function(ev){
+    if(ev.key==='Enter'){ ev.preventDefault(); qEl.blur(); }
+    if(ev.key==='Escape'){ qEl.value=''; setQuery(''); syncClear(); applyFilter(); }
+  });
+}
+if(qcEl) qcEl.addEventListener('click', function(){
+  if(qEl) qEl.value=''; setQuery(''); syncClear(); applyFilter();
+});
+
+// 关键：用 script 标签拉 data.js（绕开 fetch 的跨源限制），带时间戳防缓存
+var failStreak = 0, pollTimer = null, lastOk = Date.now();
+function setDot(ok){
+  var d=document.getElementById('dot');
+  d.className = ok ? 'dot' : 'dot off';
+}
+function poll(){
+  if(pollTimer){ clearTimeout(pollTimer); pollTimer=null; }
+  var s=document.createElement('script');
+  s.src='data.js?_='+Date.now();
+  var done=false;
+  // script 标签没有超时机制：连接挂着不回就永远等 —— 用 8 秒兜底
+  var to=setTimeout(function(){ if(!done){ done=true; s.remove(); onFail(); } }, 8000);
+  s.onload=function(){
+    if(done) return; done=true; clearTimeout(to);
+    s.remove();
+    var got = window.__TT_DATA__;
+    // 0 字节/半截文件也算失败，别把空数据当成新数据渲染
+    if(!got || !got.rows){ onFail(); return; }
+    failStreak=0; lastOk=Date.now();
+    DATA=got; setDot(true); render();
+    pollTimer=setTimeout(poll, 15000);
+  };
+  s.onerror=function(){
+    if(done) return; done=true; clearTimeout(to);
+    s.remove(); onFail();
+  };
+  document.head.appendChild(s);
+  function onFail(){
+    failStreak++;
+    setDot(false);
+    // 失败就别等 15 秒了，3 秒后重试，别让页面长时间停在旧数据
+    pollTimer=setTimeout(poll, failStreak>=3 ? 5000 : 3000);
+    var sub=document.getElementById('sub');
+    if(sub) sub.textContent='连接中断，重试中（第 '+failStreak+' 次）· 上次更新 '+fmt(lastOk/1000);
+  }
+}
+poll();
+// ---- 凭证刷新按钮 ----
+// 后端在 127.0.0.1:8765 上直接跑 cookie_refresh.py（沙箱内算 WAF 令牌，1~2 秒），
+// 不用开浏览器。这里只负责点击 + 状态回显。
+var ckBtn=document.getElementById('ckbtn'), ckStat=document.getElementById('ckstat');
+var ckHold=0;                 // 刚操作完的几秒内别让轮询把结果盖掉
+function ckShow(txt, cls){
+  if(!ckStat) return;
+  ckStat.textContent=txt;
+  ckStat.className=cls||'';
+}
+function ckPoll(){
+  if(Date.now()<ckHold) return;      // 还在展示上次刷新的结果，跳过本轮
+  var x=new XMLHttpRequest();
+  x.open('GET','status?_='+Date.now(), true); x.timeout=5000;
+  x.onload=function(){
+    try{
+      var s=JSON.parse(x.responseText);
+      if(s.cookie_dead) ckShow('凭证已失效 · 奖池和流水都采不到，点右边刷新','dead');
+      else if(s.cookie_left<180) ckShow('凭证还剩 '+Math.floor(s.cookie_left/60)+' 分钟','warn');
+      else ckShow('凭证有效 · 还剩 '+Math.floor(s.cookie_left/60)+' 分钟','');
+    }catch(e){ ckShow('凭证状态未知','warn'); }
+  };
+  x.onerror=function(){ ckShow('凭证状态未知（服务未响应）','warn'); };
+  x.send();
+}
+if(ckBtn) ckBtn.addEventListener('click', function(){
+  ckBtn.disabled=true; var old=ckBtn.textContent; ckBtn.textContent='刷新中…';
+  ckShow('正在重算凭证并重采库存…','');
+  var x=new XMLHttpRequest();
+  x.open('GET','refresh?_='+Date.now(), true); x.timeout=300000;
+  x.onload=function(){
+    ckBtn.disabled=false; ckBtn.textContent=old;
+    try{
+      var r=JSON.parse(x.responseText);
+      if(r.ok){
+        ckHold=Date.now()+8000;
+        ckShow('已刷新（'+r.sec+'s）· '+r.steps.join(' / '),'');
+        toast('凭证已刷新'); poll();
+        setTimeout(ckPoll, 8500);
+      }
+      else ckShow('刷新失败：'+(r.why||'未知原因'),'dead');
+    }catch(e){ ckShow('刷新返回异常','dead'); }
+  };
+  x.onerror=function(){
+    ckBtn.disabled=false; ckBtn.textContent=old;
+    ckShow('刷新失败：服务未响应','dead');
+  };
+  x.ontimeout=function(){
+    ckBtn.disabled=false; ckBtn.textContent=old;
+    ckShow('刷新超时（做了什么？检查 monitor.log）','dead');
+  };
+  x.send();
+});
+ckPoll(); setInterval(ckPoll, 60000);
+// 剩余时间每秒走字（不等新数据）
+setInterval(function(){
+  var nowTs=Date.now()/1000;
+  document.querySelectorAll('.card').forEach(function(c){
+    var end=parseFloat(c.dataset.end)||0;
+    var el=c.querySelector('.left'); if(!el||!end) return;
+    el.textContent=leftTxt(end);
+    el.className='left'+((end>nowTs&&(end-nowTs)<24*3600)?' urgent':'');
+  });
+}, 30000);
+</script>
+</body></html>
