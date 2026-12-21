@@ -40,7 +40,9 @@ jobs:
         run: python3 win_worker.py || true
 
       - name: 重建看板
-        run: python3 board.py
+        run: |
+          python3 board.py
+          cp board.html index.html
 
       - name: 提交并推送
         run: |

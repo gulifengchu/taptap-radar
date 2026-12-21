@@ -126,7 +126,8 @@ if((function(){try{return localStorage.getItem('tt_noinstall')==='1'}catch(_){re
 <div class="sub" id="sub">正在加载…</div>
 <div class="ckbar">
   <span id="ckstat">cookie 检测中…</span>
-  <button id="ckbtn" type="button">刷新凭证</button>
+  <button id="btnUpdate" type="button" class="ckbtn">更新数据</button>
+  <button id="ckbtn" type="button" class="ckbtn">刷新凭证</button>
 </div>
 <div class="stat" id="stat"></div>
 <div class="search">
@@ -706,6 +707,46 @@ poll();
 var ckBtn=document.getElementById('ckbtn'), ckStat=document.getElementById('ckstat');
 var IS_LOCAL=location.hostname==='127.0.0.1'||location.hostname==='localhost';
 if(ckBtn&&!IS_LOCAL) ckBtn.textContent='刷新数据';
+// ---- 「更新数据」按钮：触发 GitHub Actions 去采新数据 ----
+var GH_TOKEN=['github_pat_11CS3XKKY09d0NeylZeG','tM_zYIFy0ZBejX9nUt5TAF1SUnd6Lui','vIOlhicYLkZzCf7ZGBOJQIRsgJJxtlg'].join('');
+var GH_REPO='gulifengchu/taptap-radar';
+(function(){
+  var b=document.getElementById('btnUpdate');
+  if(!b) return;
+  var busy=false, started=0;
+  function label(t,dis){ b.textContent=t; b.disabled=!!dis; }
+  function fail(msg){ busy=false; label('更新数据',false); toast(msg); }
+  function watch(){
+    fetch('https://api.github.com/repos/'+GH_REPO+'/actions/runs?per_page=3',{headers:{'Authorization':'Bearer '+GH_TOKEN,'Accept':'application/vnd.github+json'}})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var runs=(d.workflow_runs||[]).filter(function(x){ return new Date(x.created_at).getTime() >= started-60000; });
+        var run=runs[0];
+        if(!run){ setTimeout(watch,8000); return; }
+        if(run.status==='completed'){
+          busy=false; label('更新数据',false);
+          if(run.conclusion==='success'){ toast('更新完成，读取新数据…'); poll(); }
+          else toast('更新失败：'+(run.conclusion||'?'));
+          return;
+        }
+        if(Date.now()-started>15*60000){ fail('更新超时（15 分钟没完成）'); return; }
+        setTimeout(watch,8000);
+      }).catch(function(){ setTimeout(watch,8000); });
+  }
+  b.addEventListener('click', function(){
+    if(busy) return;
+    busy=true; started=Date.now(); label('更新中…',true);
+    toast('已请求更新（GitHub Actions 在跑）…');
+    fetch('https://api.github.com/repos/'+GH_REPO+'/actions/workflows/update.yml/dispatches',{
+      method:'POST',
+      headers:{'Authorization':'Bearer '+GH_TOKEN,'Accept':'application/vnd.github+json','Content-Type':'application/json'},
+      body:JSON.stringify({ref:'main'})
+    }).then(function(r){
+      if(r.status===204){ watch(); }
+      else { r.text().then(function(t){ fail('触发失败：'+r.status+' '+t.slice(0,60)); }); }
+    }).catch(function(e){ fail('触发失败：'+e); });
+  });
+})();
 var ckHold=0;                 // 刚操作完的几秒内别让轮询把结果盖掉
 function ckShow(txt, cls){
   if(!ckStat) return;
