@@ -1,0 +1,12 @@
+{
+  "name": "TapTap 抽奖雷达",
+  "short_name": "抽奖雷达",
+  "start_url": "./board.html",
+  "display": "standalone",
+  "background_color": "#0d1017",
+  "theme_color": "#6a249a",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
