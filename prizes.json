@@ -1,0 +1,3976 @@
+{
+ "at": "2026-12-22 01:46:48",
+ "ok": 47,
+ "waf": 0,
+ "items": [
+  {
+   "lid": "1297",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:31",
+   "prizes": [
+    {
+     "id": 165629,
+     "title": "一加Ace 6T 12+512",
+     "raw_title": "一加Ace 6T 12+512",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 2e-05,
+     "expired": 1799337599
+    },
+    {
+     "id": 165630,
+     "title": "重力星球狗65W氮化镓充电器+狗窝插座",
+     "raw_title": "重力星球狗65W氮化镓充电器+狗窝插座",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.0002,
+     "expired": 1799337599
+    },
+    {
+     "id": 165631,
+     "title": "京东卡100元",
+     "raw_title": "京东卡100元",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1799337599
+    },
+    {
+     "id": 165632,
+     "title": "定制POLO衫",
+     "raw_title": "定制POLO衫",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.0002,
+     "expired": 1799337599
+    },
+    {
+     "id": 165633,
+     "title": "品胜120W闪充数据线",
+     "raw_title": "品胜120W闪充数据线",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1799337599
+    },
+    {
+     "id": 165634,
+     "title": "京东卡50元",
+     "raw_title": "京东卡50元",
+     "type": 1,
+     "total": 4,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1799337599
+    },
+    {
+     "id": 165635,
+     "title": "京东卡10元",
+     "raw_title": "京东卡10元",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1799337599
+    }
+   ]
+  },
+  {
+   "lid": "1299",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:31",
+   "prizes": [
+    {
+     "id": 165663,
+     "title": "小米15 16G+512G",
+     "raw_title": "小米15 16G+512G",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 2e-05,
+     "expired": 1799337540
+    },
+    {
+     "id": 165664,
+     "title": "小米Redmi 投影仪3",
+     "raw_title": "小米Redmi 投影仪3",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 5e-05,
+     "expired": 1799337540
+    },
+    {
+     "id": 165665,
+     "title": "荣耀手表2",
+     "raw_title": "荣耀手表2",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0002,
+     "expired": 1799337540
+    },
+    {
+     "id": 165666,
+     "title": "京东e卡-100元",
+     "raw_title": "京东e卡-100元",
+     "type": 2,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1799337540
+    },
+    {
+     "id": 165667,
+     "title": "京东e卡-50元",
+     "raw_title": "京东e卡-50元",
+     "type": 2,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1799337540
+    },
+    {
+     "id": 165668,
+     "title": "京东e卡-30元",
+     "raw_title": "京东e卡-30元",
+     "type": 2,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1799337540
+    },
+    {
+     "id": 165669,
+     "title": "游戏小卡（款式随机）",
+     "raw_title": "游戏小卡（款式随机）",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1799337540
+    },
+    {
+     "id": 169946,
+     "title": "测试资格",
+     "raw_title": "测试资格",
+     "type": 1,
+     "total": 1000,
+     "inventory": 0,
+     "probability": 0.01,
+     "expired": 1799337599
+    }
+   ]
+  },
+  {
+   "lid": "1315",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:32",
+   "prizes": [
+    {
+     "id": 169916,
+     "title": "REDMI Turbo 5 Max",
+     "raw_title": "REDMI Turbo 5 Max ",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 1e-05,
+     "expired": 1801065599
+    },
+    {
+     "id": 169917,
+     "title": "罗技 G304 无线游戏鼠标",
+     "raw_title": "罗技 G304 无线游戏鼠标",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 3e-05,
+     "expired": 1801065599
+    },
+    {
+     "id": 169918,
+     "title": "战舰移动2服装套装",
+     "raw_title": "战舰移动2服装套装",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.0002,
+     "expired": 1801065599
+    },
+    {
+     "id": 169919,
+     "title": "战舰移动2POLO衫",
+     "raw_title": "战舰移动2POLO衫",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1801065599
+    },
+    {
+     "id": 169920,
+     "title": "战舰移动2短裤",
+     "raw_title": "战舰移动2短裤",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1801065599
+    },
+    {
+     "id": 169921,
+     "title": "惠普 PD1 电竞鼠标垫",
+     "raw_title": "惠普 PD1 电竞鼠标垫",
+     "type": 1,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1801065599
+    },
+    {
+     "id": 170181,
+     "title": "50元京东卡",
+     "raw_title": "50元京东卡",
+     "type": 2,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.0008,
+     "expired": 1801065599
+    },
+    {
+     "id": 170182,
+     "title": "100元京东卡",
+     "raw_title": "100元京东卡",
+     "type": 2,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.0006,
+     "expired": 1801065599
+    }
+   ]
+  },
+  {
+   "lid": "1320",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:32",
+   "prizes": [
+    {
+     "id": 170207,
+     "title": "HUAWEI Mate 80",
+     "raw_title": "HUAWEI Mate 80",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 1e-05,
+     "expired": 1799337540
+    },
+    {
+     "id": 170208,
+     "title": "HUAWEI WATCH D2",
+     "raw_title": "HUAWEI WATCH D2",
+     "type": 1,
+     "total": 2,
+     "inventory": 1,
+     "probability": 2e-05,
+     "expired": 1799337540
+    },
+    {
+     "id": 170209,
+     "title": "HUAWEI WATCH FIT 4",
+     "raw_title": "HUAWEI WATCH FIT 4",
+     "type": 1,
+     "total": 3,
+     "inventory": 3,
+     "probability": 2e-05,
+     "expired": 1799337540
+    },
+    {
+     "id": 170210,
+     "title": "葡萄牙联名足球",
+     "raw_title": "葡萄牙联名足球",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1799337540
+    },
+    {
+     "id": 170211,
+     "title": "葡萄牙联名围巾",
+     "raw_title": "葡萄牙联名围巾",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.01,
+     "expired": 1799337540
+    },
+    {
+     "id": 170212,
+     "title": "定制鼠标垫",
+     "raw_title": "定制鼠标垫",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.01,
+     "expired": 1799337540
+    },
+    {
+     "id": 170213,
+     "title": "葡萄牙国家队胸针",
+     "raw_title": "葡萄牙国家队胸针",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.02,
+     "expired": 1799337540
+    },
+    {
+     "id": 170214,
+     "title": "葡萄牙毛绒球衣挂件",
+     "raw_title": "葡萄牙毛绒球衣挂件",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.05,
+     "expired": 1799337540
+    }
+   ]
+  },
+  {
+   "lid": "1322",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:32",
+   "prizes": [
+    {
+     "id": 170505,
+     "title": "ps5 国行数字轻薄版",
+     "raw_title": "ps5 国行数字轻薄版",
+     "type": 1,
+     "total": 2,
+     "inventory": 2,
+     "probability": 2e-05,
+     "expired": 1798646340
+    },
+    {
+     "id": 170506,
+     "title": "华硕天选TX75磁轴游戏键盘TTC烈焰黄 万磁王轴",
+     "raw_title": "华硕天选TX75磁轴游戏键盘TTC烈焰黄 万磁王轴",
+     "type": 1,
+     "total": 6,
+     "inventory": 6,
+     "probability": 1e-05,
+     "expired": 1798646340
+    },
+    {
+     "id": 170507,
+     "title": "ROG月刃2ACE电竞鼠标",
+     "raw_title": "ROG月刃2ACE电竞鼠标",
+     "type": 1,
+     "total": 3,
+     "inventory": 3,
+     "probability": 5e-05,
+     "expired": 1798646340
+    },
+    {
+     "id": 170508,
+     "title": "50元天猫超市卡",
+     "raw_title": "50元天猫超市卡",
+     "type": 1,
+     "total": 50,
+     "inventory": 30,
+     "probability": 0.001,
+     "expired": 1798646340
+    },
+    {
+     "id": 170509,
+     "title": "人物立牌（随机款）",
+     "raw_title": "人物立牌（随机款）",
+     "type": 1,
+     "total": 20,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1798646340
+    },
+    {
+     "id": 170510,
+     "title": "吧唧（随机款）",
+     "raw_title": "吧唧（随机款）",
+     "type": 1,
+     "total": 35,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1798646340
+    },
+    {
+     "id": 170511,
+     "title": "冰箱贴（随机款）",
+     "raw_title": "冰箱贴（随机款）",
+     "type": 1,
+     "total": 35,
+     "inventory": 11,
+     "probability": 0.001,
+     "expired": 1798646340
+    },
+    {
+     "id": 170515,
+     "title": "巅峰礼包",
+     "raw_title": "巅峰礼包",
+     "type": 2,
+     "total": 50000,
+     "inventory": 39213,
+     "probability": 0.5,
+     "expired": 1798646340
+    }
+   ]
+  },
+  {
+   "lid": "1326",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:33",
+   "prizes": [
+    {
+     "id": 171167,
+     "title": "iPhone Duo 折叠屏手机",
+     "raw_title": "iPhone Duo 折叠屏手机",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 2e-05,
+     "expired": 1799337540
+    },
+    {
+     "id": 171168,
+     "title": "苹果 AirPods Pro 第三代 2",
+     "raw_title": "苹果 AirPods Pro 第三代 2",
+     "type": 1,
+     "total": 2,
+     "inventory": 1,
+     "probability": 5e-05,
+     "expired": 1799337540
+    },
+    {
+     "id": 171169,
+     "title": "罗技GPW5雪豹无线鼠标",
+     "raw_title": "罗技GPW5雪豹无线鼠标",
+     "type": 1,
+     "total": 3,
+     "inventory": 0,
+     "probability": 5e-05,
+     "expired": 1799337540
+    },
+    {
+     "id": 171170,
+     "title": "小米智能音箱",
+     "raw_title": "小米智能音箱",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1799337540
+    },
+    {
+     "id": 171171,
+     "title": "小米手环11",
+     "raw_title": "小米手环11",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.0002,
+     "expired": 1799337540
+    },
+    {
+     "id": 171172,
+     "title": "B站大会员季卡",
+     "raw_title": "B站大会员季卡",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1799337540
+    },
+    {
+     "id": 171173,
+     "title": "周边鼠标垫",
+     "raw_title": "周边鼠标垫",
+     "type": 1,
+     "total": 30,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1799337540
+    },
+    {
+     "id": 171174,
+     "title": "周边明信片",
+     "raw_title": "周边明信片",
+     "type": 1,
+     "total": 30,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1799337540
+    }
+   ]
+  },
+  {
+   "lid": "1333",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:33",
+   "prizes": [
+    {
+     "id": 172123,
+     "title": "PS5",
+     "raw_title": "PS5",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 2e-05,
+     "expired": 1799337540
+    },
+    {
+     "id": 172124,
+     "title": "Xiaomi 耳夹式耳机",
+     "raw_title": "Xiaomi 耳夹式耳机",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0001,
+     "expired": 1799337540
+    },
+    {
+     "id": 172125,
+     "title": "雷蛇（Razer）炼狱蝰蛇V3pro专业版无线鼠标*1",
+     "raw_title": "雷蛇（Razer）炼狱蝰蛇V3pro专业版无线鼠标*1",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0001,
+     "expired": 1799337540
+    },
+    {
+     "id": 172126,
+     "title": "雷蛇（Razer）骑仕V3 游戏手柄",
+     "raw_title": "雷蛇（Razer）骑仕V3 游戏手柄",
+     "type": 1,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1799337540
+    },
+    {
+     "id": 172127,
+     "title": "安克磁吸充电宝",
+     "raw_title": "安克磁吸充电宝",
+     "type": 1,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1799337540
+    },
+    {
+     "id": 172128,
+     "title": "小米手环10",
+     "raw_title": "小米手环10",
+     "type": 1,
+     "total": 6,
+     "inventory": 0,
+     "probability": 0.005,
+     "expired": 1799337540
+    },
+    {
+     "id": 172130,
+     "title": "50元京东E卡",
+     "raw_title": "50元京东E卡",
+     "type": 2,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1799337540
+    },
+    {
+     "id": 172135,
+     "title": "30元京东E卡",
+     "raw_title": "30元京东E卡",
+     "type": 2,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1799337540
+    }
+   ]
+  },
+  {
+   "lid": "1335",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:33",
+   "prizes": [
+    {
+     "id": 172969,
+     "title": "PlayStation 5 Pro 国行",
+     "raw_title": "PlayStation 5 Pro 国行",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 1e-05,
+     "expired": 1797782399
+    },
+    {
+     "id": 172970,
+     "title": "《白银之城》亚克力立牌A款",
+     "raw_title": "《白银之城》亚克力立牌A款",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.0001,
+     "expired": 1797782399
+    },
+    {
+     "id": 172971,
+     "title": "《白银之城》亚克力立牌B款",
+     "raw_title": "《白银之城》亚克力立牌B款",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.0001,
+     "expired": 1797782399
+    },
+    {
+     "id": 172972,
+     "title": "《白银之城》角色亚克力立牌馨西亚二世款",
+     "raw_title": "《白银之城》角色亚克力立牌馨西亚二世款",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.0006,
+     "expired": 1797782399
+    },
+    {
+     "id": 172973,
+     "title": "《白银之城》数探事务所 挂画",
+     "raw_title": "《白银之城》数探事务所 挂画",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1797782399
+    },
+    {
+     "id": 172974,
+     "title": "《白银之城》亚克力色纸-中文版",
+     "raw_title": "《白银之城》亚克力色纸-中文版",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1797782399
+    },
+    {
+     "id": 172975,
+     "title": "《白银之城》角色资料袋套袋",
+     "raw_title": "《白银之城》角色资料袋套袋",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1797782399
+    },
+    {
+     "id": 172981,
+     "title": "《白银之城》杯垫-中文版（随机角色）",
+     "raw_title": "《白银之城》杯垫-中文版（随机角色）",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1797782399
+    }
+   ]
+  },
+  {
+   "lid": "1337",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:34",
+   "prizes": [
+    {
+     "id": 173146,
+     "title": "华硕ROG绝神27电脑显示器",
+     "raw_title": "华硕ROG绝神27电脑显示器",
+     "type": 1,
+     "total": 2,
+     "inventory": 1,
+     "probability": 2e-05,
+     "expired": 1798041599
+    },
+    {
+     "id": 173147,
+     "title": "PS5 Pro 数字版",
+     "raw_title": "PS5 Pro 数字版",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 1e-05,
+     "expired": 1798041599
+    },
+    {
+     "id": 173148,
+     "title": "雷蛇猎魂光蛛V3游戏键盘",
+     "raw_title": "雷蛇猎魂光蛛V3游戏键盘",
+     "type": 1,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.0001,
+     "expired": 1798041599
+    },
+    {
+     "id": 173149,
+     "title": "塔吉多方形抱枕",
+     "raw_title": "塔吉多方形抱枕",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.0002,
+     "expired": 1798041599
+    },
+    {
+     "id": 173152,
+     "title": "随机角色亚克力双插立牌",
+     "raw_title": "随机角色亚克力双插立牌",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1798041599
+    },
+    {
+     "id": 173154,
+     "title": "随机鼠标垫",
+     "raw_title": "随机鼠标垫",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1798041599
+    },
+    {
+     "id": 173155,
+     "title": "随机角色细砂镭射徽章",
+     "raw_title": "随机角色细砂镭射徽章",
+     "type": 1,
+     "total": 20,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1798041599
+    },
+    {
+     "id": 173156,
+     "title": "亚克力酒瓶转转冰箱贴",
+     "raw_title": "亚克力酒瓶转转冰箱贴",
+     "type": 1,
+     "total": 20,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1798041599
+    }
+   ]
+  },
+  {
+   "lid": "1338",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:34",
+   "prizes": [
+    {
+     "id": 173165,
+     "title": "iPhone17手机",
+     "raw_title": "iPhone17手机",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 1e-05,
+     "expired": 1798732740
+    },
+    {
+     "id": 173166,
+     "title": "AirPods Pro 3",
+     "raw_title": "AirPods Pro 3",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 2e-05,
+     "expired": 1798732740
+    },
+    {
+     "id": 173167,
+     "title": "招惹不起的鹅公仔",
+     "raw_title": "招惹不起的鹅公仔",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1798732740
+    },
+    {
+     "id": 173168,
+     "title": "被甩晕了的熊公仔",
+     "raw_title": "被甩晕了的熊公仔",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1798732740
+    },
+    {
+     "id": 173169,
+     "title": "毛绒挂件九流鼠",
+     "raw_title": "毛绒挂件九流鼠",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1798732740
+    },
+    {
+     "id": 173177,
+     "title": "游戏道具礼包",
+     "raw_title": "游戏道具礼包",
+     "type": 2,
+     "total": 80763,
+     "inventory": 70145,
+     "probability": null,
+     "expired": 1798732740
+    }
+   ]
+  },
+  {
+   "lid": "1341",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:34",
+   "prizes": [
+    {
+     "id": 173729,
+     "title": "PS5 数字版",
+     "raw_title": "PS5 数字版",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 2e-05,
+     "expired": 1799337540
+    },
+    {
+     "id": 173730,
+     "title": "CHERRYMX8.3 无线机械键盘",
+     "raw_title": "CHERRYMX8.3 无线机械键盘",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 5e-05,
+     "expired": 1799337540
+    },
+    {
+     "id": 173731,
+     "title": "苗鸡包",
+     "raw_title": "苗鸡包",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1799337540
+    },
+    {
+     "id": 173732,
+     "title": "亚克力挂件",
+     "raw_title": "亚克力挂件",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1799337540
+    },
+    {
+     "id": 173733,
+     "title": "鼠标垫",
+     "raw_title": "鼠标垫",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1799337540
+    },
+    {
+     "id": 173734,
+     "title": "角色立牌",
+     "raw_title": "角色立牌",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1799337540
+    },
+    {
+     "id": 173735,
+     "title": "毛绒吧唧",
+     "raw_title": "毛绒吧唧",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1799337540
+    }
+   ]
+  },
+  {
+   "lid": "1345",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:35",
+   "prizes": [
+    {
+     "id": 174466,
+     "title": "任天堂二代 NS2（港版单机+便携收纳包）",
+     "raw_title": "任天堂二代 NS2（港版单机+便携收纳包）",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 1e-05,
+     "expired": 1802620799
+    },
+    {
+     "id": 174467,
+     "title": "iPad A16（银色）",
+     "raw_title": "iPad A16（银色）",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 2e-05,
+     "expired": 1802620799
+    },
+    {
+     "id": 174468,
+     "title": "AirPods 5（配USB-C充电盒）",
+     "raw_title": "AirPods 5（配USB-C充电盒）",
+     "type": 1,
+     "total": 3,
+     "inventory": 1,
+     "probability": 0.0001,
+     "expired": 1802620799
+    },
+    {
+     "id": 174469,
+     "title": "《仙境传说3》限量版卡册",
+     "raw_title": "《仙境传说3》限量版卡册",
+     "type": 1,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1802620799
+    },
+    {
+     "id": 174470,
+     "title": "趴趴猫头饰",
+     "raw_title": "趴趴猫头饰",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1802620799
+    },
+    {
+     "id": 174471,
+     "title": "鬼女吧唧",
+     "raw_title": "鬼女吧唧",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1802620799
+    },
+    {
+     "id": 174472,
+     "title": "50元京东卡",
+     "raw_title": "50元京东卡",
+     "type": 1,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1802620799
+    }
+   ]
+  },
+  {
+   "lid": "1348",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:35",
+   "prizes": [
+    {
+     "id": 175272,
+     "title": "OPPO Pad Air2",
+     "raw_title": "OPPO Pad Air2",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0001,
+     "expired": 1797782340
+    },
+    {
+     "id": 175273,
+     "title": "JBL 蓝牙音箱 GO3 音乐金砖",
+     "raw_title": "JBL 蓝牙音箱 GO3 音乐金砖",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1797782340
+    },
+    {
+     "id": 175274,
+     "title": "索尼PSS 无线游戏手柄",
+     "raw_title": "索尼PSS 无线游戏手柄",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1797782340
+    },
+    {
+     "id": 175275,
+     "title": "战甲立牌",
+     "raw_title": "战甲立牌",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1797782340
+    },
+    {
+     "id": 175276,
+     "title": "熊猫头套",
+     "raw_title": "熊猫头套",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1797782340
+    },
+    {
+     "id": 175277,
+     "title": "100元京东卡",
+     "raw_title": "100元京东卡",
+     "type": 2,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1797782340
+    },
+    {
+     "id": 175278,
+     "title": "50元京东卡",
+     "raw_title": "50元京东卡",
+     "type": 2,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1797782340
+    },
+    {
+     "id": 175279,
+     "title": "30元京东卡",
+     "raw_title": "30元京东卡",
+     "type": 2,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1797782340
+    },
+    {
+     "id": 175280,
+     "title": "三周年庆礼包",
+     "raw_title": "三周年庆礼包",
+     "type": 2,
+     "total": 10000,
+     "inventory": 9675,
+     "probability": 0.01,
+     "expired": 1797782340
+    }
+   ]
+  },
+  {
+   "lid": "1350",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:35",
+   "prizes": [
+    {
+     "id": 175355,
+     "title": "PS5数字版",
+     "raw_title": "PS5数字版",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0002,
+     "expired": 1798387140
+    },
+    {
+     "id": 175356,
+     "title": "罗技游戏键盘",
+     "raw_title": "罗技游戏键盘",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0002,
+     "expired": 1798387140
+    },
+    {
+     "id": 175357,
+     "title": "ROG无线游戏手柄",
+     "raw_title": "ROG无线游戏手柄",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0002,
+     "expired": 1798387140
+    },
+    {
+     "id": 175358,
+     "title": "200元米币",
+     "raw_title": "200元米币",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.0004,
+     "expired": 1798387140
+    },
+    {
+     "id": 175363,
+     "title": "100元京东卡",
+     "raw_title": "100元京东卡",
+     "type": 2,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.0004,
+     "expired": 1798387140
+    },
+    {
+     "id": 175364,
+     "title": "赛尔号鼠标垫",
+     "raw_title": "赛尔号鼠标垫",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1798387140
+    },
+    {
+     "id": 175365,
+     "title": "赛尔号立牌",
+     "raw_title": "赛尔号立牌",
+     "type": 1,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.0006,
+     "expired": 1798387140
+    },
+    {
+     "id": 175366,
+     "title": "雷伊盖亚随机款拼接立牌",
+     "raw_title": "雷伊盖亚随机款拼接立牌",
+     "type": 1,
+     "total": 4,
+     "inventory": 0,
+     "probability": 0.0008,
+     "expired": 1798387140
+    }
+   ]
+  },
+  {
+   "lid": "1351",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:36",
+   "prizes": [
+    {
+     "id": 175521,
+     "title": "HUAWEI MatePad Air Z",
+     "raw_title": "HUAWEI MatePad Air Z",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 2e-05,
+     "expired": 1801670399
+    },
+    {
+     "id": 175522,
+     "title": "严选无线快充蓝牙耳机",
+     "raw_title": "严选无线快充蓝牙耳机",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.0002,
+     "expired": 1801670399
+    },
+    {
+     "id": 175523,
+     "title": "严选无线便携多功能榨汁杯",
+     "raw_title": "严选无线便携多功能榨汁杯",
+     "type": 1,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.0002,
+     "expired": 1801670399
+    },
+    {
+     "id": 175524,
+     "title": "第五人格变脸公仔随机款",
+     "raw_title": "第五人格变脸公仔随机款",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1801670399
+    },
+    {
+     "id": 175525,
+     "title": "流沙亚克力摆件随机款",
+     "raw_title": "流沙亚克力摆件随机款",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1801670399
+    },
+    {
+     "id": 175526,
+     "title": "冰霜国度主题徽章（套装）",
+     "raw_title": "冰霜国度主题徽章（套装）",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1801670399
+    },
+    {
+     "id": 175527,
+     "title": "拼装工坊真理之下主题-mini吧唧（套装）",
+     "raw_title": "拼装工坊真理之下主题-mini吧唧（套装）",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1801670399
+    },
+    {
+     "id": 175533,
+     "title": "下载抽奖礼包",
+     "raw_title": "下载抽奖礼包",
+     "type": 2,
+     "total": 20000,
+     "inventory": 0,
+     "probability": 0.5,
+     "expired": 1801065599
+    }
+   ]
+  },
+  {
+   "lid": "1355",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:36",
+   "prizes": [
+    {
+     "id": 175904,
+     "title": "Switch 2 主机",
+     "raw_title": "Switch 2 主机",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 1e-05,
+     "expired": 1798214340
+    },
+    {
+     "id": 175905,
+     "title": "富士拍立得 mini 13",
+     "raw_title": "富士拍立得 mini 13",
+     "type": 1,
+     "total": 2,
+     "inventory": 2,
+     "probability": 2e-05,
+     "expired": 1798214340
+    },
+    {
+     "id": 175906,
+     "title": "蜡笔小新联名键帽",
+     "raw_title": "蜡笔小新联名键帽",
+     "type": 1,
+     "total": 5,
+     "inventory": 5,
+     "probability": 0.0001,
+     "expired": 1798214340
+    },
+    {
+     "id": 175907,
+     "title": "蜡笔小新电动牙刷",
+     "raw_title": "蜡笔小新电动牙刷",
+     "type": 1,
+     "total": 3,
+     "inventory": 3,
+     "probability": 3e-05,
+     "expired": 1798214340
+    },
+    {
+     "id": 175908,
+     "title": "蜡笔小新盲盒",
+     "raw_title": "蜡笔小新盲盒",
+     "type": 1,
+     "total": 10,
+     "inventory": 10,
+     "probability": 5e-05,
+     "expired": 1798214340
+    },
+    {
+     "id": 175909,
+     "title": "京东E卡 20元",
+     "raw_title": "京东E卡 20元",
+     "type": 2,
+     "total": 15,
+     "inventory": 15,
+     "probability": 0.0002,
+     "expired": 1798214340
+    },
+    {
+     "id": 175910,
+     "title": "高级游戏礼包",
+     "raw_title": "高级游戏礼包",
+     "type": 2,
+     "total": 5000,
+     "inventory": 3221,
+     "probability": 0.3,
+     "expired": 1798214340
+    },
+    {
+     "id": 175911,
+     "title": "中级游戏礼包",
+     "raw_title": "中级游戏礼包",
+     "type": 2,
+     "total": 30000,
+     "inventory": 27593,
+     "probability": 0.4,
+     "expired": 1798214340
+    }
+   ]
+  },
+  {
+   "lid": "1357",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:37",
+   "prizes": [
+    {
+     "id": 175919,
+     "title": "大疆Osmo Action5 Pro",
+     "raw_title": "大疆Osmo Action5 Pro",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0001,
+     "expired": 1798300740
+    },
+    {
+     "id": 175920,
+     "title": "外星人游戏耳机",
+     "raw_title": "外星人游戏耳机",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1798300740
+    },
+    {
+     "id": 175921,
+     "title": "罗技G703无线游戏鼠标",
+     "raw_title": "罗技G703无线游戏鼠标",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1798300740
+    },
+    {
+     "id": 175922,
+     "title": "破茧75机械键盘",
+     "raw_title": "破茧75机械键盘",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1798300740
+    },
+    {
+     "id": 175923,
+     "title": "荣耀手环9",
+     "raw_title": "荣耀手环9",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1798300740
+    },
+    {
+     "id": 175924,
+     "title": "重力星球狗氮充电器",
+     "raw_title": "重力星球狗氮充电器",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1798300740
+    },
+    {
+     "id": 175925,
+     "title": "100元京东卡",
+     "raw_title": "100元京东卡",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1798300740
+    },
+    {
+     "id": 175926,
+     "title": "50元京东卡",
+     "raw_title": "50元京东卡",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1798300740
+    }
+   ]
+  },
+  {
+   "lid": "1359",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:37",
+   "prizes": [
+    {
+     "id": 176020,
+     "title": "iPad Air13 256GB",
+     "raw_title": "iPad Air13 256GB",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0001,
+     "expired": 1801065540
+    },
+    {
+     "id": 176021,
+     "title": "影石 GO 3S 4K拇指相机",
+     "raw_title": "影石 GO 3S 4K拇指相机",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0002,
+     "expired": 1801065540
+    },
+    {
+     "id": 176022,
+     "title": "NBA正版T恤",
+     "raw_title": "NBA正版T恤",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1801065540
+    },
+    {
+     "id": 176023,
+     "title": "100元万达电影卡",
+     "raw_title": "100元万达电影卡",
+     "type": 1,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.0007,
+     "expired": 1801065540
+    },
+    {
+     "id": 176024,
+     "title": "300元京东卡",
+     "raw_title": "300元京东卡",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.003,
+     "expired": 1801065540
+    },
+    {
+     "id": 176025,
+     "title": "威尔逊篮球",
+     "raw_title": "威尔逊篮球",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.003,
+     "expired": 1801065540
+    },
+    {
+     "id": 176026,
+     "title": "100元京东卡",
+     "raw_title": "100元京东卡",
+     "type": 1,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.006,
+     "expired": 1801065540
+    },
+    {
+     "id": 176027,
+     "title": "50元京东卡",
+     "raw_title": "50元京东卡",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.006,
+     "expired": 1801065540
+    }
+   ]
+  },
+  {
+   "lid": "1362",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:37",
+   "prizes": [
+    {
+     "id": 176475,
+     "title": "外星人（Alienware）游戏本星舰16X",
+     "raw_title": "外星人（Alienware）游戏本星舰16X",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 1e-05,
+     "expired": 1799337540
+    },
+    {
+     "id": 176476,
+     "title": "PS5 数字版",
+     "raw_title": "PS5 数字版",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 1e-05,
+     "expired": 1799337540
+    },
+    {
+     "id": 176477,
+     "title": "菜鸡玩偶",
+     "raw_title": "菜鸡玩偶",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1799337540
+    },
+    {
+     "id": 176478,
+     "title": "奇波毛绒玩偶",
+     "raw_title": "奇波毛绒玩偶",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1799337540
+    },
+    {
+     "id": 176479,
+     "title": "亚克力挂件",
+     "raw_title": "亚克力挂件",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1799337540
+    },
+    {
+     "id": 176480,
+     "title": "角色立牌",
+     "raw_title": "角色立牌",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1799337540
+    },
+    {
+     "id": 176481,
+     "title": "毛绒吧唧",
+     "raw_title": "毛绒吧唧",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1799337540
+    }
+   ]
+  },
+  {
+   "lid": "1364",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:38",
+   "prizes": [
+    {
+     "id": 176508,
+     "title": "彩虹补给箱x1",
+     "raw_title": "彩虹补给箱x1",
+     "type": 2,
+     "total": 500000,
+     "inventory": 453508,
+     "probability": 0.24,
+     "expired": 1798214399
+    },
+    {
+     "id": 176509,
+     "title": "季票勋章x60",
+     "raw_title": "季票勋章x60",
+     "type": 2,
+     "total": 500000,
+     "inventory": 469043,
+     "probability": 0.16,
+     "expired": 1798214399
+    },
+    {
+     "id": 176510,
+     "title": "任务卡x3",
+     "raw_title": "任务卡x3",
+     "type": 2,
+     "total": 500000,
+     "inventory": 468929,
+     "probability": 0.16,
+     "expired": 1798214399
+    },
+    {
+     "id": 176511,
+     "title": "金玫瑰x3",
+     "raw_title": "金玫瑰x3",
+     "type": 2,
+     "total": 500000,
+     "inventory": 469423,
+     "probability": 0.16,
+     "expired": 1798214399
+    },
+    {
+     "id": 176512,
+     "title": "房间卡x1",
+     "raw_title": "房间卡x1",
+     "type": 2,
+     "total": 500000,
+     "inventory": 478785,
+     "probability": 0.11,
+     "expired": 1798214399
+    },
+    {
+     "id": 176513,
+     "title": "缤纷补给箱钥匙x30",
+     "raw_title": "缤纷补给箱钥匙x30",
+     "type": 2,
+     "total": 500000,
+     "inventory": 478745,
+     "probability": 0.11,
+     "expired": 1798214399
+    },
+    {
+     "id": 176514,
+     "title": "缤纷补给箱钥匙x60",
+     "raw_title": "缤纷补给箱钥匙x60",
+     "type": 2,
+     "total": 500000,
+     "inventory": 490701,
+     "probability": 0.05,
+     "expired": 1798214399
+    },
+    {
+     "id": 176518,
+     "title": "糖果x6480",
+     "raw_title": "糖果x6480",
+     "type": 2,
+     "total": 10,
+     "inventory": 9,
+     "probability": 1e-05,
+     "expired": 1798214399
+    }
+   ]
+  },
+  {
+   "lid": "1366",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:38",
+   "prizes": [
+    {
+     "id": 176804,
+     "title": "华为Pura 90",
+     "raw_title": "华为Pura 90",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 2e-05,
+     "expired": 1799337599
+    },
+    {
+     "id": 176805,
+     "title": "大疆 DJI Mini 3",
+     "raw_title": "大疆 DJI Mini 3",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 2e-05,
+     "expired": 1799337599
+    },
+    {
+     "id": 176806,
+     "title": "雷蛇头戴式无线耳机",
+     "raw_title": "雷蛇头戴式无线耳机",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 5e-05,
+     "expired": 1799337599
+    },
+    {
+     "id": 176807,
+     "title": "异人之下游戏卡套",
+     "raw_title": "异人之下游戏卡套",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1799337599
+    },
+    {
+     "id": 176808,
+     "title": "异人之下游戏小卡",
+     "raw_title": "异人之下游戏小卡",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1799337599
+    },
+    {
+     "id": 176809,
+     "title": "京东e卡-50元",
+     "raw_title": "京东e卡-50元",
+     "type": 2,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1799337599
+    },
+    {
+     "id": 176810,
+     "title": "京东e卡-30元",
+     "raw_title": "京东e卡-30元",
+     "type": 2,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1799337599
+    }
+   ]
+  },
+  {
+   "lid": "1367",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:38",
+   "prizes": [
+    {
+     "id": 176870,
+     "title": "iPhone 18 Pro",
+     "raw_title": "iPhone 18 Pro",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 2e-05,
+     "expired": 1801735200
+    },
+    {
+     "id": 176871,
+     "title": "Apple Watch SE3 GPS版",
+     "raw_title": "Apple Watch SE3 GPS版",
+     "type": 1,
+     "total": 2,
+     "inventory": 1,
+     "probability": 2e-05,
+     "expired": 1801735200
+    },
+    {
+     "id": 176872,
+     "title": "罗技人体工学鼠标",
+     "raw_title": "罗技人体工学鼠标",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.0002,
+     "expired": 1801735200
+    },
+    {
+     "id": 176873,
+     "title": "京东卡200元",
+     "raw_title": "京东卡200元",
+     "type": 1,
+     "total": 2,
+     "inventory": 2,
+     "probability": 0.0002,
+     "expired": 1801735200
+    },
+    {
+     "id": 176874,
+     "title": "京东卡100元",
+     "raw_title": "京东卡100元",
+     "type": 1,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1801735200
+    },
+    {
+     "id": 176875,
+     "title": "噜咪冰箱贴",
+     "raw_title": "噜咪冰箱贴",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1801735200
+    },
+    {
+     "id": 176876,
+     "title": "噜咪帆布袋",
+     "raw_title": "噜咪帆布袋",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1801735200
+    },
+    {
+     "id": 176877,
+     "title": "马口铁徽章（随机1款）",
+     "raw_title": "马口铁徽章（随机1款）",
+     "type": 1,
+     "total": 30,
+     "inventory": 3,
+     "probability": 0.002,
+     "expired": 1801735200
+    }
+   ]
+  },
+  {
+   "lid": "1368",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:39",
+   "prizes": [
+    {
+     "id": 177218,
+     "title": "iPhone 17",
+     "raw_title": "iPhone 17",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 1e-05,
+     "expired": 1798819199
+    },
+    {
+     "id": 177219,
+     "title": "华硕ROG 绝神27 2代",
+     "raw_title": "华硕ROG 绝神27 2代",
+     "type": 1,
+     "total": 2,
+     "inventory": 2,
+     "probability": 2e-05,
+     "expired": 1798819199
+    },
+    {
+     "id": 177220,
+     "title": "雷蛇萌猫专业版",
+     "raw_title": "雷蛇萌猫专业版",
+     "type": 1,
+     "total": 3,
+     "inventory": 2,
+     "probability": 3e-05,
+     "expired": 1798819199
+    },
+    {
+     "id": 177221,
+     "title": "双闪徽章",
+     "raw_title": "双闪徽章",
+     "type": 1,
+     "total": 30,
+     "inventory": 0,
+     "probability": 0.01,
+     "expired": 1798819199
+    },
+    {
+     "id": 177222,
+     "title": "释能频带挂件",
+     "raw_title": "释能频带挂件",
+     "type": 1,
+     "total": 20,
+     "inventory": 0,
+     "probability": 0.005,
+     "expired": 1798819199
+    },
+    {
+     "id": 177223,
+     "title": "方形抱枕",
+     "raw_title": "方形抱枕",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1798819199
+    },
+    {
+     "id": 177224,
+     "title": "中级补给礼包",
+     "raw_title": "中级补给礼包",
+     "type": 2,
+     "total": 20000,
+     "inventory": 18921,
+     "probability": 0.07,
+     "expired": 1798214399
+    },
+    {
+     "id": 177226,
+     "title": "高级补给礼包",
+     "raw_title": "高级补给礼包",
+     "type": 2,
+     "total": 5000,
+     "inventory": 4169,
+     "probability": 0.05,
+     "expired": 1798214399
+    }
+   ]
+  },
+  {
+   "lid": "1370",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:39",
+   "prizes": [
+    {
+     "id": 177692,
+     "title": "苹果 iPad 11英寸2025年款128GB",
+     "raw_title": "苹果 iPad 11英寸2025年款128GB",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 2e-05,
+     "expired": 1798819140
+    },
+    {
+     "id": 177693,
+     "title": "罗技GPW4朱雀无线鼠标",
+     "raw_title": "罗技GPW4朱雀无线鼠标",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0001,
+     "expired": 1798819140
+    },
+    {
+     "id": 177694,
+     "title": "CHERRY樱桃MX3.0S电脑RGB机械键盘",
+     "raw_title": "CHERRY樱桃MX3.0S电脑RGB机械键盘",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0002,
+     "expired": 1798819140
+    },
+    {
+     "id": 177695,
+     "title": "SKG按摩披肩H5舒享款",
+     "raw_title": "SKG按摩披肩H5舒享款",
+     "type": 1,
+     "total": 2,
+     "inventory": 1,
+     "probability": 0.0002,
+     "expired": 1798819140
+    },
+    {
+     "id": 177696,
+     "title": "100元京东卡",
+     "raw_title": "100元京东卡",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1798819140
+    },
+    {
+     "id": 177697,
+     "title": "50元京东卡",
+     "raw_title": "50元京东卡",
+     "type": 1,
+     "total": 4,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1798819140
+    },
+    {
+     "id": 177698,
+     "title": "泡泡玛特SKULLPANDA餐桌系列手办盲盒",
+     "raw_title": "泡泡玛特SKULLPANDA餐桌系列手办盲盒",
+     "type": 1,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1798819140
+    },
+    {
+     "id": 177699,
+     "title": "30元京东卡",
+     "raw_title": "30元京东卡",
+     "type": 1,
+     "total": 6,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1798819140
+    }
+   ]
+  },
+  {
+   "lid": "1372",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:39",
+   "prizes": [
+    {
+     "id": 178014,
+     "title": "RTX 5060 Ti 8G",
+     "raw_title": "RTX 5060 Ti 8G",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 1e-05,
+     "expired": 1799596799
+    },
+    {
+     "id": 178015,
+     "title": "Redmi k90",
+     "raw_title": "Redmi k90",
+     "type": 1,
+     "total": 2,
+     "inventory": 1,
+     "probability": 2e-05,
+     "expired": 1799596799
+    },
+    {
+     "id": 178016,
+     "title": "AirPods 4",
+     "raw_title": "AirPods 4",
+     "type": 1,
+     "total": 3,
+     "inventory": 2,
+     "probability": 3e-05,
+     "expired": 1799596799
+    },
+    {
+     "id": 178017,
+     "title": "侠客纪念冰箱贴",
+     "raw_title": "侠客纪念冰箱贴",
+     "type": 1,
+     "total": 20,
+     "inventory": 12,
+     "probability": 0.0002,
+     "expired": 1799596799
+    },
+    {
+     "id": 178018,
+     "title": "纪念折扇",
+     "raw_title": "纪念折扇",
+     "type": 1,
+     "total": 20,
+     "inventory": 15,
+     "probability": 0.0002,
+     "expired": 1799596799
+    },
+    {
+     "id": 178019,
+     "title": "游戏武学秘籍周边",
+     "raw_title": "游戏武学秘籍周边",
+     "type": 1,
+     "total": 20,
+     "inventory": 13,
+     "probability": 0.0002,
+     "expired": 1799596799
+    },
+    {
+     "id": 178020,
+     "title": "游戏纪念键鼠垫",
+     "raw_title": "游戏纪念键鼠垫",
+     "type": 1,
+     "total": 20,
+     "inventory": 18,
+     "probability": 0.0002,
+     "expired": 1799596799
+    },
+    {
+     "id": 178021,
+     "title": "侠客纪念钥匙扣",
+     "raw_title": "侠客纪念钥匙扣",
+     "type": 1,
+     "total": 20,
+     "inventory": 15,
+     "probability": 0.0002,
+     "expired": 1799596799
+    }
+   ]
+  },
+  {
+   "lid": "1373",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:40",
+   "prizes": [
+    {
+     "id": 178496,
+     "title": "Apple iPhone17",
+     "raw_title": "Apple iPhone17",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 2e-05,
+     "expired": 1798732799
+    },
+    {
+     "id": 178497,
+     "title": "华为nova16（12GB+256GB）",
+     "raw_title": "华为nova16（12GB+256GB）",
+     "type": 1,
+     "total": 2,
+     "inventory": 2,
+     "probability": 2e-05,
+     "expired": 1798732799
+    },
+    {
+     "id": 178498,
+     "title": "逆水寒宿命相逢系列盲盒端盒",
+     "raw_title": "逆水寒宿命相逢系列盲盒端盒",
+     "type": 1,
+     "total": 3,
+     "inventory": 3,
+     "probability": 0.0001,
+     "expired": 1798732799
+    },
+    {
+     "id": 178500,
+     "title": "福宝宝系列主题盲盒",
+     "raw_title": "福宝宝系列主题盲盒",
+     "type": 1,
+     "total": 10,
+     "inventory": 1,
+     "probability": 0.001,
+     "expired": 1798732799
+    },
+    {
+     "id": 178501,
+     "title": "逆水寒荣耀金币",
+     "raw_title": "逆水寒荣耀金币",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1798732799
+    },
+    {
+     "id": 178502,
+     "title": "血河小狗顶流自拍贴纸",
+     "raw_title": "血河小狗顶流自拍贴纸",
+     "type": 1,
+     "total": 30,
+     "inventory": 1,
+     "probability": 0.002,
+     "expired": 1798732799
+    },
+    {
+     "id": 178503,
+     "title": "逆水寒pvc袋子",
+     "raw_title": "逆水寒pvc袋子",
+     "type": 1,
+     "total": 30,
+     "inventory": 11,
+     "probability": 0.002,
+     "expired": 1798732799
+    },
+    {
+     "id": 178504,
+     "title": "逆水寒绘岁共华年透卡",
+     "raw_title": "逆水寒绘岁共华年透卡",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1798732799
+    }
+   ]
+  },
+  {
+   "lid": "1374",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:40",
+   "prizes": [
+    {
+     "id": 178618,
+     "title": "iPhone 18 Pro 256GB（颜色随机）",
+     "raw_title": "iPhone 18 Pro 256GB（颜色随机）",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 1e-05,
+     "expired": 1804435199
+    },
+    {
+     "id": 178619,
+     "title": "影石 Insta360 X3 全景相机 标准套装",
+     "raw_title": "影石 Insta360 X3 全景相机 标准套装",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 2e-05,
+     "expired": 1804435199
+    },
+    {
+     "id": 178620,
+     "title": "杏鲍菇礼包",
+     "raw_title": "杏鲍菇礼包",
+     "type": 1,
+     "total": 50,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1804435199
+    },
+    {
+     "id": 178621,
+     "title": "富士一次性胶片胶卷相机（含27张胶卷）-颜色随机",
+     "raw_title": "富士一次性胶片胶卷相机（含27张胶卷）-颜色随机",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1804435199
+    },
+    {
+     "id": 178622,
+     "title": "奥陌陌星旅奇遇毛绒抱枕",
+     "raw_title": "奥陌陌星旅奇遇毛绒抱枕",
+     "type": 1,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.0002,
+     "expired": 1804435199
+    },
+    {
+     "id": 178623,
+     "title": "星旅奇遇系列毛绒挂件白色阿奇宝款",
+     "raw_title": "星旅奇遇系列毛绒挂件白色阿奇宝款",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1804435199
+    },
+    {
+     "id": 178624,
+     "title": "星旅奇遇系列毛绒挂件蓝色阿奇宝款",
+     "raw_title": "星旅奇遇系列毛绒挂件蓝色阿奇宝款",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1804435199
+    },
+    {
+     "id": 178625,
+     "title": "50元京东卡",
+     "raw_title": "50元京东卡",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1804435199
+    }
+   ]
+  },
+  {
+   "lid": "1375",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:41",
+   "prizes": [
+    {
+     "id": 178834,
+     "title": "暗黑金刚情报箱",
+     "raw_title": "暗黑金刚情报箱",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 2e-05,
+     "expired": 1799251140
+    },
+    {
+     "id": 178835,
+     "title": "炼狱蝰蛇专业版V4",
+     "raw_title": "炼狱蝰蛇专业版V4",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 5e-05,
+     "expired": 1799251140
+    },
+    {
+     "id": 178836,
+     "title": "猎魂磁蛛V3",
+     "raw_title": "猎魂磁蛛V3",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 5e-05,
+     "expired": 1799251140
+    },
+    {
+     "id": 178837,
+     "title": "雷蛇（Razer）梭鱼X 游戏耳机",
+     "raw_title": "雷蛇（Razer）梭鱼X 游戏耳机",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0001,
+     "expired": 1799251140
+    },
+    {
+     "id": 178838,
+     "title": "86版本擎天柱手办",
+     "raw_title": "86版本擎天柱手办",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0001,
+     "expired": 1799251140
+    },
+    {
+     "id": 178839,
+     "title": "领袖级86声波手办",
+     "raw_title": "领袖级86声波手办",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0002,
+     "expired": 1799251140
+    },
+    {
+     "id": 178840,
+     "title": "领袖级86钢索手办",
+     "raw_title": "领袖级86钢索手办",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0002,
+     "expired": 1799251140
+    },
+    {
+     "id": 178841,
+     "title": "火种礼包",
+     "raw_title": "火种礼包",
+     "type": 2,
+     "total": 20000,
+     "inventory": 15192,
+     "probability": 0.55,
+     "expired": 1799251140
+    }
+   ]
+  },
+  {
+   "lid": "1376",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:41",
+   "prizes": [
+    {
+     "id": 178904,
+     "title": "iPhone Duo",
+     "raw_title": "iPhone Duo",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 1e-05,
+     "expired": 1801929599
+    },
+    {
+     "id": 178905,
+     "title": "Apple Watch SE 3",
+     "raw_title": "Apple Watch SE 3",
+     "type": 1,
+     "total": 2,
+     "inventory": 2,
+     "probability": 3e-05,
+     "expired": 1801929599
+    },
+    {
+     "id": 178906,
+     "title": "AirPods 5",
+     "raw_title": "AirPods 5",
+     "type": 1,
+     "total": 3,
+     "inventory": 1,
+     "probability": 5e-05,
+     "expired": 1801929599
+    },
+    {
+     "id": 178907,
+     "title": "京东卡50元",
+     "raw_title": "京东卡50元",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1801929599
+    },
+    {
+     "id": 178908,
+     "title": "定制鼠标垫",
+     "raw_title": "定制鼠标垫",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1801929599
+    },
+    {
+     "id": 178909,
+     "title": "角色徽章（随机款）",
+     "raw_title": "角色徽章（随机款）",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1801929599
+    },
+    {
+     "id": 178910,
+     "title": "钥匙扣（随机款）",
+     "raw_title": "钥匙扣（随机款）",
+     "type": 1,
+     "total": 15,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1801929599
+    },
+    {
+     "id": 178911,
+     "title": "贴纸（随机款）",
+     "raw_title": "贴纸（随机款）",
+     "type": 1,
+     "total": 20,
+     "inventory": 0,
+     "probability": 0.005,
+     "expired": 1801929599
+    }
+   ]
+  },
+  {
+   "lid": "1377",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:41",
+   "prizes": [
+    {
+     "id": 179336,
+     "title": "联想拯救者Y9000P 2026 电竞游戏本笔记本电脑(i9 14900HX 16G 1T RTX5070 黑色)",
+     "raw_title": "联想拯救者Y9000P 2026 电竞游戏本笔记本电脑(i9 14900HX 16G 1T RTX5070 黑色)",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 1e-05,
+     "expired": 1802015940
+    },
+    {
+     "id": 179337,
+     "title": "索尼PS5 PlayStation5 光驱版(轻薄版)国行 1TB",
+     "raw_title": "索尼PS5 PlayStation5 光驱版(轻薄版)国行 1TB",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 1e-05,
+     "expired": 1802015940
+    },
+    {
+     "id": 179338,
+     "title": "索尼 ULT FIELD 5便携式蓝牙音箱（颜色随机）",
+     "raw_title": "索尼 ULT FIELD 5便携式蓝牙音箱（颜色随机）",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 1e-05,
+     "expired": 1802015940
+    },
+    {
+     "id": 179339,
+     "title": "罗技（G）PRO X TKL RAPID/GPW RT快银磁轴电竞键盘87键（颜色随机）",
+     "raw_title": "罗技（G）PRO X TKL RAPID/GPW RT快银磁轴电竞键盘87键（颜色随机）",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 2e-05,
+     "expired": 1802015940
+    },
+    {
+     "id": 179340,
+     "title": "雷蛇（Razer）旋风黑鲨V3 X极速版 无线头戴式电竞游戏耳机耳麦（颜色随机）",
+     "raw_title": "雷蛇（Razer）旋风黑鲨V3 X极速版 无线头戴式电竞游戏耳机耳麦（颜色随机）",
+     "type": 1,
+     "total": 4,
+     "inventory": 1,
+     "probability": 4e-05,
+     "expired": 1802015940
+    },
+    {
+     "id": 179341,
+     "title": "《不完全燃烧》亚克力色纸（随机款）",
+     "raw_title": "《不完全燃烧》亚克力色纸（随机款）",
+     "type": 1,
+     "total": 30,
+     "inventory": 2,
+     "probability": 0.0003,
+     "expired": 1802015940
+    },
+    {
+     "id": 179342,
+     "title": "《不完全燃烧》PP海报（随机款）",
+     "raw_title": "《不完全燃烧》PP海报（随机款）",
+     "type": 1,
+     "total": 30,
+     "inventory": 11,
+     "probability": 0.0003,
+     "expired": 1802015940
+    },
+    {
+     "id": 179343,
+     "title": "《不完全燃烧》双闪马口铁徽章（随机款）",
+     "raw_title": "《不完全燃烧》双闪马口铁徽章（随机款）",
+     "type": 1,
+     "total": 30,
+     "inventory": 1,
+     "probability": 0.0003,
+     "expired": 1802015940
+    }
+   ]
+  },
+  {
+   "lid": "1378",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:42",
+   "prizes": [
+    {
+     "id": 179724,
+     "title": "PS5slim光驱版游戏机",
+     "raw_title": "PS5slim光驱版游戏机",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 2e-05,
+     "expired": 1802015999
+    },
+    {
+     "id": 179725,
+     "title": "索尼 WI-C100 颈挂式蓝牙耳机",
+     "raw_title": "索尼 WI-C100 颈挂式蓝牙耳机",
+     "type": 1,
+     "total": 5,
+     "inventory": 4,
+     "probability": 5e-05,
+     "expired": 1802015999
+    },
+    {
+     "id": 179726,
+     "title": "超大双肩编织包 - RS",
+     "raw_title": "超大双肩编织包 - RS",
+     "type": 1,
+     "total": 20,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1802015999
+    },
+    {
+     "id": 179727,
+     "title": "吸管随行杯-茉莉",
+     "raw_title": "吸管随行杯-茉莉",
+     "type": 1,
+     "total": 20,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1802015999
+    },
+    {
+     "id": 179728,
+     "title": "鼠标垫-美人鱼",
+     "raw_title": "鼠标垫-美人鱼",
+     "type": 1,
+     "total": 20,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1802015999
+    },
+    {
+     "id": 179729,
+     "title": "行李牌-仓鼠神",
+     "raw_title": "行李牌-仓鼠神",
+     "type": 1,
+     "total": 20,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1802015999
+    },
+    {
+     "id": 179730,
+     "title": "下载礼包",
+     "raw_title": "下载礼包",
+     "type": 2,
+     "total": 20000,
+     "inventory": 15472,
+     "probability": 0.9,
+     "expired": 1804003199
+    },
+    {
+     "id": 179759,
+     "title": "京东卡100元",
+     "raw_title": "京东卡100元",
+     "type": 2,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1801411199
+    }
+   ]
+  },
+  {
+   "lid": "1379",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:42",
+   "prizes": [
+    {
+     "id": 180505,
+     "title": "PlayStation 5 Pro国行",
+     "raw_title": "PlayStation 5 Pro国行",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 2e-05,
+     "expired": 1799942400
+    },
+    {
+     "id": 180506,
+     "title": "柒·手办",
+     "raw_title": "柒·手办",
+     "type": 1,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.0001,
+     "expired": 1799942400
+    },
+    {
+     "id": 180507,
+     "title": "积木·大保丁发廊",
+     "raw_title": "积木·大保丁发廊",
+     "type": 1,
+     "total": 4,
+     "inventory": 0,
+     "probability": 0.0002,
+     "expired": 1799942400
+    },
+    {
+     "id": 180508,
+     "title": "伍六七动画 角色立牌随机款",
+     "raw_title": "伍六七动画 角色立牌随机款",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1799942400
+    },
+    {
+     "id": 180509,
+     "title": "摇摇乐粒粒儿盲盒随机",
+     "raw_title": "摇摇乐粒粒儿盲盒随机",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1799942400
+    },
+    {
+     "id": 180510,
+     "title": "亚克力挂件随机款",
+     "raw_title": "亚克力挂件随机款",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1799942400
+    },
+    {
+     "id": 180511,
+     "title": "明信片套",
+     "raw_title": "明信片套",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1799942400
+    },
+    {
+     "id": 180512,
+     "title": "角色徽章随机款",
+     "raw_title": "角色徽章随机款",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1799942400
+    }
+   ]
+  },
+  {
+   "lid": "1380",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:42",
+   "prizes": [
+    {
+     "id": 180618,
+     "title": "周边礼盒+温感包",
+     "raw_title": "周边礼盒+温感包",
+     "type": 1,
+     "total": 2,
+     "inventory": 2,
+     "probability": 2e-05,
+     "expired": 1799787540
+    },
+    {
+     "id": 180619,
+     "title": "随机挂画",
+     "raw_title": "随机挂画",
+     "type": 1,
+     "total": 15,
+     "inventory": 12,
+     "probability": 0.00012,
+     "expired": 1799787540
+    },
+    {
+     "id": 180620,
+     "title": "明信片",
+     "raw_title": "明信片",
+     "type": 1,
+     "total": 20,
+     "inventory": 18,
+     "probability": 0.00015,
+     "expired": 1799787540
+    },
+    {
+     "id": 180621,
+     "title": "体力*50",
+     "raw_title": "体力*50",
+     "type": 2,
+     "total": 50000,
+     "inventory": 48697,
+     "probability": 0.08,
+     "expired": 1799787540
+    },
+    {
+     "id": 180622,
+     "title": "狄斯币*10000",
+     "raw_title": "狄斯币*10000",
+     "type": 2,
+     "total": 50000,
+     "inventory": 47559,
+     "probability": 0.15,
+     "expired": 1799787540
+    },
+    {
+     "id": 180623,
+     "title": "狂乱精粹*10000",
+     "raw_title": "狂乱精粹*10000",
+     "type": 2,
+     "total": 50000,
+     "inventory": 48185,
+     "probability": 0.11,
+     "expired": 1799787540
+    },
+    {
+     "id": 180624,
+     "title": "异方晶*30",
+     "raw_title": "异方晶*30",
+     "type": 2,
+     "total": 50000,
+     "inventory": 49017,
+     "probability": 0.0597,
+     "expired": 1799787540
+    }
+   ]
+  },
+  {
+   "lid": "1381",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:43",
+   "prizes": [
+    {
+     "id": 180707,
+     "title": "苹果iPad",
+     "raw_title": "苹果iPad",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 2e-05,
+     "expired": 1799337599
+    },
+    {
+     "id": 180708,
+     "title": "Beats Studio Pro 无线头戴蓝牙耳机",
+     "raw_title": "Beats Studio Pro 无线头戴蓝牙耳机",
+     "type": 1,
+     "total": 2,
+     "inventory": 2,
+     "probability": 5e-05,
+     "expired": 1799337599
+    },
+    {
+     "id": 180709,
+     "title": "300元京东卡",
+     "raw_title": "300元京东卡",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0002,
+     "expired": 1799337599
+    },
+    {
+     "id": 180710,
+     "title": "火影忍者 手办盲盒",
+     "raw_title": "火影忍者 手办盲盒",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1799337599
+    },
+    {
+     "id": 180711,
+     "title": "鬼灭之刃盲盒-单款",
+     "raw_title": "鬼灭之刃盲盒-单款",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1799337599
+    },
+    {
+     "id": 181010,
+     "title": "50元京东卡",
+     "raw_title": "50元京东卡",
+     "type": 2,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1798559999
+    },
+    {
+     "id": 181011,
+     "title": "100元京东卡",
+     "raw_title": "100元京东卡",
+     "type": 2,
+     "total": 2,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1798559999
+    },
+    {
+     "id": 181012,
+     "title": "200元京东卡",
+     "raw_title": "200元京东卡",
+     "type": 2,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1798559999
+    }
+   ]
+  },
+  {
+   "lid": "1382",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:43",
+   "prizes": [
+    {
+     "id": 180777,
+     "title": "PS5游戏机",
+     "raw_title": "PS5游戏机",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 1e-05,
+     "expired": 1802015999
+    },
+    {
+     "id": 180778,
+     "title": "HKC显示器",
+     "raw_title": "HKC显示器",
+     "type": 1,
+     "total": 2,
+     "inventory": 2,
+     "probability": 2e-05,
+     "expired": 1802015999
+    },
+    {
+     "id": 180779,
+     "title": "雷蛇黑寡妇V4机械键盘",
+     "raw_title": "雷蛇黑寡妇V4机械键盘",
+     "type": 1,
+     "total": 3,
+     "inventory": 3,
+     "probability": 5e-05,
+     "expired": 1802015999
+    },
+    {
+     "id": 180780,
+     "title": "Beats无线蓝牙耳机",
+     "raw_title": "Beats无线蓝牙耳机",
+     "type": 1,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.0001,
+     "expired": 1802015999
+    },
+    {
+     "id": 180781,
+     "title": "100元京东卡",
+     "raw_title": "100元京东卡",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1802015999
+    },
+    {
+     "id": 180782,
+     "title": "50元京东卡",
+     "raw_title": "50元京东卡",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1802015999
+    },
+    {
+     "id": 180783,
+     "title": "随机角色立牌",
+     "raw_title": "随机角色立牌",
+     "type": 1,
+     "total": 50,
+     "inventory": 12,
+     "probability": 0.001,
+     "expired": 1802015999
+    },
+    {
+     "id": 180784,
+     "title": "鼠标垫",
+     "raw_title": "鼠标垫",
+     "type": 1,
+     "total": 50,
+     "inventory": 19,
+     "probability": 0.001,
+     "expired": 1802015999
+    }
+   ]
+  },
+  {
+   "lid": "1383",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:44",
+   "prizes": [
+    {
+     "id": 180962,
+     "title": "随机角色吊牌",
+     "raw_title": "随机角色吊牌",
+     "type": 1,
+     "total": 20,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1800547199
+    },
+    {
+     "id": 180963,
+     "title": "无限大贴纸",
+     "raw_title": "无限大贴纸",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1800547199
+    },
+    {
+     "id": 180964,
+     "title": "塔菲支架",
+     "raw_title": "塔菲支架",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1800547199
+    },
+    {
+     "id": 180965,
+     "title": "无限大字样徽章",
+     "raw_title": "无限大字样徽章",
+     "type": 1,
+     "total": 20,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1800547199
+    },
+    {
+     "id": 180968,
+     "title": "PS5国行光驱版",
+     "raw_title": "PS5国行光驱版",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 1e-05,
+     "expired": 1800547199
+    },
+    {
+     "id": 180969,
+     "title": "大疆osmo action 4",
+     "raw_title": "大疆osmo action 4",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 2e-05,
+     "expired": 1800547199
+    },
+    {
+     "id": 180970,
+     "title": "线下试玩资格",
+     "raw_title": "线下试玩资格",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 1e-05,
+     "expired": 1797695999
+    },
+    {
+     "id": 181214,
+     "title": "随机立牌",
+     "raw_title": "随机立牌",
+     "type": 1,
+     "total": 20,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1800547199
+    },
+    {
+     "id": 181427,
+     "title": "严选卡50元",
+     "raw_title": "严选卡50元",
+     "type": 2,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1799942399
+    },
+    {
+     "id": 181428,
+     "title": "严选卡100元",
+     "raw_title": "严选卡100元",
+     "type": 2,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1799942399
+    }
+   ]
+  },
+  {
+   "lid": "1384",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:44",
+   "prizes": [
+    {
+     "id": 181632,
+     "title": "联想拯救者电竞游戏笔记本电脑",
+     "raw_title": "联想拯救者电竞游戏笔记本电脑",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 1e-06,
+     "expired": 1799596799
+    },
+    {
+     "id": 181633,
+     "title": "ROG27英寸4K显示屏",
+     "raw_title": "ROG27英寸4K显示屏",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 1e-05,
+     "expired": 1799596799
+    },
+    {
+     "id": 181635,
+     "title": "雷蛇毒蝰V4pro鼠标",
+     "raw_title": "雷蛇毒蝰V4pro鼠标",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 2e-05,
+     "expired": 1799596799
+    },
+    {
+     "id": 181636,
+     "title": "白银挂画",
+     "raw_title": "白银挂画",
+     "type": 1,
+     "total": 20,
+     "inventory": 8,
+     "probability": 1e-05,
+     "expired": 1799596799
+    },
+    {
+     "id": 181683,
+     "title": "礼包码-1000反应釜晶体",
+     "raw_title": "礼包码-1000反应釜晶体",
+     "type": 2,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1799596799
+    },
+    {
+     "id": 181686,
+     "title": "礼包码-80反应釜晶体",
+     "raw_title": "礼包码-80反应釜晶体",
+     "type": 2,
+     "total": 500000,
+     "inventory": 410502,
+     "probability": 0.9,
+     "expired": 1799596799
+    },
+    {
+     "id": 181689,
+     "title": "白银之城文件夹",
+     "raw_title": "白银之城文件夹",
+     "type": 1,
+     "total": 20,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1799596799
+    }
+   ]
+  },
+  {
+   "lid": "1385",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:44",
+   "prizes": [
+    {
+     "id": 181277,
+     "title": "Apple iPad Air11",
+     "raw_title": "Apple iPad Air11",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 3e-05,
+     "expired": 1804435140
+    },
+    {
+     "id": 181278,
+     "title": "大疆DJI Osmo Pocket 4",
+     "raw_title": "大疆DJI Osmo Pocket 4",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 6e-05,
+     "expired": 1804435140
+    },
+    {
+     "id": 181279,
+     "title": "富士instax拍立得 相机 mini13（颜色随机）",
+     "raw_title": "富士instax拍立得 相机 mini13（颜色随机）",
+     "type": 1,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.0001,
+     "expired": 1804435140
+    },
+    {
+     "id": 181280,
+     "title": "海兔巴士抱枕",
+     "raw_title": "海兔巴士抱枕",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.0002,
+     "expired": 1804435140
+    },
+    {
+     "id": 181281,
+     "title": "牧牧星异形帆布包",
+     "raw_title": "牧牧星异形帆布包",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.0003,
+     "expired": 1804435140
+    },
+    {
+     "id": 181282,
+     "title": "心偶萌粒盲盒单抽*1",
+     "raw_title": "心偶萌粒盲盒单抽*1",
+     "type": 1,
+     "total": 20,
+     "inventory": 0,
+     "probability": 0.0007,
+     "expired": 1804435140
+    },
+    {
+     "id": 181283,
+     "title": "镭射卡-斑斓记忆（随机一款）",
+     "raw_title": "镭射卡-斑斓记忆（随机一款）",
+     "type": 1,
+     "total": 20,
+     "inventory": 0,
+     "probability": 0.0007,
+     "expired": 1804435140
+    }
+   ]
+  },
+  {
+   "lid": "1386",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:45",
+   "prizes": [
+    {
+     "id": 181323,
+     "title": "NS2（Nintendo Switch 2）",
+     "raw_title": "NS2（Nintendo Switch 2）",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 2e-05,
+     "expired": 1801929600
+    },
+    {
+     "id": 181324,
+     "title": "雷蛇键盘",
+     "raw_title": "雷蛇键盘",
+     "type": 1,
+     "total": 2,
+     "inventory": 2,
+     "probability": 5e-05,
+     "expired": 1801929600
+    },
+    {
+     "id": 181325,
+     "title": "雷蛇耳机",
+     "raw_title": "雷蛇耳机",
+     "type": 1,
+     "total": 2,
+     "inventory": 2,
+     "probability": 0.0001,
+     "expired": 1801929600
+    },
+    {
+     "id": 181326,
+     "title": "诡秘之主官方键帽",
+     "raw_title": "诡秘之主官方键帽",
+     "type": 1,
+     "total": 5,
+     "inventory": 5,
+     "probability": 0.0005,
+     "expired": 1801929600
+    },
+    {
+     "id": 181327,
+     "title": "京东卡 500元",
+     "raw_title": "京东卡 500元",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 0.0001,
+     "expired": 1801929600
+    },
+    {
+     "id": 181328,
+     "title": "京东卡 200元",
+     "raw_title": "京东卡 200元",
+     "type": 1,
+     "total": 2,
+     "inventory": 1,
+     "probability": 0.0002,
+     "expired": 1801929600
+    },
+    {
+     "id": 181329,
+     "title": "京东卡 100元",
+     "raw_title": "京东卡 100元",
+     "type": 1,
+     "total": 5,
+     "inventory": 2,
+     "probability": 0.0005,
+     "expired": 1801929600
+    },
+    {
+     "id": 181332,
+     "title": "游戏礼包",
+     "raw_title": "游戏礼包",
+     "type": 2,
+     "total": 50000,
+     "inventory": 48791,
+     "probability": 0.2,
+     "expired": 1801929600
+    }
+   ]
+  },
+  {
+   "lid": "1387",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:45",
+   "prizes": [
+    {
+     "id": 181347,
+     "title": "iPhone18 Pro 冰川蓝 512G",
+     "raw_title": "iPhone18 Pro 冰川蓝 512G",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 2e-05,
+     "expired": 1800547140
+    },
+    {
+     "id": 181348,
+     "title": "华硕天选PC全家桶 键盘/鼠标/耳机",
+     "raw_title": "华硕天选PC全家桶 键盘/鼠标/耳机",
+     "type": 1,
+     "total": 7,
+     "inventory": 2,
+     "probability": 0.0002,
+     "expired": 1800547140
+    },
+    {
+     "id": 181349,
+     "title": "100元京东卡",
+     "raw_title": "100元京东卡",
+     "type": 1,
+     "total": 50,
+     "inventory": 38,
+     "probability": 0.0005,
+     "expired": 1800547140
+    },
+    {
+     "id": 181350,
+     "title": "50元京东卡",
+     "raw_title": "50元京东卡",
+     "type": 1,
+     "total": 100,
+     "inventory": 81,
+     "probability": 0.001,
+     "expired": 1800547140
+    },
+    {
+     "id": 181476,
+     "title": "生命宝石*1、奇迹币*500、原地复活道具*1",
+     "raw_title": "生命宝石*1、奇迹币*500、原地复活道具*1",
+     "type": 2,
+     "total": 29999,
+     "inventory": 29958,
+     "probability": 0.002,
+     "expired": 1800547140
+    },
+    {
+     "id": 181477,
+     "title": "灵魂宝石*1、挂机保护卡*1",
+     "raw_title": "灵魂宝石*1、挂机保护卡*1",
+     "type": 2,
+     "total": 29999,
+     "inventory": 29962,
+     "probability": 0.002,
+     "expired": 1800547140
+    },
+    {
+     "id": 181478,
+     "title": "祝福宝石*1、随机传送印章*5",
+     "raw_title": "祝福宝石*1、随机传送印章*5",
+     "type": 2,
+     "total": 29999,
+     "inventory": 29970,
+     "probability": 0.002,
+     "expired": 1800547140
+    }
+   ]
+  },
+  {
+   "lid": "1389",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:45",
+   "prizes": [
+    {
+     "id": 181518,
+     "title": "iPhone 17 白色 256GB",
+     "raw_title": "iPhone 17 白色 256GB",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 2e-05,
+     "expired": 1801843199
+    },
+    {
+     "id": 181519,
+     "title": "影石 Insta360 Luna Pro 8K相机（黑色）标准套装",
+     "raw_title": "影石 Insta360 Luna Pro 8K相机（黑色）标准套装",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 2e-05,
+     "expired": 1801843199
+    },
+    {
+     "id": 181520,
+     "title": "马歇尔音箱 EMBERTON III",
+     "raw_title": "马歇尔音箱 EMBERTON III",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 5e-05,
+     "expired": 1801843199
+    },
+    {
+     "id": 181521,
+     "title": "AirPods 5（官方标配）无充电盒",
+     "raw_title": "AirPods 5（官方标配）无充电盒",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0001,
+     "expired": 1801843199
+    },
+    {
+     "id": 181522,
+     "title": "爱马仕橘彩星光淡香水-30ml",
+     "raw_title": "爱马仕橘彩星光淡香水-30ml",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0001,
+     "expired": 1801843199
+    },
+    {
+     "id": 181523,
+     "title": "京东卡100元（实体卡）",
+     "raw_title": "京东卡100元（实体卡）",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1801843199
+    },
+    {
+     "id": 181524,
+     "title": "心动小镇遮阳伞",
+     "raw_title": "心动小镇遮阳伞",
+     "type": 1,
+     "total": 20,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1801843199
+    },
+    {
+     "id": 181525,
+     "title": "心动小镇百变喵喵盲盒",
+     "raw_title": "心动小镇百变喵喵盲盒",
+     "type": 1,
+     "total": 50,
+     "inventory": 0,
+     "probability": 0.005,
+     "expired": 1801843199
+    }
+   ]
+  },
+  {
+   "lid": "1390",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:46",
+   "prizes": [
+    {
+     "id": 181749,
+     "title": "PS5 SLIM（数字港版）",
+     "raw_title": "PS5 SLIM（数字港版）",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 2e-05,
+     "expired": 1800374400
+    },
+    {
+     "id": 181750,
+     "title": "ROG魔导士Ace 键盘",
+     "raw_title": "ROG魔导士Ace 键盘",
+     "type": 1,
+     "total": 2,
+     "inventory": 2,
+     "probability": 3e-05,
+     "expired": 1800374400
+    },
+    {
+     "id": 181751,
+     "title": "100元京东卡",
+     "raw_title": "100元京东卡",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1800374400
+    },
+    {
+     "id": 181752,
+     "title": "纪念金属徽章（第三弹）",
+     "raw_title": "纪念金属徽章（第三弹）",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1800374400
+    },
+    {
+     "id": 181753,
+     "title": "毛绒挂件（随机款）",
+     "raw_title": "毛绒挂件（随机款）",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1800374400
+    },
+    {
+     "id": 181754,
+     "title": "纸间闲停回形针",
+     "raw_title": "纸间闲停回形针",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1800374400
+    },
+    {
+     "id": 182041,
+     "title": "辉石*20",
+     "raw_title": "辉石*20",
+     "type": 2,
+     "total": 40000,
+     "inventory": 36970,
+     "probability": 0.4,
+     "expired": 1801238400
+    },
+    {
+     "id": 182042,
+     "title": "超级立方*5",
+     "raw_title": "超级立方*5",
+     "type": 2,
+     "total": 40000,
+     "inventory": 37042,
+     "probability": 0.4,
+     "expired": 1801238400
+    }
+   ]
+  },
+  {
+   "lid": "1391",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:46",
+   "prizes": [
+    {
+     "id": 181992,
+     "title": "华为Mate 60",
+     "raw_title": "华为Mate 60",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 0.0001,
+     "expired": 1800028740
+    },
+    {
+     "id": 181993,
+     "title": "小米手环9Pro",
+     "raw_title": "小米手环9Pro",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1800028740
+    },
+    {
+     "id": 181994,
+     "title": "TF136迷雾口红",
+     "raw_title": "TF136迷雾口红",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1800028740
+    },
+    {
+     "id": 181995,
+     "title": "小米 口袋照片打印机",
+     "raw_title": "小米 口袋照片打印机",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1800028740
+    },
+    {
+     "id": 181996,
+     "title": "赛博樱花小音箱",
+     "raw_title": "赛博樱花小音箱",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1800028740
+    },
+    {
+     "id": 181997,
+     "title": "YOYO爱神指环（随机）",
+     "raw_title": "YOYO爱神指环（随机）",
+     "type": 1,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1800028740
+    },
+    {
+     "id": 181998,
+     "title": "星星娃娃",
+     "raw_title": "星星娃娃",
+     "type": 1,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1800028740
+    },
+    {
+     "id": 181999,
+     "title": "吧唧",
+     "raw_title": "吧唧",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1800028740
+    }
+   ]
+  },
+  {
+   "lid": "1392",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:46",
+   "prizes": [
+    {
+     "id": 182181,
+     "title": "荣耀平板 MagicPad2 12.3英寸",
+     "raw_title": "荣耀平板 MagicPad2 12.3英寸",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 2e-05,
+     "expired": 1800547199
+    },
+    {
+     "id": 182439,
+     "title": "200元电子京东卡",
+     "raw_title": "200元电子京东卡",
+     "type": 2,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.0002,
+     "expired": 1800547199
+    },
+    {
+     "id": 182440,
+     "title": "100元电子京东卡",
+     "raw_title": "100元电子京东卡",
+     "type": 2,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1800547199
+    },
+    {
+     "id": 182441,
+     "title": "20元电子京东卡",
+     "raw_title": "20元电子京东卡",
+     "type": 2,
+     "total": 30,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1800547199
+    },
+    {
+     "id": 182442,
+     "title": "10元电子京东卡",
+     "raw_title": "10元电子京东卡",
+     "type": 2,
+     "total": 50,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1800547199
+    }
+   ]
+  },
+  {
+   "lid": "1393",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:47",
+   "prizes": [
+    {
+     "id": 182721,
+     "title": "PS5 Pro数字版",
+     "raw_title": "PS5 Pro数字版",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 1e-05,
+     "expired": 1801627200
+    },
+    {
+     "id": 182722,
+     "title": "华硕ROG绝神27电脑显示器",
+     "raw_title": "华硕ROG绝神27电脑显示器",
+     "type": 1,
+     "total": 2,
+     "inventory": 1,
+     "probability": 2e-05,
+     "expired": 1801627200
+    },
+    {
+     "id": 182723,
+     "title": "雷蛇猎魂光蛛V3游戏键盘",
+     "raw_title": "雷蛇猎魂光蛛V3游戏键盘",
+     "type": 1,
+     "total": 3,
+     "inventory": 1,
+     "probability": 0.0001,
+     "expired": 1801627200
+    },
+    {
+     "id": 182724,
+     "title": "塔吉多方形抱枕",
+     "raw_title": "塔吉多方形抱枕",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.0005,
+     "expired": 1801627200
+    },
+    {
+     "id": 182725,
+     "title": "随机角色亚克力双插立牌",
+     "raw_title": "随机角色亚克力双插立牌",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1801627200
+    },
+    {
+     "id": 182726,
+     "title": "随机鼠标垫",
+     "raw_title": "随机鼠标垫",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1801627200
+    },
+    {
+     "id": 182727,
+     "title": "随机角色细砂镭射徽章",
+     "raw_title": "随机角色细砂镭射徽章",
+     "type": 1,
+     "total": 20,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1801627200
+    },
+    {
+     "id": 182728,
+     "title": "亚克力酒瓶转转冰箱贴",
+     "raw_title": "亚克力酒瓶转转冰箱贴",
+     "type": 1,
+     "total": 20,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1801627200
+    }
+   ]
+  },
+  {
+   "lid": "1398",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:47",
+   "prizes": [
+    {
+     "id": 183655,
+     "title": "iPhone duo",
+     "raw_title": "iPhone duo",
+     "type": 1,
+     "total": 1,
+     "inventory": 0,
+     "probability": 2e-05,
+     "expired": 1806249540
+    },
+    {
+     "id": 183656,
+     "title": "AirPods Pro 3",
+     "raw_title": "AirPods Pro 3",
+     "type": 1,
+     "total": 2,
+     "inventory": 0,
+     "probability": 5e-05,
+     "expired": 1806249540
+    },
+    {
+     "id": 183657,
+     "title": "ROG魔导士Ace 75 HE",
+     "raw_title": "ROG魔导士Ace 75 HE",
+     "type": 1,
+     "total": 3,
+     "inventory": 3,
+     "probability": 5e-05,
+     "expired": 1806249540
+    },
+    {
+     "id": 183658,
+     "title": "极度未知（HYPERX）飓风3",
+     "raw_title": "极度未知（HYPERX）飓风3",
+     "type": 1,
+     "total": 3,
+     "inventory": 3,
+     "probability": 0.0002,
+     "expired": 1806249540
+    },
+    {
+     "id": 183659,
+     "title": "小米智能音箱",
+     "raw_title": "小米智能音箱",
+     "type": 1,
+     "total": 4,
+     "inventory": 2,
+     "probability": 0.0005,
+     "expired": 1806249540
+    },
+    {
+     "id": 183660,
+     "title": "京东卡150",
+     "raw_title": "京东卡150",
+     "type": 1,
+     "total": 4,
+     "inventory": 1,
+     "probability": 0.0005,
+     "expired": 1806249540
+    },
+    {
+     "id": 183661,
+     "title": "京东卡50",
+     "raw_title": "京东卡50",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1806249540
+    },
+    {
+     "id": 183662,
+     "title": "鼠标垫",
+     "raw_title": "鼠标垫",
+     "type": 1,
+     "total": 5,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1806249540
+    }
+   ]
+  },
+  {
+   "lid": "1399",
+   "kind": "lot",
+   "at": "2026-12-22 01:46:48",
+   "prizes": [
+    {
+     "id": 183743,
+     "title": "iPad mini8",
+     "raw_title": "iPad mini8",
+     "type": 1,
+     "total": 1,
+     "inventory": 1,
+     "probability": 2e-05,
+     "expired": 1802015999
+    },
+    {
+     "id": 183744,
+     "title": "Marshall 音箱",
+     "raw_title": "Marshall 音箱",
+     "type": 1,
+     "total": 2,
+     "inventory": 2,
+     "probability": 4e-05,
+     "expired": 1802015999
+    },
+    {
+     "id": 183745,
+     "title": "ANKER 充电宝",
+     "raw_title": "ANKER 充电宝",
+     "type": 1,
+     "total": 5,
+     "inventory": 3,
+     "probability": 0.0002,
+     "expired": 1802015999
+    },
+    {
+     "id": 183746,
+     "title": "往日纪念礼盒",
+     "raw_title": "往日纪念礼盒",
+     "type": 1,
+     "total": 3,
+     "inventory": 0,
+     "probability": 0.00015,
+     "expired": 1802015999
+    },
+    {
+     "id": 183747,
+     "title": "亚克力透卡书签",
+     "raw_title": "亚克力透卡书签",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1802015999
+    },
+    {
+     "id": 183748,
+     "title": "明信片套装",
+     "raw_title": "明信片套装",
+     "type": 1,
+     "total": 10,
+     "inventory": 0,
+     "probability": 0.001,
+     "expired": 1802015999
+    },
+    {
+     "id": 183749,
+     "title": "Q版贴纸套装",
+     "raw_title": "Q版贴纸套装",
+     "type": 1,
+     "total": 20,
+     "inventory": 0,
+     "probability": 0.002,
+     "expired": 1802015999
+    }
+   ]
+  }
+ ]
+}

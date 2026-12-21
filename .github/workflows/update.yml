@@ -1,0 +1,55 @@
+name: update-board
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    # 每 2 小时自动跑一次（UTC 时间，分钟错开整点高峰）
+    - cron: '17 */2 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-board
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 刷新凭证 + 奖池
+        run: python3 cookie_check.py || true
+
+      - name: 发现新活动
+        run: python3 monitor.py || true
+
+      - name: 解析新活动 lottery_id
+        run: python3 scan_lottery.py || true
+
+      - name: 采奖池
+        run: python3 prize_worker.py || true
+
+      - name: 采中奖流水
+        run: python3 win_worker.py || true
+
+      - name: 重建看板
+        run: python3 board.py
+
+      - name: 提交并推送
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git commit -m "chore: 更新看板数据 $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push

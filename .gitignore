@@ -1,0 +1,9 @@
+# 运行时生成的 WAF 凭证（每次 workflow 内由 cookie_refresh.py 自算，不入库）
+waf_pair.json
+waf_cookie.json
+*.bak
+*.log
+*.pid
+*.lock
+__pycache__/
+gh_token
