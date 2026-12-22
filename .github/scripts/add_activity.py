@@ -31,6 +31,11 @@ def main():
     raw = (sys.argv[1] if len(sys.argv) > 1 else '').strip()
     if not raw:
         print('缺少链接'); return 1
+    # 允许直接粘贴整段分享文案：从里面抠出第一个 http(s) 链接
+    mu = re.search(r'https?://[^\s\u3000]+', raw)
+    if mu:
+        raw = mu.group(0).rstrip('，。,.、）)】]」》<>')
+    print('提取链接:', raw)
     url = resolve(raw)
     m = re.search(r'/poster/([A-Za-z0-9]+)', url)
     if not m:
