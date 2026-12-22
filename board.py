@@ -520,7 +520,7 @@ function unpackStream(){
 function render(){
   if(!DATA) return;
   var stream = unpackStream();
-  var streamMode = window.__streamMode || 'rot';   // 'rot' 轮转（默认） / 'time' 纯时间序 / 'sum' 按活动+奖品汇总
+  var streamMode = 'rot';   // 固定按活动轮转（时间/汇总视图已移除）
   var nowTs = Date.now()/1000, rows = DATA.rows || [];
   var list = document.getElementById('list');
   var bigN = rows.filter(isBig).length;
@@ -726,11 +726,6 @@ function render(){
           : '共 <b>'+ord.length+'</b> 条 · <b>'+_ordActs+'</b> 个活动'+
             (ord.length < _rawN ? '<span class="lfold">（原始 '+_rawN+'，同活动同奖品的连续爆发已合并）</span>' : '')+
             (streamMode !== 'time' ? '<span class="lfold">（轮转只排近 24h 有中奖的活动，其余按时间排后面）</span>' : ''))+
-      '</span>'+
-      '<span class="lseg">'+
-        '<button class="lbtn'+(streamMode==='rot'?' on':'')+'" data-mode="rot">按活动轮转</button>'+
-        '<button class="lbtn'+(streamMode==='time'?' on':'')+'" data-mode="time">按时间</button>'+
-        '<button class="lbtn'+(streamMode==='sum'?' on':'')+'" data-mode="sum">按奖品汇总</button>'+
       '</span>'+
       '<span class="lseg">'+
         '<button class="lbtn'+(winRange==='day'?' on':'')+'" data-range="day">近24h</button>'+
