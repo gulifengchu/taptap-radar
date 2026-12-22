@@ -1,0 +1,59 @@
+name: add-activity
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'TapTap 活动链接 / 分享短链'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-board
+  cancel-in-progress: false
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 解析并加入活动
+        run: python3 .github/scripts/add_activity.py "${{ inputs.url }}"
+
+      - name: 刷新凭证 + 奖池
+        run: python3 cookie_check.py || true
+
+      - name: 发现新活动
+        run: python3 monitor.py || true
+
+      - name: 采奖池
+        run: python3 prize_worker.py || true
+
+      - name: 采中奖流水
+        run: python3 win_worker.py || true
+
+      - name: 重建看板
+        run: |
+          python3 board.py
+          cp board.html index.html
+
+      - name: 提交并推送
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git commit -m "feat: 添加活动 $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --autostash origin main || true
+          git push

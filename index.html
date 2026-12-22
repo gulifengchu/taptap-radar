@@ -127,6 +127,7 @@ if((function(){try{return localStorage.getItem('tt_noinstall')==='1'}catch(_){re
 <div class="ckbar">
   <span id="ckstat">cookie 检测中…</span>
   <button id="btnUpdate" type="button" class="ckbtn">更新数据</button>
+  <button id="btnAddAct" type="button" class="ckbtn">＋添加</button>
   <button id="ckbtn" type="button" class="ckbtn">刷新凭证</button>
 </div>
 <div class="stat" id="stat"></div>
@@ -761,6 +762,26 @@ var GH_REPO='gulifengchu/taptap-radar';
   // 页面被切到后台时 WebView 会冻结定时器；回到前台立刻补一次检查
   document.addEventListener('visibilitychange', function(){
     if(document.visibilityState==='visible' && window.__updTick){ try{ window.__updTick(); }catch(e){} }
+  });
+})();
+// ---- 「＋添加」按钮：粘贴分享链接 → 触发 add-activity 工作流 ----
+(function(){
+  var b=document.getElementById('btnAddAct');
+  if(!b) return;
+  b.addEventListener('click', function(){
+    var u=prompt('粘贴 TapTap 活动链接或分享短链（例如 https://tap.cn/lTbYAB32C）');
+    if(!u) return;
+    b.disabled=true;
+    toast('正在提交添加…');
+    fetch('https://api.github.com/repos/'+GH_REPO+'/actions/workflows/add-activity.yml/dispatches',{
+      method:'POST',
+      headers:{'Authorization':'Bearer '+GH_TOKEN,'Accept':'application/vnd.github+json','Content-Type':'application/json'},
+      body:JSON.stringify({ref:'main',inputs:{url:u}})
+    }).then(function(r){
+      b.disabled=false;
+      if(r.status===204) toast('已提交添加，约 3~5 分钟后点「刷新数据」查看');
+      else r.text().then(function(t){ toast('添加失败：'+r.status); });
+    }).catch(function(e){ b.disabled=false; toast('添加失败：'+e); });
   });
 })();
 var ckHold=0;                 // 刚操作完的几秒内别让轮询把结果盖掉
