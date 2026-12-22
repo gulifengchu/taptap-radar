@@ -92,6 +92,9 @@ def _pack(stream):
                     int(x.get("time") or 0), 1 if x.get("big") else 0])
     return acts, pzs, out
 
+KEEP_WIN_SECONDS = 7 * 86400
+
+
 def _all_stream():
     keys, out = set(), []
     for x in (win.get("stream") or []):
@@ -113,19 +116,24 @@ def _all_stream():
                 keys.add(k)
                 out.append(x)
     out.sort(key=lambda x: -int(x.get("time") or 0))
-    return out
+    total = len(out)
+    cutoff = int(time.time()) - KEEP_WIN_SECONDS
+    out = [x for x in out if x.get("big") or int(x.get("time") or 0) >= cutoff]
+    return out, total
 
 pz = m.load(os.path.join(BASE, "prizes.json"), {}) or {}
 pz_items = pz.get("items") or []
 for it in pz_items:
     it["act"] = lid_title.get(str(it.get("lid")))
     it["url"] = lid_url.get(str(it.get("lid")))
-pk = _pack(_all_stream())
+_stream_all, _stream_total = _all_stream()
+pk = _pack(_stream_all)
 payload = {"generated": now, "last_check": st["last_check"],
            "seen": len(m.load(m.STATE, {})), "rows": data,
            "acts": pk[0],
            "pzs": pk[1],
            "stream": pk[2],
+           "stream_total": _stream_total,
            "prizes": pz_items,
            "prize_at": pz.get("at")}
 # 原子写：node 轮询每 15 秒拉一次 data.js，而这里每分钟重写 500KB+，
@@ -498,7 +506,7 @@ function render(){
     '<div class="pill">大奖 <b>'+bigN+'</b></div>'+
     '<div class="pill">7天内 <b>'+soonN+'</b></div>'+
     '<div class="pill">在库实物 <b>'+stockN+'</b></div>'+
-    '<div class="pill">中奖流水 <b>'+stream.length+'</b></div>';
+    '<div class="pill">中奖流水 <b>'+(DATA.stream_total||stream.length)+'</b></div>';
   document.getElementById('sub').textContent =
     '数据时间 '+fmt(DATA.generated);
 
@@ -574,6 +582,19 @@ function render(){
     });
     if(run) folded.push(run);
 
+    // 时间范围 / 只看大奖（页面只载入近 7 天 + 全部大奖，见 board.py）
+    var WIN_RANGES = {day: 86400, week: 604800, all: 0};
+    var winRange = window.__winRange || 'day';
+    var winOnlyBig = !!window.__winOnlyBig;
+    var nowS0 = Date.now() / 1000;
+    if (winRange !== 'all' || winOnlyBig) {
+      folded = folded.filter(function(x){
+        if (winOnlyBig && !x.big) return false;
+        if (winRange !== 'all' && x.time < nowS0 - WIN_RANGES[winRange]) return false;
+        return true;
+      });
+    }
+
     /* 排序：三种视图可切换。
        ① 轮转（默认）—— 只让「近 24 小时有中奖」的活动参与轮转，每活动各取第 i 条；
           静默活动按时间排在后面。旧版是对全部 41 个活动轮转，而其中 33 个近一天没有中奖，
@@ -636,6 +657,10 @@ function render(){
        两者不一致 → 第 200~2200 条被重复插入，且 __liveAt 被设成 2000
        导致后续追加从 2000 开始 —— 中间那 1800 条其实渲染了两遍。 */
     var CHUNK = 200;
+    // 活动名 → 活动页地址（流水里点活动名可跳转）
+    var __au = {};
+    (DATA.acts || []).forEach(function(a){ if (a && a.act && a.url) __au[a.act] = a.url; });
+    window.__actUrl = __au;
     var orderKey = ord.length + '|' + (ord.length ? (ord[0].time + '|' + ord[ord.length-1].time) : '');
     if (window.__liveKey !== orderKey) {      // 数据变了就回到首屏
       window.__liveKey = orderKey;
@@ -650,7 +675,7 @@ function render(){
           (x.n>1?' <span class="wc">'+(streamMode==='sum'?'共 '+x.n+' 人':'等 '+x.n+' 人')+'</span>':'')+'</span>'+
           '<span class="wtime">'+fmt(x.time)+'</span></div>'+
           '<div class="w2">抽中 <span class="prize">'+esc(x.prize)+'</span></div>'+
-          '<div class="w3">'+esc(x.act)+'</div></div>';
+          '<div class="w3">'+(function(){var u=(window.__actUrl||{})[x.act];return u?'<a href="'+esc(u)+'" style="color:inherit;text-decoration:none">'+esc(x.act)+'</a>':esc(x.act);})()+'</div></div>';
       }
       return s;
     }
@@ -673,13 +698,28 @@ function render(){
         '<button class="lbtn'+(streamMode==='rot'?' on':'')+'" data-mode="rot">按活动轮转</button>'+
         '<button class="lbtn'+(streamMode==='time'?' on':'')+'" data-mode="time">按时间</button>'+
         '<button class="lbtn'+(streamMode==='sum'?' on':'')+'" data-mode="sum">按奖品汇总</button>'+
+      '</span>'+
+      '<span class="lseg">'+
+        '<button class="lbtn'+(winRange==='day'?' on':'')+'" data-range="day">近24h</button>'+
+        '<button class="lbtn'+(winRange==='week'?' on':'')+'" data-range="week">近7天</button>'+
+        '<button class="lbtn'+(winRange==='all'?' on':'')+'" data-range="all">全部</button>'+
+        '<button class="lbtn'+(winOnlyBig?' on':'')+'" data-big="1">只看大奖</button>'+
       '</span></div>';
     live.innerHTML = head + (liveChunk(ord, 0, shown) || '<div class="empty">还没有采集到中奖记录</div>');
     live.querySelectorAll('.lbtn').forEach(function(b){
       b.addEventListener('click', function(){
         var m = b.dataset.mode;
+        if(!m) return;
         if(window.__streamMode === m) return;
         window.__streamMode = m;
+        window.__liveAt = 0; window.__liveKey = null;
+        render();
+      });
+    });
+    live.querySelectorAll('[data-range],[data-big]').forEach(function(b){
+      b.addEventListener('click', function(){
+        if(b.dataset.range) window.__winRange = b.dataset.range;
+        if(b.dataset.big) window.__winOnlyBig = !window.__winOnlyBig;
         window.__liveAt = 0; window.__liveKey = null;
         render();
       });
