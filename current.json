@@ -852,6 +852,56 @@
   },
   {
    "t": "社区抽奖",
+   "title": "预约2-京东卡",
+   "app": "荣耀军团",
+   "end": 1797937510,
+   "start": 1797904800,
+   "url": "https://www.taptap.cn/moment/884152838458969316",
+   "uri": "taptap://taptap.com/moment?moment_id=884152838458969316",
+   "big": false
+  },
+  {
+   "t": "社区抽奖",
+   "title": "预约2-京东卡",
+   "app": "玄渊九歌",
+   "end": 1798682400,
+   "start": 1797904800,
+   "url": "https://www.taptap.cn/moment/884150447256895967",
+   "uri": "taptap://taptap.com/moment?moment_id=884150447256895967",
+   "big": false
+  },
+  {
+   "t": "社区抽奖",
+   "title": "预约2-京东卡",
+   "app": "剑界江湖",
+   "end": 1798682400,
+   "start": 1797904800,
+   "url": "https://www.taptap.cn/moment/884147147908320500",
+   "uri": "taptap://taptap.com/moment?moment_id=884147147908320500",
+   "big": false
+  },
+  {
+   "t": "社区抽奖",
+   "title": "明日特攻队2首发上线，下载赢京东卡！",
+   "app": "明日特攻队2",
+   "end": 1799143200,
+   "start": 1797904800,
+   "url": "https://www.taptap.cn/moment/883041865073428286",
+   "uri": "taptap://taptap.com/moment?moment_id=883041865073428286",
+   "big": false
+  },
+  {
+   "t": "社区抽奖",
+   "title": "12月日常抽奖活动第四期",
+   "app": "仙境苍穹",
+   "end": 1798257600,
+   "start": 1797904703,
+   "url": "https://www.taptap.cn/moment/884376984543563710",
+   "uri": "taptap://taptap.com/moment?moment_id=884376984543563710",
+   "big": false
+  },
+  {
+   "t": "社区抽奖",
    "title": "冬至飞花令 续写诗句赢游戏礼包",
    "app": "攻城天下",
    "end": 1798128000,
@@ -4211,36 +4261,6 @@
    "big": false
   },
   {
-   "t": "社区抽奖",
-   "title": "《咕灵远征》上线抽5个20元红包",
-   "app": "咕灵远征",
-   "end": 1798300800,
-   "start": 1795780613,
-   "url": "https://www.taptap.cn/moment/875467903145610124",
-   "uri": "taptap://taptap.com/moment?moment_id=875467903145610124",
-   "big": true
-  },
-  {
-   "t": "社区抽奖",
-   "title": "评论分享友谊暖心时刻，抽小马宝莉毛绒公仔",
-   "app": "心动小镇",
-   "end": 1798322400,
-   "start": 1795773600,
-   "url": "https://www.taptap.cn/moment/875405376625838525",
-   "uri": "taptap://taptap.com/moment?moment_id=875405376625838525",
-   "big": false
-  },
-  {
-   "t": "社区抽奖",
-   "title": "岁启戎章论坛抽奖",
-   "app": "三国戏赵云传",
-   "end": 1798171200,
-   "start": 1795773277,
-   "url": "https://www.taptap.cn/moment/875437133106514364",
-   "uri": "taptap://taptap.com/moment?moment_id=875437133106514364",
-   "big": false
-  },
-  {
    "t": "礼包码",
    "title": "冒险启程·强化礼包",
    "app": "深渊秘宝",
@@ -6941,6 +6961,6 @@
    "big": true
   }
  ],
- "generated": 1797901237,
- "seen": 1210
+ "generated": 1797905274,
+ "seen": 1215
 }
