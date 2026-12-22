@@ -217,6 +217,11 @@ def prize_cookie_ok(max_age=900):
 EVENTS_URL = "https://www.taptap.cn/events"
 
 
+def poster_id(u):
+    m = re.search(r"/poster/([A-Za-z0-9]+)", u or "")
+    return m.group(1) if m else ""
+
+
 def fetch_events(max_pages=20):
     """活动中心 /events 列表：海报活动（含福利中心接口不收录的那类）
 
@@ -343,14 +348,16 @@ def check(verbose=True, notify=True):
     except Exception:
         man = {}
     have_url = {(r.get("url") or "") for r in current}
+    have_pid = {poster_id(r.get("url") or "") for r in current}
     for m in (man.get("items") or []):
         u = m.get("url") or ""
-        if not u or u in have_url:
+        if not u or u in have_url or (poster_id(u) and poster_id(u) in have_pid):
             continue
         if m.get("end") and m["end"] < now:
             continue
         current.append(m)
         have_url.add(u)
+        if poster_id(u): have_pid.add(poster_id(u))
 
     # 活动中心 /events：福利中心接口不收录的海报活动（分享链接那类）
     # 注意：/events 里混着「年度游戏大赏」「游点好玩」这类非抽奖活动，
@@ -370,7 +377,7 @@ def check(verbose=True, notify=True):
             if not any(w in title for w in kws):
                 continue
             u = e.get("url") or ""
-            if not u or u in have_url:
+            if not u or u in have_url or (poster_id(u) and poster_id(u) in have_pid):
                 continue
             mt = re.search(r"《([^》]+)》", title)
             current.append({
@@ -385,6 +392,7 @@ def check(verbose=True, notify=True):
                 "src": "events",
             })
             have_url.add(u)
+            if poster_id(u): have_pid.add(poster_id(u))
             kept += 1
         if verbose:
             print("[events] 活动中心候选 %d 个，关键词命中新增 %d 个" % (len(evs), kept), file=sys.stderr)
