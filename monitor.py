@@ -297,6 +297,22 @@ def check(verbose=True, notify=True):
         json.dump(seen, f, ensure_ascii=False, indent=1)
     with open(LAST, "w", encoding="utf-8") as f:
         json.dump({"last_check": now, "total": len(seen)}, f)
+    # 手工活动清单：分享链接里拿到、但还没进 all_activity_cards 的活动。
+    # 不并进来的话，每轮重建 current.json 都会把它冲掉。
+    try:
+        man = load(os.path.join(BASE, "manual_activities.json"), {}) or {}
+    except Exception:
+        man = {}
+    have_url = {(r.get("url") or "") for r in current}
+    for m in (man.get("items") or []):
+        u = m.get("url") or ""
+        if not u or u in have_url:
+            continue
+        if m.get("end") and m["end"] < now:
+            continue
+        current.append(m)
+        have_url.add(u)
+
     with open(os.path.join(BASE, "current.json"), "w", encoding="utf-8") as f:
         json.dump({"rows": current, "generated": now, "seen": len(seen)},
                   f, ensure_ascii=False, indent=1)
