@@ -54,4 +54,5 @@ jobs:
             exit 0
           fi
           git commit -m "chore: 更新看板数据 $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --autostash origin main || true
           git push
