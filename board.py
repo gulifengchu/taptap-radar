@@ -855,34 +855,45 @@ var GH_REPO='gulifengchu/taptap-radar';
   function label(t,dis){ b.textContent=t; b.disabled=!!dis; }
   function fail(msg){ busy=false; label('更新数据',false); toast(msg); }
   function watch(){
-    fetch('https://api.github.com/repos/'+GH_REPO+'/actions/runs?per_page=3',{headers:{'Authorization':'Bearer '+GH_TOKEN,'Accept':'application/vnd.github+json'}})
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        var runs=(d.workflow_runs||[]).filter(function(x){ return new Date(x.created_at).getTime() >= started-60000; });
-        var run=runs[0];
-        if(!run){ setTimeout(watch,8000); return; }
-        if(run.status==='completed'){
-          busy=false; label('更新数据',false);
-          if(run.conclusion==='success'){ toast('更新完成，读取新数据…'); poll(); }
-          else toast('更新失败：'+(run.conclusion||'?'));
+    // 不用 GitHub API 轮询（跨域请求在 WebView 里可能卡住），
+    // 直接加载同源 data.js 比对 generated 时间，更稳。
+    var prevGen=(window.__TT_DATA__ && window.__TT_DATA__.generated) || 0;
+    var tries=0;
+    function tick(){
+      tries++;
+      var s=document.createElement('script');
+      s.src='data.js?_='+Date.now();
+      s.onload=function(){
+        s.remove();
+        var g=(window.__TT_DATA__ && window.__TT_DATA__.generated) || 0;
+        if(g>prevGen){
+          DATA=window.__TT_DATA__; setDot(true); render();
+          busy=false; label('更新数据',false); toast('更新完成 ✓');
           return;
         }
-        if(Date.now()-started>15*60000){ fail('更新超时（15 分钟没完成）'); return; }
-        setTimeout(watch,8000);
-      }).catch(function(){ setTimeout(watch,8000); });
+        if(tries>=60 || Date.now()-started>15*60000){ fail('更新还没完成，稍后点「刷新数据」'); return; }
+        setTimeout(tick,12000);
+      };
+      s.onerror=function(){ s.remove(); if(tries>=60){ fail('读取数据失败'); return; } setTimeout(tick,12000); };
+      document.head.appendChild(s);
+    }
+    setTimeout(tick,10000);
   }
   b.addEventListener('click', function(){
     if(busy) return;
     busy=true; started=Date.now(); label('更新中…',true);
     toast('已请求更新（GitHub Actions 在跑）…');
+    var settled=false;
+    var guard=setTimeout(function(){ if(!settled){ settled=true; watch(); } }, 8000);
     fetch('https://api.github.com/repos/'+GH_REPO+'/actions/workflows/update.yml/dispatches',{
       method:'POST',
       headers:{'Authorization':'Bearer '+GH_TOKEN,'Accept':'application/vnd.github+json','Content-Type':'application/json'},
       body:JSON.stringify({ref:'main'})
     }).then(function(r){
+      if(settled) return; settled=true; clearTimeout(guard);
       if(r.status===204){ watch(); }
       else { r.text().then(function(t){ fail('触发失败：'+r.status+' '+t.slice(0,60)); }); }
-    }).catch(function(e){ fail('触发失败：'+e); });
+    }).catch(function(e){ if(settled) return; settled=true; clearTimeout(guard); fail('触发失败：'+e); });
   });
 })();
 var ckHold=0;                 // 刚操作完的几秒内别让轮询把结果盖掉
