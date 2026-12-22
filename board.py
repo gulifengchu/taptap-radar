@@ -877,6 +877,7 @@ var GH_REPO='gulifengchu/taptap-radar';
       s.onerror=function(){ s.remove(); if(tries>=60){ fail('读取数据失败'); return; } setTimeout(tick,12000); };
       document.head.appendChild(s);
     }
+    window.__updTick=tick;
     setTimeout(tick,10000);
   }
   b.addEventListener('click', function(){
@@ -894,6 +895,10 @@ var GH_REPO='gulifengchu/taptap-radar';
       if(r.status===204){ watch(); }
       else { r.text().then(function(t){ fail('触发失败：'+r.status+' '+t.slice(0,60)); }); }
     }).catch(function(e){ if(settled) return; settled=true; clearTimeout(guard); fail('触发失败：'+e); });
+  });
+  // 页面被切到后台时 WebView 会冻结定时器；回到前台立刻补一次检查
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState==='visible' && window.__updTick){ try{ window.__updTick(); }catch(e){} }
   });
 })();
 var ckHold=0;                 // 刚操作完的几秒内别让轮询把结果盖掉
