@@ -265,6 +265,8 @@ def check(verbose=True, notify=True):
     try:
         pj = load(os.path.join(BASE, "current.json"), {}) or {}
         for r in (pj.get("rows") or []):
+            if r.get("src") == "events":   # events 行每轮都会重新抓，别靠上一轮兜底
+                continue
             prev.setdefault(r.get("t"), []).append(r)
     except Exception:
         pass
@@ -351,28 +353,41 @@ def check(verbose=True, notify=True):
         have_url.add(u)
 
     # 活动中心 /events：福利中心接口不收录的海报活动（分享链接那类）
+    # 注意：/events 里混着「年度游戏大赏」「游点好玩」这类非抽奖活动，
+    # 必须和主列表一样过关键词 + 排除词，否则看板会被无关活动刷屏。
     try:
         evs = fetch_events()
+        kws = list(conf.get("keywords") or [])
+        for w in ("赢", "iPhone", "PS4", "Switch", "抽奖", "开奖"):
+            if w not in kws:
+                kws.append(w)
+        exs = conf.get("exclude") or []
+        kept = 0
         for e in evs:
+            title = e.get("title") or ""
+            if any(w in title for w in exs):
+                continue
+            if not any(w in title for w in kws):
+                continue
             u = e.get("url") or ""
             if not u or u in have_url:
                 continue
-            mt = re.search(r"《([^》]+)》", e.get("title") or "")
+            mt = re.search(r"《([^》]+)》", title)
             current.append({
                 "t": "热门活动",
-                "title": e.get("title") or "",
+                "title": title,
                 "app": mt.group(1) if mt else "",
                 "start": now,
                 "end": 0,
                 "url": u,
                 "uri": "",
-                "big": bigOf(1, e.get("title") or ""),
+                "big": bigOf(1, title),
+                "src": "events",
             })
             have_url.add(u)
+            kept += 1
         if verbose:
-            print("[events] 活动中心候选 %d 个（新增 %d）" % (
-                len(evs), sum(1 for r in current if r.get("start") == now and r.get("t") == "热门活动")),
-                file=sys.stderr)
+            print("[events] 活动中心候选 %d 个，关键词命中新增 %d 个" % (len(evs), kept), file=sys.stderr)
     except Exception as e:
         if verbose:
             print("[warn] events 发现失败: %s" % e, file=sys.stderr)
