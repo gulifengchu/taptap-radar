@@ -10,7 +10,7 @@
 #   python3 monitor.py --status        # 查看常驻进程状态
 #   python3 monitor.py --stop          # 停止常驻进程
 #   python3 monitor.py --supervise     # 保活：进程挂了就重启（给定时任务用）
-import argparse, fcntl, json, os, subprocess, sys, time, signal
+import argparse, fcntl, json, os, re, subprocess, sys, time, signal
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(BASE, "seen.json")
@@ -214,6 +214,43 @@ def prize_cookie_ok(max_age=900):
         return False
 
 
+EVENTS_URL = "https://www.taptap.cn/events"
+
+
+def fetch_events(max_pages=20):
+    """活动中心 /events 列表：海报活动（含福利中心接口不收录的那类）
+
+    返回 [{'url': 'https://www.taptap.cn/poster/xxx', 'title': '...'}, ...]
+    """
+    out, seen = [], set()
+    for p in range(1, max_pages + 1):
+        url = EVENTS_URL if p == 1 else EVENTS_URL + "?page=%d" % p
+        try:
+            r = subprocess.run(["curl", "-sS", "-m", "20", url,
+                                "-H", "User-Agent: " + UA,
+                                "-H", "X-UA: " + XUA],
+                               capture_output=True, text=True, timeout=25)
+        except Exception:
+            break
+        html = r.stdout or ""
+        if not html:
+            break
+        found = re.findall(
+            r'events__event-card"\s+href="(https://www\.taptap\.cn/poster/[A-Za-z0-9]+)[^"]*"\s+title="([^"]*)"',
+            html)
+        if not found:
+            break
+        for u, t in found:
+            if u in seen:
+                continue
+            seen.add(u)
+            out.append({"url": u, "title": t})
+        if len(found) < 3:
+            break
+        time.sleep(0.3)
+    return out
+
+
 def check(verbose=True, notify=True):
     """检查一轮，返回新增列表。"""
     conf = {**DEFAULT_CONF, **load(CONF, DEFAULT_CONF)}
@@ -312,6 +349,33 @@ def check(verbose=True, notify=True):
             continue
         current.append(m)
         have_url.add(u)
+
+    # 活动中心 /events：福利中心接口不收录的海报活动（分享链接那类）
+    try:
+        evs = fetch_events()
+        for e in evs:
+            u = e.get("url") or ""
+            if not u or u in have_url:
+                continue
+            mt = re.search(r"《([^》]+)》", e.get("title") or "")
+            current.append({
+                "t": "热门活动",
+                "title": e.get("title") or "",
+                "app": mt.group(1) if mt else "",
+                "start": now,
+                "end": 0,
+                "url": u,
+                "uri": "",
+                "big": bigOf(1, e.get("title") or ""),
+            })
+            have_url.add(u)
+        if verbose:
+            print("[events] 活动中心候选 %d 个（新增 %d）" % (
+                len(evs), sum(1 for r in current if r.get("start") == now and r.get("t") == "热门活动")),
+                file=sys.stderr)
+    except Exception as e:
+        if verbose:
+            print("[warn] events 发现失败: %s" % e, file=sys.stderr)
 
     with open(os.path.join(BASE, "current.json"), "w", encoding="utf-8") as f:
         json.dump({"rows": current, "generated": now, "seen": len(seen)},
