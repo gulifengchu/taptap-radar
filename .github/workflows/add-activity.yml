@@ -55,5 +55,9 @@ jobs:
             exit 0
           fi
           git commit -m "feat: 添加活动 $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase --autostash origin main || true
-          git push
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push; then break; fi
+            echo "push failed, retry $i"
+            sleep 5
+          done
