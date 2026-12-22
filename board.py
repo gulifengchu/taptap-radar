@@ -154,6 +154,10 @@ if _pz_end:
         if _lid is not None and str(_lid) in _pz_end:
             _keep.append(_r)
     data = _keep
+    # 奖池页只展示还没结束的活动（奖池 expired 时间已过 = 活动结束）
+    _now2 = int(time.time())
+    pz_items = [it for it in pz_items
+                if not (_pz_end.get(str(it.get("lid")), 0) and _pz_end[str(it.get("lid"))] < _now2)]
 _stream_all, _stream_total = _all_stream()
 pk = _pack(_stream_all)
 payload = {"generated": now, "last_check": st["last_check"],
