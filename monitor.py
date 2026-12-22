@@ -328,6 +328,8 @@ def check(verbose=True, notify=True):
     try:
         if win_worker_alive():
             pass                          # 上一轮还没跑完，不叠加
+        elif os.environ.get("GITHUB_ACTIONS") == "true":
+            pass                          # GitHub Actions 里由 workflow 显式同步跑，不在后台拉起
         else:
             subprocess.Popen(
                 [sys.executable, os.path.join(BASE, "win_worker.py")],
@@ -345,7 +347,9 @@ def check(verbose=True, notify=True):
         lastd = load(pst, {})
         last_prize = lastd.get("last_full_at") or lastd.get("at", 0)
         last_probe = lastd.get("last_probe_at", 0)
-        if not prize_worker_alive():
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            pass                          # CI 里由 workflow 单独跑 prize_worker
+        elif not prize_worker_alive():
             if (now - last_prize > 300) and prize_cookie_ok():
                 subprocess.Popen(
                     [sys.executable, os.path.join(BASE, "prize_worker.py")],
