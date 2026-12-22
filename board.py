@@ -126,6 +126,34 @@ pz_items = pz.get("items") or []
 for it in pz_items:
     it["act"] = lid_title.get(str(it.get("lid")))
     it["url"] = lid_url.get(str(it.get("lid")))
+
+# 活动中心来的活动没有截止时间（页面不给日期）：用奖池过期时间补
+_pz_end = {}
+for it in pz_items:
+    ex = [p.get("expired") or 0 for p in (it.get("prizes") or [])]
+    if ex:
+        _pz_end[str(it.get("lid"))] = max(ex)
+if _pz_end:
+    _title2lid = {}
+    for _lid, _t in lid_title.items():
+        if _t:
+            _title2lid.setdefault(_t, _lid)
+    for _r in data:
+        if not _r.get("end"):
+            _lid = _title2lid.get(_r.get("title") or "")
+            _e = _pz_end.get(str(_lid)) if _lid is not None else None
+            if _e:
+                _r["end"] = _e
+    # 既没截止时间、也没有奖池的（不是抽奖活动）不展示
+    _keep = []
+    for _r in data:
+        if (_r.get("end") or 0) > 0:
+            _keep.append(_r)
+            continue
+        _lid = _title2lid.get(_r.get("title") or "")
+        if _lid is not None and str(_lid) in _pz_end:
+            _keep.append(_r)
+    data = _keep
 _stream_all, _stream_total = _all_stream()
 pk = _pack(_stream_all)
 payload = {"generated": now, "last_check": st["last_check"],
