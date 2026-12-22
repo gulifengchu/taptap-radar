@@ -143,6 +143,7 @@ if((function(){try{return localStorage.getItem('tt_noinstall')==='1'}catch(_){re
   <div class="tab" data-f="game">游戏抽奖</div>
   <div class="tab" data-f="big">大奖</div>
   <div class="tab" data-f="soon">临期</div>
+  <div class="tab" data-f="ended">已结束</div>
   <div class="tab" data-f="stock">奖池</div>
   <div class="tab" data-f="live">中奖流水</div>
 </div>
@@ -365,7 +366,11 @@ function render(){
     '数据时间 '+fmt(DATA.generated);
 
   rows.sort(function(a,b){
-    // 最新上线的排最前；没有 start 数据的退回按截止时间
+    // 已结束的沉到最后；其余按最新上线时间倒序（没有 start 的退回按截止时间）
+    var nowTs0 = Date.now()/1000;
+    var ea = (a.end && a.end < nowTs0) ? 1 : 0;
+    var eb = (b.end && b.end < nowTs0) ? 1 : 0;
+    if(ea !== eb) return ea - eb;
     var as=a.start||0, bs=b.start||0;
     if(as!==bs) return bs-as;
     return (a.end||9e18)-(b.end||9e18);
@@ -646,10 +651,14 @@ function applyFilter(){
     var tp=c.dataset.t||'';
     // 礼包码不是抽奖，全部页签统一不显示
     if (tp === '礼包码') { c.style.display='none'; return; }
-    var ok = mode==='all' || (mode==='big'&&big) ||
-             (mode==='community' && tp==='社区抽奖') ||
-             (mode==='game' && tp!=='社区抽奖') ||
-             (mode==='soon' && end>nowTs && (end-nowTs)<7*86400);
+    var ended = end>0 && end<nowTs;
+    var ok = (mode==='ended' && ended) ||
+             (mode!=='ended' && !ended && (
+                mode==='all' || (mode==='big'&&big) ||
+                (mode==='community' && tp==='社区抽奖') ||
+                (mode==='game' && tp!=='社区抽奖') ||
+                (mode==='soon' && end>nowTs && (end-nowTs)<7*86400)
+             ));
     c.style.display = ok?'block':'none'; if(ok) n++;
   });
   var e=document.getElementById('empty'); if(e) e.style.display = n?'none':'block';
