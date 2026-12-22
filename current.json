@@ -6919,8 +6919,18 @@
    "url": "https://www.taptap.cn/app/776320",
    "uri": "taptap://taptap.com/app?app_id=776320&show_act_dialog=true",
    "big": false
+  },
+  {
+   "t": "热门活动",
+   "title": "下载《花开时见你》，赢黄金玫瑰花、宝格丽香氛等海量福利！",
+   "app": "花开时见你",
+   "start": 1797899956,
+   "end": 1801152000,
+   "url": "https://www.taptap.cn/poster/NJveQvPFsIYr",
+   "uri": "taptap://taptap.com/to?fullscreen=1&url=https%3A%2F%2Fwww.taptap.cn%2Fposter%2FNJveQvPFsIYr",
+   "big": true
   }
  ],
- "generated": 1797899898,
+ "generated": 1797900037,
  "seen": 1207
 }
