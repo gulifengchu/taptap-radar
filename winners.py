@@ -98,7 +98,8 @@ def _ann_page(lid, frm, tries=2):
         return d.get("data", {}).get("list", [])
     return None
 
-MAX_PAGES = 4
+MAX_PAGES = 30
+KEEP_DAYS = 7
 
 def announcement(lid, tries=2):
     """翻页抓公告：每页 50 条，翻到空页或 MAX_PAGES 为止。
@@ -107,6 +108,7 @@ def announcement(lid, tries=2):
     等于每个活动只看得到不到 10% 的中奖记录，流水严重失真。
     """
     out, seen = [], set()
+    cutoff = time.time() - KEEP_DAYS * 86400
     for frm in range(0, MAX_PAGES * 50, 50):
         page = _ann_page(lid, frm, tries)
         if page is None:
@@ -121,6 +123,10 @@ def announcement(lid, tries=2):
             seen.add(k)
             out.append(x)
             fresh += 1
+        # 这页已经翻到 7 天以前 → 不再往后翻（省请求）
+        ts = [x.get("time") or 0 for x in page]
+        if ts and min(ts) < cutoff:
+            break
         if fresh == 0:   # 服务端忽略 from，一直返同一页
             break
     return out
@@ -251,7 +257,7 @@ def collect(rows, budget=45, max_new_resolve=3):
     #   41 个活动合计常到 6000+。原先 PER_LID=150/TOTAL=1500 时实测
     #   「接口 909 条 / 入库 408 条 / 丢 501 条」—— 热门活动被砍到 50 条，
     #   用户看到的就是「流水漏了」。现在按真实量留，不再人为截断。
-    PER_LID, TOTAL = 200, 6000
+    PER_LID, TOTAL = 1500, 30000
     buckets = {}
     for x in merged:                      # merged 已按时间倒序，桶内自然也是倒序
         buckets.setdefault(x.get("lid"), []).append(x)
