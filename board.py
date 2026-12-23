@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # 生成实时面板：board.html（界面，每 15 秒注入 data.js 拉新数据，不重载页面）
 # + data.js（最新数据快照，monitor 每轮检查后由本脚本重写）
-import json, time, os, sys
+import json, time, os, sys, re
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
 import monitor as m
@@ -158,6 +158,21 @@ if _pz_end:
     _now2 = int(time.time())
     pz_items = [it for it in pz_items
                 if not (_pz_end.get(str(it.get("lid")), 0) and _pz_end[str(it.get("lid"))] < _now2)]
+    # 再只看「活动还在未结束列表里」的奖池：
+    # 像《异环》1.5 这种活动本体已下架、但奖池 expired 还没到的，也会被这里挡掉
+    _poster2lid = {}
+    for _pu, _lv in lmap.items():
+        if isinstance(_lv, int):
+            _poster2lid[_pu.split("/poster/")[-1]] = _lv
+    _active_lids = set()
+    for _r in data:
+        if (_r.get("end") or 0) and _r["end"] < _now2:
+            continue
+        _mm = re.search(r"/poster/([A-Za-z0-9]+)", _r.get("url") or "")
+        if _mm and _mm.group(1) in _poster2lid:
+            _active_lids.add(str(_poster2lid[_mm.group(1)]))
+    if _active_lids:
+        pz_items = [it for it in pz_items if str(it.get("lid")) in _active_lids]
 _stream_all, _stream_total = _all_stream()
 pk = _pack(_stream_all)
 payload = {"generated": now, "last_check": st["last_check"],
