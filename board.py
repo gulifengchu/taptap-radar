@@ -117,9 +117,10 @@ def _all_stream():
                 out.append(x)
     out.sort(key=lambda x: -int(x.get("time") or 0))
     total = len(out)
+    full = out
     cutoff = int(time.time()) - KEEP_WIN_SECONDS
     out = [x for x in out if x.get("big") or int(x.get("time") or 0) >= cutoff]
-    return out, total
+    return out, total, full
 
 pz = m.load(os.path.join(BASE, "prizes.json"), {}) or {}
 pz_items = pz.get("items") or []
@@ -173,7 +174,7 @@ if _pz_end:
             _active_lids.add(str(_poster2lid[_mm.group(1)]))
     if _active_lids:
         pz_items = [it for it in pz_items if str(it.get("lid")) in _active_lids]
-_stream_all, _stream_total = _all_stream()
+_stream_all, _stream_total, _stream_full = _all_stream()
 pk = _pack(_stream_all)
 payload = {"generated": now, "last_check": st["last_check"],
            "seen": len(m.load(m.STATE, {})), "rows": data,
@@ -190,6 +191,15 @@ _tmp = _d + ".%d.tmp" % os.getpid()
 with open(_tmp, "w", encoding="utf-8") as f:
     f.write("window.__TT_DATA__=" + json.dumps(payload, ensure_ascii=False) + ";\n")
 os.replace(_tmp, _d)
+
+# 全量历史流水：首屏 data.js 只带近 7 天 + 大奖（~3.8K 条）；
+# 用户在流水页点「全部」时才按需加载这份（~7.2 万条，2.2MB），不拖慢首屏。
+_pkf = _pack(_stream_full)
+_af = os.path.join(BASE, "data_all.js")
+_atmp = _af + ".%d.tmp" % os.getpid()
+with open(_atmp, "w", encoding="utf-8") as f:
+    f.write("window.__TT_ALL__=" + json.dumps({"acts": _pkf[0], "pzs": _pkf[1], "stream": _pkf[2]}, ensure_ascii=False) + ";\n")
+os.replace(_atmp, _af)
 
 html = r"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -511,9 +521,9 @@ function isBig(r){
    ② 奖品名抽到 DATA.pzs 表（220 个奖品名在 6.7 万条里重复，
       「异人之下-徽章」一个就出现 21527 次），记录只留奖品索引 p
    在入口处统一解回原字段名，后面所有渲染/搜索代码不必改。 */
-function unpackStream(){
-  var _acts0 = DATA.acts || [], _pzs0 = DATA.pzs || [];
-  var raw = DATA.stream || [];
+function unpackFrom(D){
+  var _acts0 = D.acts || [], _pzs0 = D.pzs || [];
+  var raw = D.stream || [];
   var out = new Array(raw.length);
   for (var i = 0; i < raw.length; i++) {
     var x = raw[i], a, u, t, b, pn;
@@ -532,13 +542,40 @@ function unpackStream(){
     out[i] = {lid: A.id, act: A.act || '', url: A.url || '', user: u,
               prize: pn, time: t, big: !!b};
   }
+  return out;
+}
+
+function unpackStream(){
+  var out = unpackFrom(DATA);
   window.__stream = out;
   return out;
 }
 
+/* 「全部」= 全量历史（7.2 万条）。首屏 data.js 只带近 7 天 + 大奖，
+   这里按需加载 data_all.js（~2.2MB），加载完再重绘。 */
+var __allLoading = false;
+function loadAllStream(cb){
+  if(window.__allStream){ if(cb) cb(); return; }
+  if(__allLoading) return;
+  __allLoading = true;
+  if(window.toast) toast('正在加载全部历史流水…');
+  var s = document.createElement('script');
+  s.src = 'data_all.js?_=' + Date.now();
+  s.onload = function(){
+    s.remove(); __allLoading = false;
+    var A = window.__TT_ALL__;
+    if(A && A.stream){
+      window.__allStream = unpackFrom(A);
+      if(cb) cb();
+    } else if(window.toast) toast('全部历史加载失败');
+  };
+  s.onerror = function(){ s.remove(); __allLoading = false; if(window.toast) toast('全部历史加载失败'); };
+  document.head.appendChild(s);
+}
+
 function render(){
   if(!DATA) return;
-  var stream = unpackStream();
+  var stream = (window.__winRange === 'all' && window.__allStream) ? window.__allStream : unpackStream();
   var streamMode = 'rot';   // 固定按活动轮转（时间/汇总视图已移除）
   var nowTs = Date.now()/1000, rows = DATA.rows || [];
   var list = document.getElementById('list');
@@ -736,7 +773,7 @@ function render(){
     var shown = Math.min(ord.length, Math.max(CHUNK, window.__liveAt || 0));
     /* 顶部工具条：条数 / 活动数 / 排序模式切换。
        轮转模式下首屏能覆盖十几个不同活动；切成「时间」就是严格时间轴。 */
-    var _rawN = (DATA.stream || []).length;
+    var _rawN = stream.length;
     var _ordActs = Object.keys((function(){var m={};ord.forEach(function(x){m[x.act]=1;});return m;})()).length;
     var head = '<div class="lbar">'+
       '<span class="lnum">'+
@@ -768,6 +805,10 @@ function render(){
         if(b.dataset.range) window.__winRange = b.dataset.range;
         if(b.dataset.big) window.__winOnlyBig = !window.__winOnlyBig;
         window.__liveAt = 0; window.__liveKey = null;
+        if(window.__winRange === 'all' && !window.__allStream){
+          loadAllStream(function(){ render(); });
+          return;
+        }
         render();
       });
     });

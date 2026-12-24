@@ -318,9 +318,9 @@ function isBig(r){
    ② 奖品名抽到 DATA.pzs 表（220 个奖品名在 6.7 万条里重复，
       「异人之下-徽章」一个就出现 21527 次），记录只留奖品索引 p
    在入口处统一解回原字段名，后面所有渲染/搜索代码不必改。 */
-function unpackStream(){
-  var _acts0 = DATA.acts || [], _pzs0 = DATA.pzs || [];
-  var raw = DATA.stream || [];
+function unpackFrom(D){
+  var _acts0 = D.acts || [], _pzs0 = D.pzs || [];
+  var raw = D.stream || [];
   var out = new Array(raw.length);
   for (var i = 0; i < raw.length; i++) {
     var x = raw[i], a, u, t, b, pn;
@@ -339,13 +339,40 @@ function unpackStream(){
     out[i] = {lid: A.id, act: A.act || '', url: A.url || '', user: u,
               prize: pn, time: t, big: !!b};
   }
+  return out;
+}
+
+function unpackStream(){
+  var out = unpackFrom(DATA);
   window.__stream = out;
   return out;
 }
 
+/* 「全部」= 全量历史（7.2 万条）。首屏 data.js 只带近 7 天 + 大奖，
+   这里按需加载 data_all.js（~2.2MB），加载完再重绘。 */
+var __allLoading = false;
+function loadAllStream(cb){
+  if(window.__allStream){ if(cb) cb(); return; }
+  if(__allLoading) return;
+  __allLoading = true;
+  if(window.toast) toast('正在加载全部历史流水…');
+  var s = document.createElement('script');
+  s.src = 'data_all.js?_=' + Date.now();
+  s.onload = function(){
+    s.remove(); __allLoading = false;
+    var A = window.__TT_ALL__;
+    if(A && A.stream){
+      window.__allStream = unpackFrom(A);
+      if(cb) cb();
+    } else if(window.toast) toast('全部历史加载失败');
+  };
+  s.onerror = function(){ s.remove(); __allLoading = false; if(window.toast) toast('全部历史加载失败'); };
+  document.head.appendChild(s);
+}
+
 function render(){
   if(!DATA) return;
-  var stream = unpackStream();
+  var stream = (window.__winRange === 'all' && window.__allStream) ? window.__allStream : unpackStream();
   var streamMode = 'rot';   // 固定按活动轮转（时间/汇总视图已移除）
   var nowTs = Date.now()/1000, rows = DATA.rows || [];
   var list = document.getElementById('list');
@@ -543,7 +570,7 @@ function render(){
     var shown = Math.min(ord.length, Math.max(CHUNK, window.__liveAt || 0));
     /* 顶部工具条：条数 / 活动数 / 排序模式切换。
        轮转模式下首屏能覆盖十几个不同活动；切成「时间」就是严格时间轴。 */
-    var _rawN = (DATA.stream || []).length;
+    var _rawN = stream.length;
     var _ordActs = Object.keys((function(){var m={};ord.forEach(function(x){m[x.act]=1;});return m;})()).length;
     var head = '<div class="lbar">'+
       '<span class="lnum">'+
@@ -575,6 +602,10 @@ function render(){
         if(b.dataset.range) window.__winRange = b.dataset.range;
         if(b.dataset.big) window.__winOnlyBig = !window.__winOnlyBig;
         window.__liveAt = 0; window.__liveKey = null;
+        if(window.__winRange === 'all' && !window.__allStream){
+          loadAllStream(function(){ render(); });
+          return;
+        }
         render();
       });
     });
