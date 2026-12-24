@@ -155,10 +155,20 @@ if _pz_end:
         if _lid is not None and str(_lid) in _pz_end:
             _keep.append(_r)
     data = _keep
-    # 奖池页只展示还没结束的活动（奖池 expired 时间已过 = 活动结束）
+    # 奖池页只展示还没结束的活动
     _now2 = int(time.time())
-    pz_items = [it for it in pz_items
-                if not (_pz_end.get(str(it.get("lid")), 0) and _pz_end[str(it.get("lid"))] < _now2)]
+    # 截止时间口径：优先用活动本身的 end（活动列表里那个才是真的活动结束时间），
+    # 没有才退回奖品 expired（expired 常常比活动晚几天，会把已结束的活动吊在奖池里）
+    _title_end = {}
+    for _r in data:
+        _te = _r.get("end") or 0
+        _tt = _r.get("title") or ""
+        if _te and _tt:
+            _title_end[_tt] = _te
+    for it in pz_items:
+        _e2 = _title_end.get(it.get("act") or "") or _pz_end.get(str(it.get("lid")), 0) or 0
+        it["end"] = _e2
+    pz_items = [it for it in pz_items if not (it.get("end") and it["end"] < _now2)]
     # 再只看「活动还在未结束列表里」的奖池：
     # 像《异环》1.5 这种活动本体已下架、但奖池 expired 还没到的，也会被这里挡掉
     _poster2lid = {}
@@ -664,12 +674,14 @@ function render(){
   var stockWrap = document.getElementById('stockwrap');
   if(stockWrap){
     var sc='';
-    // 活动结束时间 = 该活动奖品里最晚的 expired
+    // 活动结束时间：后端已算好 it.end（活动本身的 end），兜底用奖品 expired
     function pzEnd(it){
+      if(it && it.end) return it.end;
       var e=0;
       (it.prizes||[]).forEach(function(p){ var x=p.expired||0; if(x>e) e=x; });
       return e;
     }
+    var pzNow = Date.now()/1000;
     // 按活动结束时间排（快结束的在前），同一时间按有货大奖项多少
     pzRows.slice().sort(function(a,b){
       var ea=pzEnd(a), eb=pzEnd(b);
@@ -679,9 +691,11 @@ function render(){
       (b.prizes||[]).forEach(function(p){ if(scarceP(p)&&(p.inventory||0)>0&&isBig({title:p.title})) fb++; });
       return fb-fa;
     }).forEach(function(it){
+      var _pe0 = pzEnd(it);
+      if(_pe0 && _pe0 < pzNow) return;   // 已经结束的活动不进奖池
       var live2 = (it.prizes||[]).filter(function(p){ return scarceP(p) && (p.inventory||0)>0; });
       if(!live2.length) return;
-      var _pe = pzEnd(it);
+      var _pe = _pe0;
       sc += '<div class="stockbox"><div class="shead">'+
         (it.act && it.url ? '<a href="'+esc(it.url)+'" style="color:#a78bfa;text-decoration:none">'+esc(it.act)+'</a>'
                 : (it.act ? esc(it.act) : '活动 #'+esc(it.lid)))+
