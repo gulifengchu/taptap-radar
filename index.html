@@ -348,26 +348,46 @@ function unpackStream(){
   return out;
 }
 
-/* 「全部」= 全量历史（7.2 万条）。首屏 data.js 只带近 7 天 + 大奖，
-   这里按需加载 data_all.js（~2.2MB），加载完再重绘。 */
-var __allLoading = false;
+/* 「全部」= 全量历史（7.2 万条）。首屏 data.js 只带近 7 天 + 大奖；
+   点「全部」时按块加载 data_all_1..N.js（每块 6000 条），显示进度。 */
+var __allLoading = false, __allCbs = [];
 function loadAllStream(cb){
   if(window.__allStream){ if(cb) cb(); return; }
+  __allCbs.push(cb || null);
   if(__allLoading) return;
   __allLoading = true;
-  if(window.toast) toast('正在加载全部历史流水…');
-  var s = document.createElement('script');
-  s.src = 'data_all.js?_=' + Date.now();
-  s.onload = function(){
-    s.remove(); __allLoading = false;
-    var A = window.__TT_ALL__;
-    if(A && A.stream){
-      window.__allStream = unpackFrom(A);
-      if(cb) cb();
-    } else if(window.toast) toast('全部历史加载失败');
-  };
-  s.onerror = function(){ s.remove(); __allLoading = false; if(window.toast) toast('全部历史加载失败'); };
-  document.head.appendChild(s);
+  var part = 0, raw = [], acts = null, pzs = null, totalParts = 0, totalN = 0;
+  function fail(){
+    __allLoading = false; __allCbs = [];
+    if(window.toast) toast('全部历史加载失败，重试一下');
+  }
+  function done(){
+    window.__allStream = unpackFrom({acts: acts, pzs: pzs, stream: raw});
+    __allLoading = false;
+    var cbs = __allCbs; __allCbs = [];
+    cbs.forEach(function(f){ try{ f && f(); }catch(e){} });
+    if(window.toast) toast('已加载全部历史 ' + raw.length + ' 条');
+  }
+  function next(){
+    var s = document.createElement('script');
+    s.src = 'data_all_' + (part + 1) + '.js?_=' + Date.now();
+    s.onload = function(){
+      s.remove();
+      var P = (window.__TT_ALL_PARTS__ || [])[part];
+      if(!P || !P.stream){ fail(); return; }
+      if(!acts) acts = P.acts;
+      if(!pzs) pzs = P.pzs;
+      totalParts = P.total || 1; totalN = P.n || 0;
+      for(var i = 0; i < P.stream.length; i++) raw.push(P.stream[i]);
+      part++;
+      if(window.toast) toast('历史流水 ' + raw.length + (totalN ? ' / ' + totalN : '') + ' 条…');
+      if(part < totalParts){ next(); return; }
+      done();
+    };
+    s.onerror = function(){ s.remove(); fail(); };
+    document.head.appendChild(s);
+  }
+  next();
 }
 
 function render(){
