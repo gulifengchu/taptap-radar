@@ -393,7 +393,7 @@ function loadAllStream(cb){
 function render(){
   if(!DATA) return;
   var stream = (window.__winRange === 'all' && window.__allStream) ? window.__allStream : unpackStream();
-  var streamMode = 'rot';   // 固定按活动轮转（时间/汇总视图已移除）
+  var streamMode = 'time';  // 默认按时间倒序（轮转模式时间会乱跳，已弃用）
   var nowTs = Date.now()/1000, rows = DATA.rows || [];
   var list = document.getElementById('list');
   var bigN = rows.filter(isBig).length;
@@ -447,8 +447,16 @@ function render(){
   var stockWrap = document.getElementById('stockwrap');
   if(stockWrap){
     var sc='';
-    // 先按"有没有大奖项"排，再按剩余比例
+    // 活动结束时间 = 该活动奖品里最晚的 expired
+    function pzEnd(it){
+      var e=0;
+      (it.prizes||[]).forEach(function(p){ var x=p.expired||0; if(x>e) e=x; });
+      return e;
+    }
+    // 按活动结束时间排（快结束的在前），同一时间按有货大奖项多少
     pzRows.slice().sort(function(a,b){
+      var ea=pzEnd(a), eb=pzEnd(b);
+      if(ea!==eb) return (ea||9e15) - (eb||9e15);
       var fa=0, fb=0;
       (a.prizes||[]).forEach(function(p){ if(scarceP(p)&&(p.inventory||0)>0&&isBig({title:p.title})) fa++; });
       (b.prizes||[]).forEach(function(p){ if(scarceP(p)&&(p.inventory||0)>0&&isBig({title:p.title})) fb++; });
@@ -456,10 +464,11 @@ function render(){
     }).forEach(function(it){
       var live2 = (it.prizes||[]).filter(function(p){ return scarceP(p) && (p.inventory||0)>0; });
       if(!live2.length) return;
+      var _pe = pzEnd(it);
       sc += '<div class="stockbox"><div class="shead">'+
         (it.act && it.url ? '<a href="'+esc(it.url)+'" style="color:#a78bfa;text-decoration:none">'+esc(it.act)+'</a>'
                 : (it.act ? esc(it.act) : '活动 #'+esc(it.lid)))+
-        '<div class="sat">采于 '+esc(it.at||'—')+'</div></div>';
+        '<div class="sat">'+( _pe ? '截止 '+fmt(_pe)+' · '+leftTxt(_pe) : '截止时间未知')+'</div></div>';
       live2.forEach(function(p){
         var pct = p.total ? Math.min(100, (p.inventory/p.total)*100) : 0;
         var cls = pct<=15 ? 'low' : '';
