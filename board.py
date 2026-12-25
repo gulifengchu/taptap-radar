@@ -623,7 +623,7 @@ function render(){
   var streamMode = 'time';  // 默认按时间倒序（轮转模式时间会乱跳，已弃用）
   var nowTs = Date.now()/1000, rows = DATA.rows || [];
   var list = document.getElementById('list');
-  var bigN = rows.filter(isBig).length;
+  var bigN = rows.filter(function(r){ return isBig(r) && !(r.end && r.end<nowTs); }).length;   // 已结束的不算（和「大奖」页签口径一致）
   var soonN = rows.filter(function(r){ return r.end && r.end>nowTs && (r.end-nowTs)<7*86400; }).length;
   var pzRows = DATA.prizes || [];
   var stockN = 0;
