@@ -159,7 +159,8 @@ def clean_title(raw, pid):
     这里统一兜底，并保留 id 以便追溯。"""
     t = (raw or '').strip()
     low = t.lower()
-    if not t or low in PH or any(low.startswith(x) for x in PH):
+    # 整词匹配，别用 startswith（"Nano 2" 这种正常奖品名会撞上 nan）
+    if not t or any(low == x or re.search(r'(^|[^a-z])' + re.escape(x) + r'([^a-z]|$)', low) for x in PH):
         return f'未命名奖品 #{pid}' if pid is not None else '未命名奖品'
     return t
 

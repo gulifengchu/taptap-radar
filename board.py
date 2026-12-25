@@ -662,12 +662,13 @@ function render(){
       '<div class="row3"><span>截止 '+fmt(r.end)+'</span>'+
       '<span class="left'+(urgent?' urgent':'')+'">'+l+'</span></div></div>';
   });
-  var phWords = ['please select','languages','undefined','null','nan'];
+  // 接口 i18n 没填好时会吐 "PLEASE SELECT TWO DISTINCT LANGUAGES" 这类占位串。
+  // 按「整词」匹配 —— 之前用 indexOf 子串匹配，nan 把 "Nano 2"（坚果投影仪Nano 2）也误杀了。
+  var phRe = /(^|[^a-z])(please select|languages|undefined|null|nan)([^a-z]|$)/i;
   function safeTitle(p){
     var t = ((p && p.title) || '').toString().trim();
-    var low = t.toLowerCase();
     if(!t) return '未命名奖品' + (p&&p.id ? ' #'+p.id : '');
-    for(var i=0;i<phWords.length;i++){ if(low.indexOf(phWords[i])>=0) return '未命名奖品 #'+p.id; }
+    if(phRe.test(t)) return '未命名奖品 #'+p.id;
     return t;
   }
   list.innerHTML = html + '<div class="empty" id="empty" style="display:none">这个分类下暂时没有</div>';
