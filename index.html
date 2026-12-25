@@ -392,6 +392,14 @@ function loadAllStream(cb){
 
 function render(){
   if(!DATA) return;
+  // DATA.generated 变了（更新数据/刷新数据）→ 「全部」那份全量缓存作废，重新拉 data_all_*
+  if(window.__allGen !== DATA.generated){
+    window.__allGen = DATA.generated;
+    window.__allStream = null;
+  }
+  if(window.__winRange === 'all' && !window.__allStream && !__allLoading){
+    loadAllStream(function(){ render(); });
+  }
   var stream = (window.__winRange === 'all' && window.__allStream) ? window.__allStream : unpackStream();
   var streamMode = 'time';  // 默认按时间倒序（轮转模式时间会乱跳，已弃用）
   var nowTs = Date.now()/1000, rows = DATA.rows || [];

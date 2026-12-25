@@ -133,7 +133,7 @@ def announcement(lid, tries=2):
 
 
 def collect(rows, budget=45, max_new_resolve=3):
-    """rows: current.json 的 rows。返回 (stream, new_big, new_any)
+    """rows: current.json 的 rows。返回 (stream, new_big, new_any, tried, got, dead)
 
     budget: 本轮最多对多少个 lottery_id 发起公告请求。
             实测每个活动(最多 4 页)约 1.5 秒，39 个活动扫一遍约 60 秒，
@@ -234,7 +234,10 @@ def collect(rows, budget=45, max_new_resolve=3):
         prev["last_fail"] = now
         prev["tried"] = tried
         save(WOUT, prev)
-        return (prev.get("stream") or []), new_big, new_any
+        # 返回形状必须和正常路径一致（6 元组）——之前这里回了 3 个值，
+        # 调用方 `stream, new_big, new_any, tried, got, dead = collect(rows)`
+        # 直接 ValueError 被 except 吞成「采集失败」，got==0 的兜底也就白写了。
+        return (prev.get("stream") or []), new_big, new_any, tried, 0, dead
 
     # 正常的轮次也不整盘重写：把历史条目并进来，只按 key 去重。
     # 否则活动过期从 current.json 掉出后，它那些中奖记录会凭空消失。
