@@ -1003,7 +1003,7 @@ function poll(){
   s.src='data.js?_='+Date.now();
   var done=false;
   // script 标签没有超时机制：连接挂着不回就永远等 —— 用 8 秒兜底
-  var to=setTimeout(function(){ if(!done){ done=true; s.remove(); onFail(); } }, 8000);
+  var to=setTimeout(function(){ if(!done){ done=true; s.remove(); onFail(); } }, 15000);
   s.onload=function(){
     if(done) return; done=true; clearTimeout(to);
     s.remove();
@@ -1028,6 +1028,25 @@ function poll(){
     if(sub) sub.textContent=(IS_LOCAL?'连接中断，重试中（第 '+failStreak+' 次）':'加载失败，点「刷新数据」重试')+' · 上次更新 '+fmt(lastOk/1000);
   }
 }
+// 直接读 GitHub 上的 data.js 原文（API 缓存 60 秒，CORS 允许）
+// —— Pages 的 CDN 会把 data.js 缓存 600 秒，而且 ?_=时间戳 这种 query 它根本不看，
+//    所以「刷新数据」如果只重读同源 data.js，最多要等 10 分钟才能看到新数据，看着就像没反应。
+function fetchFreshData(cb){
+  var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+  var to=setTimeout(function(){ if(ctl) try{ctl.abort()}catch(e){} }, 12000);
+  fetch('https://api.github.com/repos/'+GH_REPO+'/contents/data.js?ref=main&t='+Date.now(), {
+    cache:'no-store',
+    headers:{'Accept':'application/vnd.github.raw','Authorization':'Bearer '+GH_TOKEN},
+    signal: ctl?ctl.signal:undefined
+  }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
+    .then(function(t){
+      clearTimeout(to);
+      var i=t.indexOf('{'), j=t.lastIndexOf('}');
+      var d=JSON.parse(t.slice(i,j+1));
+      if(!d || !d.rows) throw new Error('数据不完整');
+      cb(null, d);
+    }).catch(function(e){ clearTimeout(to); cb(e); });
+}
 poll();
 // ---- 凭证刷新按钮 ----
 // 后端在 127.0.0.1:8765 上直接跑 cookie_refresh.py（沙箱内算 WAF 令牌，1~2 秒），
@@ -1051,21 +1070,19 @@ var GH_REPO='gulifengchu/taptap-radar';
     var tries=0;
     function tick(){
       tries++;
-      var s=document.createElement('script');
-      s.src='data.js?_='+Date.now();
-      s.onload=function(){
-        s.remove();
-        var g=(window.__TT_DATA__ && window.__TT_DATA__.generated) || 0;
-        if(g>prevGen){
-          DATA=window.__TT_DATA__; setDot(true); render();
-          busy=false; label('更新数据',false); toast('更新完成 ✓');
-          return;
+      fetchFreshData(function(err, d){
+        if(!err && d){
+          window.__TT_DATA__=d;
+          var g=d.generated||0;
+          if(g>prevGen){
+            DATA=d; setDot(true); render();
+            busy=false; label('更新数据',false); toast('更新完成 ✓');
+            return;
+          }
         }
         if(tries>=60 || Date.now()-started>15*60000){ fail('更新还没完成，稍后点「刷新数据」'); return; }
         setTimeout(tick,12000);
-      };
-      s.onerror=function(){ s.remove(); if(tries>=60){ fail('读取数据失败'); return; } setTimeout(tick,12000); };
-      document.head.appendChild(s);
+      });
     }
     window.__updTick=tick;
     setTimeout(tick,10000);
@@ -1133,7 +1150,27 @@ function ckPoll(){
   x.send();
 }
 if(ckBtn) ckBtn.addEventListener('click', function(){
-  if(!IS_LOCAL){ var t0=ckBtn.textContent; ckBtn.disabled=true; ckBtn.textContent='刷新中…'; poll(); setTimeout(function(){ ckBtn.disabled=false; ckBtn.textContent=t0; }, 2500); return; }
+  if(!IS_LOCAL){
+    var t0=ckBtn.textContent; ckBtn.disabled=true; ckBtn.textContent='刷新中…';
+    toast('正在刷新…');
+    fetchFreshData(function(err, d){
+      ckBtn.disabled=false; ckBtn.textContent=t0;
+      if(!err && d){
+        var prev=(window.__TT_DATA__ && window.__TT_DATA__.generated) || 0;
+        if(d.generated>=prev){
+          window.__TT_DATA__=d; DATA=d; setDot(true); lastOk=Date.now(); failStreak=0; render();
+          toast(d.generated>prev ? '已更新到 '+fmt(d.generated) : '已是最新 · 数据时间 '+fmt(d.generated));
+        } else {
+          toast('已是最新 · 数据时间 '+fmt(prev));   // 手上这份反而更新，别用旧数据盖掉
+        }
+        return;
+      }
+      // API 读不到（网络/限流）就退回同源 data.js
+      poll();
+      setTimeout(function(){ ckBtn.disabled=false; ckBtn.textContent=t0; }, 1500);
+    });
+    return;
+  }
   ckBtn.disabled=true; var old=ckBtn.textContent; ckBtn.textContent='刷新中…';
   ckShow('正在重算凭证并重采库存…','');
   var x=new XMLHttpRequest();
