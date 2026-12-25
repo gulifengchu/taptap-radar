@@ -1,6 +1,15 @@
 {
- "generated": 1798241941,
+ "generated": 1798242223,
  "stream": [
+  {
+   "lid": 1392,
+   "act": "下载异人之下赢荣耀平板、百元京东卡等好礼！",
+   "url": "https://www.taptap.cn/poster/NFRdPCoUt9HI",
+   "user": "**鱼",
+   "prize": "异人之下-徽章",
+   "time": 1798242020,
+   "big": false
+  },
   {
    "lid": 1392,
    "act": "下载异人之下赢荣耀平板、百元京东卡等好礼！",
@@ -15488,15 +15497,6 @@
    "user": "**小巷拐角",
    "prize": "异人之下-徽章",
    "time": 1798189987,
-   "big": false
-  },
-  {
-   "lid": 1392,
-   "act": "下载异人之下赢荣耀平板、百元京东卡等好礼！",
-   "url": "https://www.taptap.cn/poster/NFRdPCoUt9HI",
-   "user": "**012",
-   "prize": "异人之下-徽章",
-   "time": 1798189951,
    "big": false
   },
   {
@@ -74677,7 +74677,7 @@
   "1405": 59,
   "1407": 101
  },
- "last_ok": 1798241941,
+ "last_ok": 1798242223,
  "tried": 45,
  "got": 45
 }
