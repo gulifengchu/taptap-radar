@@ -1218,3 +1218,56 @@ with open(_htmp, "w", encoding="utf-8") as f:
     f.write(html)
 os.replace(_htmp, _h)
 print("board.html + data.js updated")
+
+
+def _align_head_to_origin_main():
+    """Actions 并发保护。
+
+    症状：workflow_dispatch 的 checkout 是「触发那一刻」的 sha，排队期间别的 run
+    已经推了新数据。本 run 跑完后 workflow 的 `git pull --rebase` 在 JSON 数据文件上
+    整片冲突 → push 3 次全失败（且末尾 `sleep 5` 让退出码变 0，run 还显示成功）→
+    本轮采到的数据白跑。2026-12-25 02:19 那条 run 就因此丢了这个活动。
+
+    解法：在 workflow 的 `git add -A; git commit` 之前，把 HEAD 对齐到 origin/main，
+    并且把「远端改了、本轮没改」的文件同步成远端版本，
+    这样提交就干净地落在最新 main 上，后面的 pull --rebase 无事可做、push 直接成功。
+    只在 GitHub Actions 里跑。
+    """
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    try:
+        import subprocess
+
+        def git(*args):
+            return subprocess.run(["git", *args], cwd=BASE,
+                                  capture_output=True, text=True, timeout=120)
+
+        if git("fetch", "-q", "origin", "main").returncode != 0:
+            print("align: fetch 失败，跳过")
+            return
+        cur = git("rev-parse", "HEAD").stdout.strip()
+        new = git("rev-parse", "FETCH_HEAD").stdout.strip()
+        if not new or cur == new:
+            print("align: HEAD 已是最新", cur[:8])
+            return
+        # 本轮改过的文件（含新增）
+        ours = set()
+        for ln in git("status", "--porcelain").stdout.splitlines():
+            if len(ln) > 3:
+                path = ln[3:].strip().strip('"')
+                if " -> " in path:
+                    path = path.split(" -> ")[-1]
+                ours.add(path)
+        # 远端相对本轮基线改过的文件；不是本轮改的直接对齐成远端版本
+        up = git("diff", "--name-only", "HEAD", "FETCH_HEAD").stdout.splitlines()
+        sync = [f for f in up if f.strip() and f.strip() not in ours]
+        if sync:
+            r = git("checkout", "FETCH_HEAD", "--", *sync)
+            print("align: 同步远端其它改动 %d 个文件 (rc=%d)" % (len(sync), r.returncode))
+        r = git("reset", "--soft", "FETCH_HEAD")
+        print("align: HEAD %s -> origin/main %s rc=%d" % (cur[:8], new[:8], r.returncode))
+    except Exception as e:
+        print("align skipped:", e)
+
+
+_align_head_to_origin_main()
