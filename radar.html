@@ -138,6 +138,7 @@ function stockGroups(){
   var q = S.q.trim().toLowerCase();
   var map = {}, order = [];
   (D.stock||[]).forEach(function(r){
+    if(r.end && r.end <= now) return;
     if(S.p !== 'all' && r.s !== S.p) return;
     if(S.onlyLeft){
       if(r.s === 'hykb'){ if(!(r.total > 0)) return; }
@@ -188,6 +189,7 @@ function stockCard(g){
 function streamGroups(){
   var q = S.q.trim().toLowerCase();
   return (D.stream||[]).filter(function(g){
+    if(g.end && g.end <= now) return false;
     if(S.p !== 'all' && g.s !== S.p) return false;
     if(q){
       var hay = ((g.act||'') + ' ' + (g.items||[]).map(function(i){ return (i[0]||'') + ' ' + (i[1]||''); }).join(' ')).toLowerCase();
