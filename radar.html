@@ -63,6 +63,7 @@ h1{font-size:20px;margin:0 0 4px;letter-spacing:.5px;display:flex;align-items:ce
 <div class="vrow">
   <div class="vtab on" data-v="acts">活动</div>
   <div class="vtab" data-v="stock">库存</div>
+  <div class="vtab" data-v="stream">流水</div>
 </div>
 <div class="stat" id="stat"></div>
 <div class="tabs" id="tabs">
@@ -144,7 +145,8 @@ function stockGroups(){
     }
     if(q && ((r.act||'') + ' ' + (r.prize||'')).toLowerCase().indexOf(q) < 0) return;
     var k = r.s + '|' + (r.act||'') + '|' + (r.url||'');
-    if(!map[k]){ map[k] = {s:r.s, act:r.act||'', url:r.url||'', items:[]}; order.push(k); }
+    if(!map[k]){ map[k] = {s:r.s, act:r.act||'', url:r.url||'', items:[], end:r.end||0}; order.push(k); }
+    if(!map[k].end && r.end) map[k].end = r.end;
     map[k].items.push(r);
   });
   var gs = order.map(function(k){ return map[k] });
@@ -176,9 +178,36 @@ function stockCard(g){
   var li = g.items.map(function(it){
     return '<li><span class="pn">' + esc(it.prize) + '</span>' + amt(it) + '</li>';
   }).join('');
+  var ed = g.end ? '<div class="meta"><span class="end ' + endCls(g.end) + '">' + endText(g.end) + (dl(g.end) >= 0 ? ' · ' + fmt(g.end) : '') + '</span></div>' : '';
   return '<div class="card">' +
-    head + '<span class="badge ' + CLS[g.s] + '">' + NAME[g.s] + '</span>' + esc(g.act || '未命名活动') + tail +
+    head + '<span class="badge ' + CLS[g.s] + '">' + NAME[g.s] + '</span>' + esc(g.act || '未命名活动') + tail + ed +
     '<ul class="spl">' + li + '</ul></div>';
+}
+
+/* ---------- 中奖流水 ---------- */
+function streamGroups(){
+  var q = S.q.trim().toLowerCase();
+  return (D.stream||[]).filter(function(g){
+    if(S.p !== 'all' && g.s !== S.p) return false;
+    if(q){
+      var hay = ((g.act||'') + ' ' + (g.items||[]).map(function(i){ return (i[0]||'') + ' ' + (i[1]||''); }).join(' ')).toLowerCase();
+      if(hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+}
+function streamCard(g){
+  var head = g.url ? '<a class="t" style="text-decoration:none;color:inherit" href="' + esc(g.url) + '" target="_blank" rel="noopener">' : '<div class="t">';
+  var tail = g.url ? '</a>' : '</div>';
+  var items = (g.items||[]);
+  var li = items.slice(0, 12).map(function(it){
+    var t = it[2] ? fmt(it[2]) : '';
+    return '<li><span class="pn">' + esc(it[0]||'—') + ' · ' + esc(it[1]) + '</span><span class="amt u">' + t + '</span></li>';
+  }).join('');
+  var ed = g.end ? '<div class="meta"><span class="end ' + endCls(g.end) + '">' + endText(g.end) + (dl(g.end) >= 0 ? ' · ' + fmt(g.end) : '') + '</span></div>' : '';
+  var more = (g.n > items.length) ? '<div class="meta" style="margin-top:6px">共 ' + g.n + ' 条 · 显示最近 ' + items.length + ' 条</div>' : '';
+  return '<div class="card">' + head + '<span class="badge ' + CLS[g.s] + '">' + NAME[g.s] + '</span>' + esc(g.act || '未命名活动') + tail + ed +
+    '<ul class="spl">' + li + '</ul>' + more + '</div>';
 }
 
 /* ---------- 统计 ---------- */
@@ -194,12 +223,21 @@ function counts(){
   var sc = {all:0,tt:0,'4399':0,hykb:0,left:0};
   (D.stock||[]).forEach(function(r){ sc.all++; sc[r.s]++; if(r.left > 0) sc.left++; });
 
+  var sg = {all:0,tt:0,'4399':0,hykb:0,items:0,total:0};
+  (D.stream||[]).forEach(function(g){ sg.all++; sg[g.s]++; sg.items += (g.items||[]).length; sg.total += (g.n||0); });
   var st = document.getElementById('stat');
   if(S.v === 'acts'){
     st.innerHTML = '<div class="pill">在期 <b>' + c.all + '</b></div>' +
       '<div class="pill">大奖 <b>' + c.big + '</b></div>' +
       '<div class="pill">7天内 <b>' + c.soon + '</b></div>' +
       '<div class="pill">预约/测试 <b>' + c.book + '</b></div>';
+  }else if(S.v === 'stream'){
+    st.innerHTML = '<div class="pill">流水活动 <b>' + sg.all + '</b></div>' +
+      '<div class="pill">总中奖 <b>' + sg.total + '</b></div>' +
+      '<div class="pill">已载入 <b>' + sg.items + '</b></div>' +
+      '<div class="pill">TapTap <b>' + sg.tt + '</b></div>' +
+      '<div class="pill">4399 <b>' + sg['4399'] + '</b></div>' +
+      '<div class="pill">好游快爆 <b>' + sg.hykb + '</b></div>';
   }else{
     st.innerHTML = '<div class="pill">库存条目 <b>' + sc.all + '</b></div>' +
       '<div class="pill">有剩余 <b>' + sc.left + '</b></div>' +
@@ -209,16 +247,18 @@ function counts(){
   }
   [].forEach.call(document.querySelectorAll('#tabs .tab'), function(el){
     var k = el.dataset.p;
-    el.querySelector('.n').textContent = (S.v === 'acts' ? c[k] : (k === 'all' ? sc.all : sc[k]));
+    el.querySelector('.n').textContent = S.v === 'acts' ? c[k] : (S.v === 'stock' ? (k === 'all' ? sc.all : sc[k]) : (k === 'all' ? sg.all : sg[k]));
   });
   var t = new Date(D.generated * 1000);
-  document.getElementById('sub').textContent = '更新 ' + (t.getMonth()+1) + '-' + t.getDate() + ' ' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + ' · 活动 ' + c.all + ' 条 · 库存 ' + sc.all + ' 条';
+  document.getElementById('sub').textContent = '更新 ' + (t.getMonth()+1) + '-' + t.getDate() + ' ' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + ' · 活动 ' + c.all + ' 条 · 库存 ' + sc.all + ' 条 · 流水 ' + sg.all + ' 个活动';
   var src = D.src_at || {};
   document.getElementById('foot').textContent = '数据时间：TapTap ' + fmt(src.tt) + ' · 4399 ' + fmt(src['4399']) + ' · 好游快爆 ' + fmt(src.hykb);
 }
 
 function renderChips(){
   var el = document.getElementById('chips');
+  if(S.v === 'stream'){ el.style.display = 'none'; el.innerHTML = ''; return; }
+  el.style.display = '';
   if(S.v === 'acts'){
     el.innerHTML = '<span class="chip' + (S.c==='live'?' on':'') + '" data-c="live">全部</span>' +
       '<span class="chip' + (S.c==='soon'?' on':'') + '" data-c="soon">7天内截止</span>' +
@@ -237,6 +277,13 @@ function render(){
     if(!arr.length){ listEl.innerHTML = '<div class="empty">没有匹配的活动</div>'; moreEl.style.display = 'none'; return; }
     listEl.innerHTML = shown.map(card).join('');
     if(arr.length > S.n){ moreEl.style.display = 'block'; moreEl.textContent = '加载更多（' + shown.length + ' / ' + arr.length + '）'; }
+    else moreEl.style.display = 'none';
+  }else if(S.v === 'stream'){
+    var ss = streamGroups();
+    var shown = ss.slice(0, S.n);
+    if(!ss.length){ listEl.innerHTML = '<div class="empty">没有匹配的流水</div>'; moreEl.style.display = 'none'; return; }
+    listEl.innerHTML = shown.map(streamCard).join('');
+    if(ss.length > S.n){ moreEl.style.display = 'block'; moreEl.textContent = '加载更多（' + shown.length + ' / ' + ss.length + ' 组）'; }
     else moreEl.style.display = 'none';
   }else{
     var gs = stockGroups();
@@ -263,7 +310,7 @@ document.getElementById('tabs').addEventListener('click', function(e){
 document.getElementById('chips').addEventListener('click', function(e){
   var el = e.target.closest('.chip'); if(!el) return;
   var c = el.dataset.c;
-  if(S.v === 'acts'){ S.c = c; } else { S.onlyLeft = (c === 'left'); }
+  if(S.v === 'acts'){ S.c = c; } else if(S.v === 'stock'){ S.onlyLeft = (c === 'left'); }
   renderChips(); counts(); render();
 });
 var timer;
