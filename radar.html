@@ -13,6 +13,9 @@ h1{font-size:20px;margin:0 0 4px;letter-spacing:.5px;display:flex;align-items:ce
 .stat{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .pill{background:#171c26;border:1px solid #232a38;border-radius:999px;padding:5px 11px;font-size:12px;color:#9aa5bb}
 .pill b{color:#5fd1a0}
+.vrow{display:flex;gap:8px;margin-bottom:10px}
+.vtab{flex:1;text-align:center;padding:9px 0;border-radius:11px;background:#151a23;border:1px solid #232a38;color:#9aa5bb;font-size:14px;cursor:pointer;user-select:none;font-weight:600}
+.vtab.on{background:#2a2143;border-color:#5b3fa8;color:#d6c6ff}
 .tabs{display:flex;gap:8px;margin-bottom:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
 .tab{flex:0 0 auto;white-space:nowrap;padding:7px 14px;border-radius:10px;background:#151a23;border:1px solid #232a38;color:#9aa5bb;font-size:13px;cursor:pointer;user-select:none}
 .tab.on{background:#243147;border-color:#38507a;color:#cfe2ff;font-weight:600}
@@ -43,10 +46,24 @@ h1{font-size:20px;margin:0 0 4px;letter-spacing:.5px;display:flex;align-items:ce
 #more:active{background:#1c2330}
 .foot{margin-top:18px;font-size:11px;color:#5d6879;line-height:1.7}
 .foot a{color:#7c8fbf}
+/* stock */
+.spl{list-style:none;margin:8px 0 0;padding:0}
+.spl li{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:5px 0;border-top:1px dashed #1f2634;font-size:12.5px}
+.spl li:first-child{border-top:0}
+.spl .pn{color:#c3cddd;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spl .amt{flex:0 0 auto;color:#5fd1a0;font-variant-numeric:tabular-nums;font-size:12px}
+.spl .amt.low{color:#e0a13a}
+.spl .amt.zero{color:#67707e;text-decoration:line-through}
+.spl .amt.unk{color:#8a7bb5}
+.stag{display:inline-block;font-size:10px;padding:0 5px;border-radius:4px;background:#1b2330;color:#93a2bb;margin-left:4px}
 </style></head>
 <body>
 <h1><span class="dot"></span>游戏活动雷达</h1>
 <div class="sub" id="sub">加载中…</div>
+<div class="vrow">
+  <div class="vtab on" data-v="acts">活动</div>
+  <div class="vtab" data-v="stock">库存</div>
+</div>
 <div class="stat" id="stat"></div>
 <div class="tabs" id="tabs">
   <div class="tab on" data-p="all">全部<span class="n"></span></div>
@@ -54,13 +71,8 @@ h1{font-size:20px;margin:0 0 4px;letter-spacing:.5px;display:flex;align-items:ce
   <div class="tab" data-p="4399">4399<span class="n"></span></div>
   <div class="tab" data-p="hykb">好游快爆<span class="n"></span></div>
 </div>
-<div class="search"><input id="q" type="search" placeholder="搜索活动 / 游戏名 / 标签…" autocomplete="off"></div>
-<div class="chips" id="chips">
-  <span class="chip on" data-c="live">全部</span>
-  <span class="chip" data-c="soon">7天内截止</span>
-  <span class="chip" data-c="big">大奖</span>
-  <span class="chip" data-c="book">预约 / 测试招募</span>
-</div>
+<div class="search"><input id="q" type="search" placeholder="搜索活动 / 游戏名 / 奖品名…" autocomplete="off"></div>
+<div class="chips" id="chips"></div>
 <div id="list"></div>
 <button id="more">加载更多</button>
 <div class="foot">
@@ -70,8 +82,8 @@ h1{font-size:20px;margin:0 0 4px;letter-spacing:.5px;display:flex;align-items:ce
 <script src="radar-data.js"></script>
 <script>
 (function(){
-var D = window.RADAR || {rows:[],counts:{},src_at:{}};
-var S = {p:'all', c:'live', q:'', n:120};
+var D = window.RADAR || {rows:[],stock:[],counts:{},src_at:{}};
+var S = {v:'acts', p:'all', c:'live', q:'', n:120, onlyLeft:true};
 var listEl = document.getElementById('list');
 var moreEl = document.getElementById('more');
 var NAME = {tt:'TapTap', '4399':'4399', hykb:'好游快爆'};
@@ -90,21 +102,16 @@ function endText(end){
   if(d === 2) return '明天截止';
   return (d-1) + '天后截止';
 }
-function endCls(end){
-  if(!end) return '';
-  var d = dl(end);
-  if(d < 0) return 'over';
-  if(d <= 7) return 'soon';
-  return '';
-}
+function endCls(end){ if(!end) return ''; if(end<=now) return 'over'; return end-now<=7*86400 ? 'soon' : '' }
 
+/* ---------- 活动 ---------- */
 function filtered(){
   var q = S.q.trim().toLowerCase();
   return D.rows.filter(function(r){
     if(r.end && r.end <= now) return false;
     if(S.p !== 'all' && r.s !== S.p) return false;
     if(S.c === 'big' && !r.big) return false;
-    if(S.c === 'soon' && !(r.end && r.end > now && r.end - now < 7*86400)) return false;
+    if(S.c === 'soon' && !(r.end && r.end - now < 7*86400)) return false;
     if(S.c === 'book' && !/预约|测试|招募|试玩/.test((r.title||'') + ' ' + (r.tag||'') + ' ' + (r.tags||[]).join(' '))) return false;
     if(q){
       var hay = ((r.title||'') + ' ' + (r.app||'') + ' ' + (r.tag||'') + ' ' + (r.tags||[]).join(' ') + ' ' + NAME[r.s]).toLowerCase();
@@ -113,7 +120,6 @@ function filtered(){
     return true;
   });
 }
-
 function card(r){
   var meta = [];
   if(r.app) meta.push('<span class="app">' + esc(r.app) + '</span>');
@@ -126,59 +132,139 @@ function card(r){
     '<div class="meta">' + meta.join('') + '</div></a>';
 }
 
-function render(){
-  var arr = filtered();
-  var shown = arr.slice(0, S.n);
-  if(!arr.length){
-    listEl.innerHTML = '<div class="empty">没有匹配的活动</div>';
-    moreEl.style.display = 'none';
-    return;
+/* ---------- 库存 ---------- */
+function stockGroups(){
+  var q = S.q.trim().toLowerCase();
+  var map = {}, order = [];
+  (D.stock||[]).forEach(function(r){
+    if(S.p !== 'all' && r.s !== S.p) return;
+    if(S.onlyLeft){
+      if(r.s === 'hykb'){ if(!(r.total > 0)) return; }
+      else if(!(r.left > 0)) return;
+    }
+    if(q && ((r.act||'') + ' ' + (r.prize||'')).toLowerCase().indexOf(q) < 0) return;
+    var k = r.s + '|' + (r.act||'') + '|' + (r.url||'');
+    if(!map[k]){ map[k] = {s:r.s, act:r.act||'', url:r.url||'', items:[]}; order.push(k); }
+    map[k].items.push(r);
+  });
+  var gs = order.map(function(k){ return map[k] });
+  gs.forEach(function(g){
+    g.minLeft = Infinity; g.hasLeft = false;
+    g.items.forEach(function(it){ if(it.left > 0){ g.hasLeft = true; if(it.left < g.minLeft) g.minLeft = it.left; } });
+  });
+  gs.sort(function(a,b){
+    if(a.hasLeft !== b.hasLeft) return a.hasLeft ? -1 : 1;
+    if(a.hasLeft) return a.minLeft - b.minLeft;
+    return (b.items.length - a.items.length);
+  });
+  return gs;
+}
+function amt(r){
+  if(r.s === 'hykb'){
+    if(r.total > 0) return '<span class="amt">投放 ' + r.total + (r.seen ? ' · 见过 ' + r.seen : '') + '</span>';
+    return '<span class="amt unk">' + (r.seen ? '见过 ' + r.seen : '—') + '</span>';
   }
-  listEl.innerHTML = shown.map(card).join('');
-  if(arr.length > S.n){
-    moreEl.style.display = 'block';
-    moreEl.textContent = '加载更多（' + shown.length + ' / ' + arr.length + '）';
-  }else{
-    moreEl.style.display = 'none';
-  }
+  if(r.left === 0) return '<span class="amt zero">0 / ' + r.total + '</span>';
+  var c = r.left < 10 ? ' low' : '';
+  var s = '剩 ' + r.left + ' / ' + r.total;
+  if(r.s === '4399' && r.seen) s += ' · 已中 ' + r.seen;
+  return '<span class="amt' + c + '">' + s + '</span>';
+}
+function stockCard(g){
+  var head = g.url ? '<a class="t" style="text-decoration:none;color:inherit" href="' + esc(g.url) + '" target="_blank" rel="noopener">' : '<div class="t">';
+  var tail = g.url ? '</a>' : '</div>';
+  var li = g.items.map(function(it){
+    return '<li><span class="pn">' + esc(it.prize) + '</span>' + amt(it) + '</li>';
+  }).join('');
+  return '<div class="card">' +
+    head + '<span class="badge ' + CLS[g.s] + '">' + NAME[g.s] + '</span>' + esc(g.act || '未命名活动') + tail +
+    '<ul class="spl">' + li + '</ul></div>';
 }
 
+/* ---------- 统计 ---------- */
 function counts(){
   var c = {all:0,tt:0,'4399':0,hykb:0,big:0,soon:0,book:0};
   D.rows.forEach(function(r){
     if(r.end && r.end <= now) return;
     c.all++; c[r.s]++;
     if(r.big) c.big++;
-    if(r.end && r.end > now && r.end - now < 7*86400) c.soon++;
+    if(r.end && r.end - now < 7*86400) c.soon++;
     if(/预约|测试|招募|试玩/.test((r.title||'') + ' ' + (r.tag||'') + ' ' + (r.tags||[]).join(' '))) c.book++;
   });
-  document.getElementById('stat').innerHTML =
-    '<div class="pill">在期 <b>' + c.all + '</b></div>' +
-    '<div class="pill">大奖 <b>' + c.big + '</b></div>' +
-    '<div class="pill">7天内 <b>' + c.soon + '</b></div>' +
-    '<div class="pill">预约/测试 <b>' + c.book + '</b></div>';
+  var sc = {all:0,tt:0,'4399':0,hykb:0,left:0};
+  (D.stock||[]).forEach(function(r){ sc.all++; sc[r.s]++; if(r.left > 0) sc.left++; });
+
+  var st = document.getElementById('stat');
+  if(S.v === 'acts'){
+    st.innerHTML = '<div class="pill">在期 <b>' + c.all + '</b></div>' +
+      '<div class="pill">大奖 <b>' + c.big + '</b></div>' +
+      '<div class="pill">7天内 <b>' + c.soon + '</b></div>' +
+      '<div class="pill">预约/测试 <b>' + c.book + '</b></div>';
+  }else{
+    st.innerHTML = '<div class="pill">库存条目 <b>' + sc.all + '</b></div>' +
+      '<div class="pill">有剩余 <b>' + sc.left + '</b></div>' +
+      '<div class="pill">TapTap <b>' + sc.tt + '</b></div>' +
+      '<div class="pill">4399 <b>' + sc['4399'] + '</b></div>' +
+      '<div class="pill">好游快爆 <b>' + sc.hykb + '</b></div>';
+  }
   [].forEach.call(document.querySelectorAll('#tabs .tab'), function(el){
-    el.querySelector('.n').textContent = c[el.dataset.p];
-  });
-  [].forEach.call(document.querySelectorAll('#chips .chip'), function(el){
-    var k = el.dataset.c;
-    el.textContent = ({live:'全部 ' + c.all, soon:'7天内截止 ' + c.soon, big:'大奖 ' + c.big, book:'预约/测试招募 ' + c.book})[k];
+    var k = el.dataset.p;
+    el.querySelector('.n').textContent = (S.v === 'acts' ? c[k] : (k === 'all' ? sc.all : sc[k]));
   });
   var t = new Date(D.generated * 1000);
+  document.getElementById('sub').textContent = '更新 ' + (t.getMonth()+1) + '-' + t.getDate() + ' ' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + ' · 活动 ' + c.all + ' 条 · 库存 ' + sc.all + ' 条';
   var src = D.src_at || {};
-  document.getElementById('sub').textContent = '更新 ' + (t.getMonth()+1) + '-' + t.getDate() + ' ' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + ' · 三家平台合计 ' + c.all + ' 条';
   document.getElementById('foot').textContent = '数据时间：TapTap ' + fmt(src.tt) + ' · 4399 ' + fmt(src['4399']) + ' · 好游快爆 ' + fmt(src.hykb);
 }
 
+function renderChips(){
+  var el = document.getElementById('chips');
+  if(S.v === 'acts'){
+    el.innerHTML = '<span class="chip' + (S.c==='live'?' on':'') + '" data-c="live">全部</span>' +
+      '<span class="chip' + (S.c==='soon'?' on':'') + '" data-c="soon">7天内截止</span>' +
+      '<span class="chip' + (S.c==='big'?' on':'') + '" data-c="big">大奖</span>' +
+      '<span class="chip' + (S.c==='book'?' on':'') + '" data-c="book">预约/测试招募</span>';
+  }else{
+    el.innerHTML = '<span class="chip' + (S.onlyLeft?' on':'') + '" data-c="left">只看有剩余</span>' +
+      '<span class="chip' + (!S.onlyLeft?' on':'') + '" data-c="allstock">全部库存</span>';
+  }
+}
+
+function render(){
+  if(S.v === 'acts'){
+    var arr = filtered();
+    var shown = arr.slice(0, S.n);
+    if(!arr.length){ listEl.innerHTML = '<div class="empty">没有匹配的活动</div>'; moreEl.style.display = 'none'; return; }
+    listEl.innerHTML = shown.map(card).join('');
+    if(arr.length > S.n){ moreEl.style.display = 'block'; moreEl.textContent = '加载更多（' + shown.length + ' / ' + arr.length + '）'; }
+    else moreEl.style.display = 'none';
+  }else{
+    var gs = stockGroups();
+    var shown = gs.slice(0, S.n);
+    if(!gs.length){ listEl.innerHTML = '<div class="empty">没有匹配的库存</div>'; moreEl.style.display = 'none'; return; }
+    listEl.innerHTML = shown.map(stockCard).join('');
+    if(gs.length > S.n){ moreEl.style.display = 'block'; moreEl.textContent = '加载更多（' + shown.length + ' / ' + gs.length + ' 组）'; }
+    else moreEl.style.display = 'none';
+  }
+}
+
+document.querySelector('.vrow').addEventListener('click', function(e){
+  var el = e.target.closest('.vtab'); if(!el) return;
+  [].forEach.call(document.querySelectorAll('.vtab'), function(x){ x.classList.toggle('on', x === el) });
+  S.v = el.dataset.v; S.n = 120;
+  renderChips(); counts(); render();
+  window.scrollTo(0, 0);
+});
 document.getElementById('tabs').addEventListener('click', function(e){
   var el = e.target.closest('.tab'); if(!el) return;
   [].forEach.call(document.querySelectorAll('#tabs .tab'), function(x){ x.classList.toggle('on', x === el) });
-  S.p = el.dataset.p; S.n = 120; render();
+  S.p = el.dataset.p; S.n = 120; counts(); render();
 });
 document.getElementById('chips').addEventListener('click', function(e){
   var el = e.target.closest('.chip'); if(!el) return;
-  [].forEach.call(document.querySelectorAll('#chips .chip'), function(x){ x.classList.toggle('on', x === el) });
-  S.c = el.dataset.c; S.n = 120; render();
+  var c = el.dataset.c;
+  if(S.v === 'acts'){ S.c = c; } else { S.onlyLeft = (c === 'left'); }
+  renderChips(); counts(); render();
 });
 var timer;
 document.getElementById('q').addEventListener('input', function(e){
@@ -187,7 +273,7 @@ document.getElementById('q').addEventListener('input', function(e){
 });
 moreEl.addEventListener('click', function(){ S.n += 200; render(); });
 
-counts(); render();
+renderChips(); counts(); render();
 })();
 </script>
 </body></html>
