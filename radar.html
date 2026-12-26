@@ -60,6 +60,7 @@ h1{font-size:20px;margin:0 0 4px;letter-spacing:.5px;display:flex;align-items:ce
 <body>
 <h1><span class="dot"></span>游戏活动雷达</h1>
 <div class="sub" id="sub">加载中…</div>
+<div class="sub" style="margin-top:-6px"><span id="autost">自动刷新：每 5 分钟</span> · <span id="autotgl" style="cursor:pointer;color:#7c8fbf">关闭</span></div>
 <div class="vrow">
   <div class="vtab on" data-v="acts">活动</div>
   <div class="vtab" data-v="stock">库存</div>
@@ -84,7 +85,7 @@ h1{font-size:20px;margin:0 0 4px;letter-spacing:.5px;display:flex;align-items:ce
 <script>
 (function(){
 var D = window.RADAR || {rows:[],stock:[],counts:{},src_at:{}};
-var S = {v:'acts', p:'all', c:'live', q:'', n:120, onlyLeft:true};
+var S = {v:'acts', p:'all', c:'live', q:'', n:120, onlyLeft:true, virt:false};
 var listEl = document.getElementById('list');
 var moreEl = document.getElementById('more');
 var NAME = {tt:'TapTap', '4399':'4399', hykb:'好游快爆'};
@@ -139,6 +140,7 @@ function stockGroups(){
   var map = {}, order = [];
   (D.stock||[]).forEach(function(r){
     if(r.end && r.end <= now) return;
+    if(r.vr && !S.virt) return;
     if(S.p !== 'all' && r.s !== S.p) return;
     if(S.onlyLeft){
       if(r.s === 'hykb'){ if(!(r.total > 0)) return; }
@@ -223,7 +225,7 @@ function counts(){
     if(/预约|测试|招募|试玩/.test((r.title||'') + ' ' + (r.tag||'') + ' ' + (r.tags||[]).join(' '))) c.book++;
   });
   var sc = {all:0,tt:0,'4399':0,hykb:0,left:0};
-  (D.stock||[]).forEach(function(r){ sc.all++; sc[r.s]++; if(r.left > 0) sc.left++; });
+  (D.stock||[]).forEach(function(r){ if(r.vr && !S.virt) return; sc.all++; sc[r.s]++; if(r.left > 0) sc.left++; });
 
   var sg = {all:0,tt:0,'4399':0,hykb:0,items:0,total:0};
   (D.stream||[]).forEach(function(g){ sg.all++; sg[g.s]++; sg.items += (g.items||[]).length; sg.total += (g.n||0); });
@@ -268,7 +270,8 @@ function renderChips(){
       '<span class="chip' + (S.c==='book'?' on':'') + '" data-c="book">预约/测试招募</span>';
   }else{
     el.innerHTML = '<span class="chip' + (S.onlyLeft?' on':'') + '" data-c="left">只看有剩余</span>' +
-      '<span class="chip' + (!S.onlyLeft?' on':'') + '" data-c="allstock">全部库存</span>';
+      '<span class="chip' + (!S.onlyLeft?' on':'') + '" data-c="allstock">全部库存</span>' +
+      '<span class="chip' + (S.virt?' on':'') + '" data-c="virt">含虚拟奖品</span>';
   }
 }
 
@@ -312,7 +315,7 @@ document.getElementById('tabs').addEventListener('click', function(e){
 document.getElementById('chips').addEventListener('click', function(e){
   var el = e.target.closest('.chip'); if(!el) return;
   var c = el.dataset.c;
-  if(S.v === 'acts'){ S.c = c; } else if(S.v === 'stock'){ S.onlyLeft = (c === 'left'); }
+  if(S.v === 'acts'){ S.c = c; } else if(S.v === 'stock'){ if(c === 'virt'){ S.virt = !S.virt; } else { S.onlyLeft = (c === 'left'); } }
   renderChips(); counts(); render();
 });
 var timer;
@@ -323,6 +326,33 @@ document.getElementById('q').addEventListener('input', function(e){
 moreEl.addEventListener('click', function(){ S.n += 200; render(); });
 
 renderChips(); counts(); render();
+
+/* ---------- 自动刷新：每 5 分钟重读 radar-data.js ---------- */
+var AUTO_MS = 300000, autoOn = true, autoLock = false;
+function autoTick(){
+  if(!autoOn || autoLock || document.hidden) return;
+  autoLock = true;
+  var sc = document.createElement('script');
+  sc.src = 'radar-data.js?_=' + Date.now();
+  sc.onload = function(){
+    autoLock = false; sc.remove();
+    if(window.RADAR && window.RADAR.generated !== D.generated){
+      D = window.RADAR; now = Math.floor(Date.now()/1000);
+      counts(); render();
+    }
+    var el = document.getElementById('autost');
+    if(el) el.textContent = '自动刷新：每 5 分钟（上次 ' + new Date().toTimeString().slice(0,5) + '）';
+  };
+  sc.onerror = function(){ autoLock = false; sc.remove(); };
+  document.head.appendChild(sc);
+}
+setInterval(autoTick, AUTO_MS);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) autoTick(); });
+document.getElementById('autotgl').addEventListener('click', function(e){
+  autoOn = !autoOn;
+  e.target.textContent = autoOn ? '关闭' : '开启';
+  document.getElementById('autost').textContent = autoOn ? '自动刷新：每 5 分钟' : '自动刷新：已关闭';
+});
 })();
 </script>
 </body></html>
