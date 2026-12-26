@@ -1,0 +1,193 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1017">
+<title>游戏活动雷达 · TapTap / 4399 / 好游快爆</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:16px 14px 40px;background:#0d1017;color:#e8ecf4;
+ font:15px/1.5 -apple-system,"PingFang SC",system-ui,sans-serif}
+h1{font-size:20px;margin:0 0 4px;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#2ec27e;box-shadow:0 0 0 0 rgba(46,194,126,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,194,126,.55)}70%{box-shadow:0 0 0 9px rgba(46,194,126,0)}100%{box-shadow:0 0 0 0 rgba(46,194,126,0)}}
+.sub{color:#7d879c;font-size:12px;margin-bottom:10px}
+.stat{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.pill{background:#171c26;border:1px solid #232a38;border-radius:999px;padding:5px 11px;font-size:12px;color:#9aa5bb}
+.pill b{color:#5fd1a0}
+.tabs{display:flex;gap:8px;margin-bottom:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.tab{flex:0 0 auto;white-space:nowrap;padding:7px 14px;border-radius:10px;background:#151a23;border:1px solid #232a38;color:#9aa5bb;font-size:13px;cursor:pointer;user-select:none}
+.tab.on{background:#243147;border-color:#38507a;color:#cfe2ff;font-weight:600}
+.tab .n{opacity:.6;font-weight:400;margin-left:4px;font-size:11px}
+.search{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;background:#171c26;border:1px solid #232a38;border-radius:11px;padding:0 11px;margin-bottom:8px;box-shadow:0 6px 14px #0d101799}
+.search:focus-within{border-color:#a78bfa66;background:#1a2029}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:#e9edf5;font-size:13.5px;padding:10px 0;font-family:inherit}
+.search input::placeholder{color:#5d6879}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{padding:4px 10px;border-radius:999px;background:#151a23;border:1px solid #232a38;color:#9aa5bb;font-size:12px;cursor:pointer;user-select:none}
+.chip.on{background:#2a2143;border-color:#5b3fa8;color:#c9b6ff}
+.card{display:block;padding:11px 12px;margin-bottom:8px;background:#141922;border:1px solid #202736;border-radius:12px;text-decoration:none;color:inherit}
+.card:active{background:#1a2130}
+.card .t{font-size:14px;font-weight:600;color:#e9edf5;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;vertical-align:1px;margin-right:5px}
+.b-tt{background:#0f3f3a;color:#3ddbc8}
+.b-4399{background:#4a2c0b;color:#f6a13b}
+.b-hykb{background:#3a330d;color:#e8c944}
+.big{color:#f0b638;font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;font-size:11px;color:#7d879c}
+.meta .tag{background:#1b2330;border-radius:4px;padding:1px 5px}
+.meta .app{color:#93a2bb}
+.meta .end{color:#8b97ab}
+.meta .end.soon{color:#e0a13a}
+.meta .end.over{color:#b05252}
+.empty{color:#7d879c;text-align:center;padding:40px 0;font-size:13px}
+#more{display:none;width:100%;padding:10px;border-radius:10px;background:#171c26;border:1px solid #232a38;color:#9aa5bb;font-size:13px;font-family:inherit}
+#more:active{background:#1c2330}
+.foot{margin-top:18px;font-size:11px;color:#5d6879;line-height:1.7}
+.foot a{color:#7c8fbf}
+</style></head>
+<body>
+<h1><span class="dot"></span>游戏活动雷达</h1>
+<div class="sub" id="sub">加载中…</div>
+<div class="stat" id="stat"></div>
+<div class="tabs" id="tabs">
+  <div class="tab on" data-p="all">全部<span class="n"></span></div>
+  <div class="tab" data-p="tt">TapTap<span class="n"></span></div>
+  <div class="tab" data-p="4399">4399<span class="n"></span></div>
+  <div class="tab" data-p="hykb">好游快爆<span class="n"></span></div>
+</div>
+<div class="search"><input id="q" type="search" placeholder="搜索活动 / 游戏名 / 标签…" autocomplete="off"></div>
+<div class="chips" id="chips">
+  <span class="chip on" data-c="live">全部</span>
+  <span class="chip" data-c="soon">7天内截止</span>
+  <span class="chip" data-c="big">大奖</span>
+  <span class="chip" data-c="book">预约 / 测试招募</span>
+</div>
+<div id="list"></div>
+<button id="more">加载更多</button>
+<div class="foot">
+  <div id="foot"></div>
+  <div>数据来源：TapTap 抽奖雷达 · 4399 游戏盒活动 · 好游快爆福利中心</div>
+</div>
+<script src="radar-data.js"></script>
+<script>
+(function(){
+var D = window.RADAR || {rows:[],counts:{},src_at:{}};
+var S = {p:'all', c:'live', q:'', n:120};
+var listEl = document.getElementById('list');
+var moreEl = document.getElementById('more');
+var NAME = {tt:'TapTap', '4399':'4399', hykb:'好游快爆'};
+var CLS = {tt:'b-tt', '4399':'b-4399', hykb:'b-hykb'};
+var now = Math.floor(Date.now()/1000);
+
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pad(n){return n<10?'0'+n:''+n}
+function fmt(ts){if(!ts)return '';var d=new Date((ts+8*3600)*1000);return (d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())+' '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())}
+function dl(end){ if(!end) return null; return Math.ceil((end-now)/86400) }
+function endText(end){
+  if(!end) return '长期';
+  if(end <= now) return '已结束';
+  var d = dl(end);
+  if(d <= 1) return '今天截止';
+  if(d === 2) return '明天截止';
+  return (d-1) + '天后截止';
+}
+function endCls(end){
+  if(!end) return '';
+  var d = dl(end);
+  if(d < 0) return 'over';
+  if(d <= 7) return 'soon';
+  return '';
+}
+
+function filtered(){
+  var q = S.q.trim().toLowerCase();
+  return D.rows.filter(function(r){
+    if(r.end && r.end <= now) return false;
+    if(S.p !== 'all' && r.s !== S.p) return false;
+    if(S.c === 'big' && !r.big) return false;
+    if(S.c === 'soon' && !(r.end && r.end > now && r.end - now < 7*86400)) return false;
+    if(S.c === 'book' && !/预约|测试|招募|试玩/.test((r.title||'') + ' ' + (r.tag||'') + ' ' + (r.tags||[]).join(' '))) return false;
+    if(q){
+      var hay = ((r.title||'') + ' ' + (r.app||'') + ' ' + (r.tag||'') + ' ' + (r.tags||[]).join(' ') + ' ' + NAME[r.s]).toLowerCase();
+      if(hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+}
+
+function card(r){
+  var meta = [];
+  if(r.app) meta.push('<span class="app">' + esc(r.app) + '</span>');
+  if(r.tag) meta.push('<span class="tag">' + esc(r.tag) + '</span>');
+  (r.tags||[]).forEach(function(t){ if(t && t !== r.tag) meta.push('<span class="tag">' + esc(t) + '</span>') });
+  meta.push('<span class="end ' + endCls(r.end) + '">' + endText(r.end) + (r.end && dl(r.end) >= 0 ? ' · ' + fmt(r.end) : '') + '</span>');
+  if(r.big) meta.push('<span class="big">★ 大奖</span>');
+  return '<a class="card" href="' + esc(r.url || '#') + '" target="_blank" rel="noopener">' +
+    '<div class="t"><span class="badge ' + CLS[r.s] + '">' + NAME[r.s] + '</span>' + esc(r.title) + '</div>' +
+    '<div class="meta">' + meta.join('') + '</div></a>';
+}
+
+function render(){
+  var arr = filtered();
+  var shown = arr.slice(0, S.n);
+  if(!arr.length){
+    listEl.innerHTML = '<div class="empty">没有匹配的活动</div>';
+    moreEl.style.display = 'none';
+    return;
+  }
+  listEl.innerHTML = shown.map(card).join('');
+  if(arr.length > S.n){
+    moreEl.style.display = 'block';
+    moreEl.textContent = '加载更多（' + shown.length + ' / ' + arr.length + '）';
+  }else{
+    moreEl.style.display = 'none';
+  }
+}
+
+function counts(){
+  var c = {all:0,tt:0,'4399':0,hykb:0,big:0,soon:0,book:0};
+  D.rows.forEach(function(r){
+    if(r.end && r.end <= now) return;
+    c.all++; c[r.s]++;
+    if(r.big) c.big++;
+    if(r.end && r.end > now && r.end - now < 7*86400) c.soon++;
+    if(/预约|测试|招募|试玩/.test((r.title||'') + ' ' + (r.tag||'') + ' ' + (r.tags||[]).join(' '))) c.book++;
+  });
+  document.getElementById('stat').innerHTML =
+    '<div class="pill">在期 <b>' + c.all + '</b></div>' +
+    '<div class="pill">大奖 <b>' + c.big + '</b></div>' +
+    '<div class="pill">7天内 <b>' + c.soon + '</b></div>' +
+    '<div class="pill">预约/测试 <b>' + c.book + '</b></div>';
+  [].forEach.call(document.querySelectorAll('#tabs .tab'), function(el){
+    el.querySelector('.n').textContent = c[el.dataset.p];
+  });
+  [].forEach.call(document.querySelectorAll('#chips .chip'), function(el){
+    var k = el.dataset.c;
+    el.textContent = ({live:'全部 ' + c.all, soon:'7天内截止 ' + c.soon, big:'大奖 ' + c.big, book:'预约/测试招募 ' + c.book})[k];
+  });
+  var t = new Date(D.generated * 1000);
+  var src = D.src_at || {};
+  document.getElementById('sub').textContent = '更新 ' + (t.getMonth()+1) + '-' + t.getDate() + ' ' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + ' · 三家平台合计 ' + c.all + ' 条';
+  document.getElementById('foot').textContent = '数据时间：TapTap ' + fmt(src.tt) + ' · 4399 ' + fmt(src['4399']) + ' · 好游快爆 ' + fmt(src.hykb);
+}
+
+document.getElementById('tabs').addEventListener('click', function(e){
+  var el = e.target.closest('.tab'); if(!el) return;
+  [].forEach.call(document.querySelectorAll('#tabs .tab'), function(x){ x.classList.toggle('on', x === el) });
+  S.p = el.dataset.p; S.n = 120; render();
+});
+document.getElementById('chips').addEventListener('click', function(e){
+  var el = e.target.closest('.chip'); if(!el) return;
+  [].forEach.call(document.querySelectorAll('#chips .chip'), function(x){ x.classList.toggle('on', x === el) });
+  S.c = el.dataset.c; S.n = 120; render();
+});
+var timer;
+document.getElementById('q').addEventListener('input', function(e){
+  clearTimeout(timer);
+  timer = setTimeout(function(){ S.q = e.target.value; S.n = 120; render(); }, 150);
+});
+moreEl.addEventListener('click', function(){ S.n += 200; render(); });
+
+counts(); render();
+})();
+</script>
+</body></html>
