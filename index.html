@@ -301,6 +301,9 @@ function leftTxt(end){
   return mn+' 分钟';
 }
 function scarceP(p){ return p && (p.type===1 || (p.total&&p.total<=200)); }
+// 「实物」= OPPO 的 type===1（type 2 是虚拟：钻石/礼包/电子卡券）
+// 之前 在库实物 误用了 scarceP，把 total<=200 的虚拟奖品（1000钻石 等）也算进去了
+function realPrize(p){ return p && p.type===1; }
 function isBig(r){
   // 以前这里会拿 BIG_WORDS 把每条标题重扫一遍，于是同一件事有两个判定口径：
   // 后端 bigOf() 认为礼包码不算大奖，前端扫到标题里的「手机」又把它算回去，
@@ -409,7 +412,7 @@ function render(){
   var pzRows = DATA.prizes || [];
   var stockN = 0;
   pzRows.forEach(function(it){
-    (it.prizes||[]).forEach(function(p){ if(scarceP(p) && (p.inventory||0)>0) stockN++; });
+    (it.prizes||[]).forEach(function(p){ if(realPrize(p) && (p.inventory||0)>0) stockN++; });
   });
   document.getElementById('stat').innerHTML =
     '<div class="pill">监控 <b>'+rows.length+'</b></div>'+
