@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPPO 活动库存监控</title>
+<style>
+:root{--bg:#f3f4f6;--card:#fff;--line:#eef0f3;--txt:#161b22;--sub:#8a919c;
+ --navy:#1e293b;--green:#0f8a5c;--green-bg:#e9f8f0;--red:#d9534f;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);
+ font-family:-apple-system,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC",sans-serif;font-size:14px}
+.wrap{max-width:520px;margin:0 auto;padding:0 12px 30px}
+.hdr{background:#fff;padding:12px 14px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.hrow{display:flex;align-items:center;gap:8px}
+.logo{background:var(--navy);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:3px 7px}
+h1{font-size:16px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{border:1px solid #e3e6ea;background:#fff;border-radius:9px;height:30px;padding:0 10px;font-size:12px;color:#4b5563;flex:none}
+.sub{color:var(--sub);font-size:12px;margin-top:6px}
+.card{background:#fff;border-radius:14px;padding:11px 12px 10px;margin-top:10px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.crow{display:flex;align-items:flex-start;gap:6px}
+.cname{flex:1;font-weight:700;font-size:15px;line-height:1.35;word-break:break-word}
+.badge{font-size:11px;padding:2px 7px;border-radius:6px;margin-top:2px;font-weight:600;flex:none}
+.has{background:var(--green-bg);color:var(--green)}
+.none{background:#f2f4f6;color:#8a919c}
+.meta{color:var(--sub);font-size:11.5px;margin-top:5px}
+.prize{display:flex;gap:6px;font-size:12.5px;padding:3px 0;border-top:1px dashed var(--line);margin-top:4px}
+.pname{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#374151}
+.pleft{flex:none;color:var(--sub);font-size:11.5px}
+.pleft.zero{color:#9aa1ab;text-decoration:line-through}
+.empty{text-align:center;color:var(--sub);padding:30px 0}
+.chips{display:flex;gap:6px;margin-top:8px;overflow-x:auto}
+.chip{border:1px solid #e5e8ec;background:#fff;color:#5b6470;border-radius:999px;padding:4px 11px;font-size:12.5px;white-space:nowrap}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hrow"><span class="logo">OPPO</span><h1>活动库存监控</h1>
+    <button class="btn" onclick="load()">刷新</button></div>
+  <div class="sub" id="sub">加载中…</div>
+  <div class="chips" id="chips">
+    <button class="chip on" data-f="all">全部</button>
+    <button class="chip" data-f="stock">有货</button>
+  </div>
+</div>
+<div class="wrap" id="list"><div class="empty">加载中…</div></div>
+
+<script>
+var DATA = null, FILTER = 'all';
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+  });
+}
+function pad(n) { return String(n).padStart(2, '0'); }
+function fmtTime(ts) {
+  var d = new Date(ts * 1000);
+  return pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+function endTs(s) {
+  if (!s) return 0;
+  var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(s);
+  if (!m) return 0;
+  return new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime() / 1000;
+}
+
+function render() {
+  if (!DATA) return;
+  var now = Date.now() / 1000;
+  var items = DATA.items || [], snaps = DATA.snapshots || {};
+  var cards = [], nLive = 0;
+  for (var i = 0; i < items.length; i++) {
+    var a = items[i], sid = a.sid;
+    var e = endTs(a.end);
+    if (e && e < now) continue;           // 已结束不显示
+    var snap = snaps[sid] || {};
+    var prizes = (snap.ok && snap.prizes) ? snap.prizes : [];
+    var hasData = !!(snap.ok && prizes.length);
+    if (hasData) nLive++;
+    var hasStock = false;
+    for (var j = 0; j < prizes.length; j++) if ((prizes[j].left || 0) > 0) hasStock = true;
+    if (FILTER === 'stock' && !hasStock) continue;
+
+    var rows = '', badge;
+    if (hasData) {
+      for (var k = 0; k < prizes.length && k < 8; k++) {
+        var p = prizes[k];
+        var cls = p.left === 0 ? 'pleft zero' : 'pleft';
+        var txt = (p.left != null && p.store != null) ? ('剩 ' + p.left + '/' + p.store) : ('剩 ' + p.left);
+        rows += '<div class="prize"><span class="pname">' + esc(p.name) + '</span><span class="' + cls + '">' + esc(txt) + '</span></div>';
+      }
+      if (prizes.length > 8) rows += '<div class="meta">… 共 ' + prizes.length + ' 项奖品</div>';
+      badge = hasStock ? '<span class="badge has">有货</span>' : '<span class="badge none">已抽完</span>';
+    } else if (a.awards && a.awards.length) {
+      for (var m = 0; m < a.awards.length && m < 6; m++) {
+        var aw = a.awards[m];
+        rows += '<div class="prize"><span class="pname">' + esc(aw.name) + '</span><span class="pleft">投放 ' + esc(aw.store) + '</span></div>';
+      }
+      badge = '<span class="badge none">未查库存</span>';
+    } else {
+      badge = '<span class="badge none">无奖池</span>';
+    }
+    var meta = 'ID ' + esc(a.externalId) + ' · ' + esc((a.start || '').slice(0, 10)) + ' ~ ' + esc((a.end || '').slice(0, 10));
+    if (snap.at) meta += ' · 实时 ' + fmtTime(snap.at);
+    cards.push('<div class="card"><div class="crow"><div class="cname">' + esc(a.name || sid) + '</div>' + badge +
+      '</div><div class="meta">' + meta + '</div>' + rows + '</div>');
+  }
+  document.getElementById('list').innerHTML = cards.join('') || '<div class="empty">暂无活动</div>';
+  var up = DATA.at ? ('更新于 ' + fmtTime(DATA.at)) : '尚未更新';
+  document.getElementById('sub').textContent = up + ' · ' + cards.length + ' 个在期活动 · ' + nLive + ' 个有实时数据';
+}
+
+function load() {
+  fetch('oppo-live.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (d) { DATA = d; render(); })
+    .catch(function (e) { document.getElementById('sub').textContent = '加载失败：' + e; });
+}
+
+document.getElementById('chips').addEventListener('click', function (ev) {
+  var b = ev.target.closest('.chip'); if (!b) return;
+  FILTER = b.getAttribute('data-f');
+  var cs = this.querySelectorAll('.chip');
+  for (var i = 0; i < cs.length; i++) cs[i].className = 'chip' + (cs[i] === b ? ' on' : '');
+  render();
+});
+
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>
